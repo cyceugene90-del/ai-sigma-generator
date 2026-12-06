@@ -76,3 +76,20 @@ def test_model_names_with_colons_make_safe_folders(tmp_path):
     assert (run_dir / "responses" / "qwen2.5-3b").is_dir()
     for f in run_dir.rglob("*"):
         assert ":" not in f.name
+
+
+def test_rescore_reads_saved_replies(tmp_path):
+    cfg = tmp_path / "c.yaml"
+    cfg.write_text(yaml.safe_dump({"runs": 1, "models": [
+        {"name": "x:1b", "provider": "mock", "model": "perfect"}]}))
+    assert main(["run", "--config", str(cfg), "--results-dir", str(tmp_path / "out"),
+                 "--scenarios", "win_certutil_download"]) == 0
+    run_dir = next((tmp_path / "out").iterdir())
+    # tamper with the saved reply so its id is no longer a UUID: rescoring must notice
+    reply = run_dir / "responses" / "x-1b" / "win_certutil_download_run1.txt"
+    text = reply.read_text()
+    reply.write_text("\n".join("id: not-a-uuid" if l.startswith("id:") else l for l in text.splitlines()) + "\n")
+    assert main(["rescore", str(run_dir)]) == 0
+    row = next(csv.DictReader((run_dir / "results.csv").open()))
+    assert row["detection_correct"] == "True" and row["fully_correct"] == "False"
+    assert "Why strict Sigma validation failed" in (run_dir / "report.md").read_text()

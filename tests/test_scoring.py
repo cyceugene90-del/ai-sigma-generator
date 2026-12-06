@@ -94,3 +94,24 @@ def test_unsupported_modifier_is_reported_not_failed():
     score, _ = score_rule(rule, CERTUTIL)
     assert score.valid_sigma and score.harness_unsupported
     assert score.recall is None
+
+
+def test_metadata_only_failure_still_scores_detection_logic():
+    bad_id = GOOD.replace("id: 3f1c2a4e-8b7d-4c6e-9f0a-1b2c3d4e5f60", "id: certutil-download-001")
+    score, _ = score_rule(bad_id, CERTUTIL)
+    assert not score.valid_sigma and "SigmaIdentifierError" in score.error
+    assert score.evaluated and score.detection_correct
+    assert not score.fully_correct
+    assert score.recall == 1.0
+
+
+def test_invalid_level_and_status_are_metadata_only():
+    for old, new in [("level: high", "level: severe"), ("status: experimental", "status: production")]:
+        score, _ = score_rule(GOOD.replace(old, new), CERTUTIL)
+        assert not score.valid_sigma and score.detection_correct and not score.fully_correct
+
+
+def test_missing_condition_is_not_evaluated():
+    score, _ = score_rule(_mutate(GOOD, 2), CERTUTIL)
+    assert not score.evaluated and score.eval_error.startswith("no detection")
+    assert score.recall is None
