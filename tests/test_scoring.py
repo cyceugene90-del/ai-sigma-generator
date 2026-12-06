@@ -126,3 +126,15 @@ def test_duplicate_keys_are_flagged():
     score, _ = score_rule(rule, CERTUTIL)
     assert score.duplicate_keys == "CommandLine|contains"
     assert score.match_hit == 1 and not score.detection_correct  # misses the http:// event
+
+
+def test_guided_prompt_has_no_concrete_technique_example():
+    """Small models copy example values from prompts (seen in the 2026-12-06 run)."""
+    import re
+
+    from sigmagen.prompts import build_prompt
+    from sigmagen.scenarios import load_scenarios
+
+    for scenario in load_scenarios():
+        prompt = build_prompt(scenario, "guided")
+        assert not re.search(r"attack\.t\d{4}", prompt), "prompt leaks a concrete ATT&CK technique ID"
