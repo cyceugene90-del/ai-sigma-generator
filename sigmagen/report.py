@@ -33,6 +33,8 @@ def _error_category(row: dict) -> str:
             return "Uses features the harness can't evaluate"
         return "Malformed detection logic"
     if not _truthy(row.get("detection_correct", "")):
+        if row.get("duplicate_keys"):
+            return "Duplicate YAML keys (a condition was silently dropped)"
         if row["unknown_fields"]:
             return "Wrong field names (not in the log source)"
         if int(row["match_hit"] or 0) < int(row["match_total"] or 0):

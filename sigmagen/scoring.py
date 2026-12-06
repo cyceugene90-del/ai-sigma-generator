@@ -36,7 +36,25 @@ MAX_DEPTH = 12
 
 
 class _NoAliasLoader(yaml.SafeLoader):
-    """SafeLoader that refuses anchors/aliases, so a 'billion laughs' YAML bomb can't expand."""
+    """SafeLoader that refuses anchors/aliases, so a 'billion laughs' YAML bomb can't expand.
+
+    It also records duplicate mapping keys. YAML silently keeps only the last value, so a
+    rule that repeats `CommandLine|contains:` loses one of its conditions without any error.
+    """
+
+    def __init__(self, stream):
+        super().__init__(stream)
+        self.duplicate_keys: list[str] = []
+
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for key_node, _ in node.value:
+            key = getattr(key_node, "value", None)
+            if isinstance(key, str):
+                if key in seen and key not in self.duplicate_keys:
+                    self.duplicate_keys.append(key)
+                seen.add(key)
+        return super().construct_mapping(node, deep=deep)
 
     def compose_node(self, parent, index):
         if self.check_event(yaml.events.AliasEvent):
@@ -70,6 +88,7 @@ class Score:
     valid_yaml: bool = False
     valid_sigma: bool = False
     unknown_fields: str = ""
+    duplicate_keys: str = ""
     technique_match: str = "none"  # exact | parent | none
     match_total: int = 0
     match_hit: int = 0
@@ -161,7 +180,16 @@ def score_rule(reply: str, scenario: Scenario) -> tuple[Score, str | None]:
 
     try:
         # _NoAliasLoader extends yaml.SafeLoader (no Python object construction) and also refuses aliases.
-        docs = [d for d in yaml.load_all(rule_text, Loader=_NoAliasLoader) if d is not None]  # nosemgrep  # nosec B506
+        loader = _NoAliasLoader(rule_text)  # nosemgrep
+        try:
+            docs = []
+            while loader.check_data():
+                doc = loader.get_data()
+                if doc is not None:
+                    docs.append(doc)
+        finally:
+            loader.dispose()
+        score.duplicate_keys = ",".join(loader.duplicate_keys)
     except yaml.YAMLError as exc:
         score.error = f"invalid YAML: {str(exc).splitlines()[0][:160]}"
         return score, rule_text

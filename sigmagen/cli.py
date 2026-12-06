@@ -30,7 +30,7 @@ from .scoring import Score, score_rule
 ROOT = Path(__file__).resolve().parent.parent
 CSV_FIELDS = [
     "model", "scenario", "run", "status", "latency_s", "input_tokens", "output_tokens", "cost_usd",
-    "extracted", "valid_yaml", "valid_sigma", "unknown_fields", "technique_match", "match_total",
+    "extracted", "valid_yaml", "valid_sigma", "unknown_fields", "duplicate_keys", "technique_match", "match_total",
     "match_hit", "recall", "nomatch_total", "false_positives", "harness_unsupported", "evaluated",
     "detection_correct", "fully_correct", "error", "eval_error",
 ]
