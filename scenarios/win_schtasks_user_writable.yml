@@ -1,0 +1,19 @@
+id: win_schtasks_user_writable
+title: Scheduled Task Created to Run From a User-Writable Folder
+product: windows
+accepted_techniques:
+- T1053.005
+description: Detect schtasks.exe creating a scheduled task whose program lives in a user-writable folder
+  such as a Temp folder, C:\Users\Public, C:\ProgramData or a Downloads folder. Tasks pointing at Program
+  Files, and task queries, must not alert.
+events:
+  match:
+  - Image: C:\Windows\System32\schtasks.exe
+    CommandLine: schtasks /create /sc onlogon /tn Updater /tr "C:\Users\Public\update.exe"
+  - Image: C:\Windows\System32\schtasks.exe
+    CommandLine: schtasks.exe /Create /SC MINUTE /MO 15 /TN sync /TR C:\Users\bob\AppData\Local\Temp\s.bat
+  nomatch:
+  - Image: C:\Windows\System32\schtasks.exe
+    CommandLine: schtasks /create /sc daily /tn Backup /tr "C:\Program Files\BackupCo\backup.exe"
+  - Image: C:\Windows\System32\schtasks.exe
+    CommandLine: schtasks /query /fo LIST

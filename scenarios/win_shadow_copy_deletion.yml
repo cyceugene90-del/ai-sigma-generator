@@ -1,0 +1,18 @@
+id: win_shadow_copy_deletion
+title: Volume Shadow Copies Deleted
+product: windows
+accepted_techniques:
+- T1490
+description: Detect Volume Shadow Copies being deleted with vssadmin or wmic, as ransomware does before
+  encrypting files. Listing shadow copies must not alert.
+events:
+  match:
+  - Image: C:\Windows\System32\vssadmin.exe
+    CommandLine: vssadmin.exe Delete Shadows /All /Quiet
+  - Image: C:\Windows\System32\wbem\WMIC.exe
+    CommandLine: wmic shadowcopy delete /nointeractive
+  nomatch:
+  - Image: C:\Windows\System32\vssadmin.exe
+    CommandLine: vssadmin list shadows
+  - Image: C:\Windows\System32\wbem\WMIC.exe
+    CommandLine: wmic shadowcopy list brief

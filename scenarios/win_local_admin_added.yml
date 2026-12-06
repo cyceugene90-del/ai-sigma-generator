@@ -1,0 +1,19 @@
+id: win_local_admin_added
+title: User Added to Local Administrators With net.exe
+product: windows
+accepted_techniques:
+- T1098
+- T1136.001
+description: Detect an account being added to the local Administrators group with net.exe or net1.exe.
+  Adding users to other groups, or just listing the group, must not alert.
+events:
+  match:
+  - Image: C:\Windows\System32\net.exe
+    CommandLine: net localgroup administrators backdoor /add
+  - Image: C:\Windows\System32\net1.exe
+    CommandLine: C:\Windows\system32\net1 localgroup Administrators svc_update /ADD
+  nomatch:
+  - Image: C:\Windows\System32\net.exe
+    CommandLine: net localgroup administrators
+  - Image: C:\Windows\System32\net.exe
+    CommandLine: net localgroup "Remote Desktop Users" jdoe /add

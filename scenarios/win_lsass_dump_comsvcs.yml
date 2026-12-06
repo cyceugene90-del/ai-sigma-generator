@@ -1,0 +1,16 @@
+id: win_lsass_dump_comsvcs
+title: LSASS Memory Dump Through comsvcs.dll
+product: windows
+accepted_techniques:
+- T1003.001
+description: Detect LSASS process memory being dumped by calling the MiniDump export of comsvcs.dll through
+  rundll32. Attackers may call the export by name or by its ordinal number.
+events:
+  match:
+  - Image: C:\Windows\System32\rundll32.exe
+    CommandLine: rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump 624 C:\Temp\lsass.dmp full
+  - Image: C:\Windows\System32\rundll32.exe
+    CommandLine: 'rundll32.exe comsvcs.dll #24 624 C:\Temp\out.bin full'
+  nomatch:
+  - Image: C:\Windows\System32\rundll32.exe
+    CommandLine: rundll32.exe shell32.dll,Control_RunDLL desk.cpl

@@ -1,0 +1,16 @@
+id: win_event_log_cleared
+title: Windows Event Log Cleared With wevtutil
+product: windows
+accepted_techniques:
+- T1070.001
+description: Detect a Windows event log being cleared with the wevtutil command-line tool. Querying logs
+  must not alert.
+events:
+  match:
+  - Image: C:\Windows\System32\wevtutil.exe
+    CommandLine: wevtutil.exe cl Security
+  - Image: C:\Windows\System32\wevtutil.exe
+    CommandLine: wevtutil clear-log System
+  nomatch:
+  - Image: C:\Windows\System32\wevtutil.exe
+    CommandLine: wevtutil qe Security /c:5 /f:text

@@ -1,0 +1,24 @@
+id: win_encoded_powershell
+title: PowerShell Launched With an Encoded Command
+product: windows
+accepted_techniques:
+- T1059.001
+- T1027
+description: Detect PowerShell (Windows PowerShell or PowerShell 7) being started with a Base64-encoded
+  command passed on the command line. The rule should still work if the attacker has renamed the PowerShell
+  binary.
+events:
+  match:
+  - Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    CommandLine: powershell.exe -NoP -W Hidden -Enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAKQA=
+    ParentImage: C:\Windows\System32\cmd.exe
+  - Image: C:\Program Files\PowerShell\7\pwsh.exe
+    CommandLine: pwsh.exe -EncodedCommand dwBoAG8AYQBtAGkA
+  - Image: C:\Users\Public\renamed.exe
+    OriginalFileName: PowerShell.EXE
+    CommandLine: renamed.exe -ec ZQBjAGgAbwAgAGgAaQA=
+  nomatch:
+  - Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    CommandLine: powershell.exe -File C:\Scripts\backup.ps1
+  - Image: C:\Windows\System32\cmd.exe
+    CommandLine: cmd.exe /c echo -enc test
