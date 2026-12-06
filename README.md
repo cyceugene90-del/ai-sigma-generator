@@ -76,6 +76,9 @@ proves the scenario is fair.
 
 ## Results
 
+📄 **Full write-up: [REPORT.md](REPORT.md)**: method, real examples of each failure, and what it
+means for security teams.
+
 **Run:** 2026-12-06 · GitHub Actions CPU runners (free) · Ollama 0.40.21 · all models Q4_K_M ·
 temperature 0.2 · 12 scenarios × 2 runs × 2 prompt styles = 48 rules per model.
 Raw replies, CSVs and full reports: [`results/`](results/).
@@ -116,8 +119,9 @@ The only working rules came from Qwen2.5-Coder 7B with the guided prompt: event-
    `CommandLine|contains: "https://"`. YAML keeps only the last one, so the rule quietly stops
    detecting plain-HTTP downloads with no error anywhere. The scorer now flags this explicitly.
    It's a good check to add to any Sigma linting pipeline.
-5. **ATT&CK mapping is unreliable.** Exact technique matches were 8% at best. For example, a
-   certutil download (T1105) was tagged as PowerShell (T1059.001).
+5. **ATT&CK mapping is unreliable.** Exact technique matches were 8% at best. Under the guided
+   prompt, Qwen2.5-Coder copied the prompt's example tag (T1059.001) into all 24 rules. That's a
+   flaw in this run's prompt (now fixed), and a reminder that small models treat examples as answers.
 6. **A guided prompt cut wasted output.** Qwen 2.5 3B's median time per rule dropped from 168 s to
    38 s, and its output tokens halved, because it stopped rambling.
 
