@@ -1,4 +1,4 @@
-pySigma>=2.0,<3
+pySigma>=2.2.0,<3
 pySigma-backend-splunk>=3.0,<4
 PyYAML>=6.0
 requests>=2.31
