@@ -30,8 +30,8 @@ GUIDED_RULES = """Requirements:
 - logsource must be: category: process_creation, product: {product}
 - Use only the field names listed above.
 - Include: title, id (a random UUID v4), status: experimental, description, author, date (YYYY-MM-DD),
-  tags (ATT&CK tactic and technique, e.g. attack.execution and attack.t1059.001), logsource,
-  detection (with a condition), falsepositives and level.
+  tags (the MITRE ATT&CK tactic and technique that fit this attack, written as attack.<tactic-name>
+  and attack.t<technique-number>), logsource, detection (with a condition), falsepositives and level.
 - Matching is case-insensitive. Use modifiers such as |contains, |endswith, |startswith, |all, |re.
 - Be specific enough to avoid obvious false positives on normal administrative use."""
 
