@@ -12,6 +12,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -45,6 +46,11 @@ def load_dotenv(path: Path) -> None:
         os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
+def safe_name(name: str) -> str:
+    """Make a model name safe for folder names on every OS (e.g. 'gemma3:4b' -> 'gemma3-4b')."""
+    return re.sub(r'[<>:"/\\|?*\s]+', "-", name).strip("-.") or "model"
+
+
 def _one(cfg: ModelConfig, scenario, run: int, prompt_style: str, out_dir: Path) -> dict:
     prompt = build_prompt(scenario, prompt_style)
     row = {"model": cfg.name, "scenario": scenario.id, "run": run}
@@ -54,7 +60,7 @@ def _one(cfg: ModelConfig, scenario, run: int, prompt_style: str, out_dir: Path)
         return {**row, **Score(error=str(exc)).to_row(), "status": "api_error"}
 
     score, rule_text = score_rule(completion.text, scenario)
-    resp_dir = out_dir / "responses" / cfg.name
+    resp_dir = out_dir / "responses" / safe_name(cfg.name)
     resp_dir.mkdir(parents=True, exist_ok=True)
     (resp_dir / f"{scenario.id}_run{run}.txt").write_text(completion.text, encoding="utf-8")
     cost = cfg.cost(completion)
@@ -116,7 +122,7 @@ def cmd_run(args) -> int:
             row = fut.result()
             rows.append(row)
             mark = "✓" if row.get("fully_correct") else ("!" if row["status"] != "ok" else "✗")
-            print(f"  [{i:>3}/{len(jobs)}] {mark} {row['model']:<24} {row['scenario']:<32} run {row['run']}")
+            print(f"  [{i:>3}/{len(jobs)}] {mark} {row['model']:<24} {row['scenario']:<32} run {row['run']}", flush=True)
 
     with (out_dir / "results.csv").open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS)
