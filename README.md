@@ -2,6 +2,7 @@
 
 ![ci](https://github.com/cyceugene90-del/ai-sigma-generator/actions/workflows/ci.yml/badge.svg)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![security](https://github.com/cyceugene90-del/ai-sigma-generator/actions/workflows/security.yml/badge.svg)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 **Can LLMs write detection rules that actually work?**
@@ -27,16 +28,25 @@ stays quiet on hidden benign look-alikes.
  (the only thing the                                          │
   model sees)                     ┌───────────────────────────┘
                                   ▼
-  1. Valid YAML?           4. Correct ATT&CK technique?
-  2. Valid Sigma?          5. Catches the hidden attack events?    ──► results.csv
-     (pySigma parses it       (recall)                                  report.md
-      and converts it      6. Ignores the hidden benign events?        responses/
-      to Splunk)              (false positives)
-  3. Only real field names?
+  1. Valid YAML?               4. Correct ATT&CK technique?
+  2. Strictly valid Sigma?     5. Catches the hidden attack events?    ──► results.csv
+     (pySigma parses it and       (recall)                                  report.md
+      converts it to Splunk)   6. Ignores the hidden benign events?        responses/
+  3. Only real field names?       (false positives)
 ```
 
-The model never sees the test events, so a rule can't be fitted to them. A rule counts as
-**fully correct** only if it is valid Sigma, catches every attack event and raises no false positives.
+The model never sees the test events, so a rule can't be fitted to them.
+
+Steps 2 and 5–6 are scored **independently**. pySigma rejects an entire rule for metadata
+alone (an `id` that isn't a UUID, an invented `status` or `level`), and small models get that
+wrong a lot. Each rule therefore gets two verdicts:
+
+- **Detection logic correct**: it catches every attack event and raises no false positives.
+- **Fully correct**: that, *and* it passes strict Sigma validation, so it would load into a
+  Sigma toolchain as-is.
+
+The gap between the two shows how much a model's failures are cosmetic and how much is
+wrong detection logic.
 
 ### Scenarios
 
@@ -85,7 +95,7 @@ cd ai-sigma-generator
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-python -m pytest                 # 59 tests, no network needed
+python -m pytest                 # 83 tests, no network needed
 python -m sigmagen run --models mock-perfect,mock-flawed --runs 1   # offline dry run
 ```
 
@@ -123,7 +133,16 @@ OpenAI-compatible server works, including LM Studio and vLLM. For paid models, s
 `price_in_per_mtok` / `price_out_per_mtok` to get cost estimates.
 
 Each run writes `results/<timestamp>_<prompt>/` containing `report.md`, `results.csv`, `run.json` and
-every raw model reply under `responses/`.
+every raw model reply under `responses/`. After a scoring change, `python -m sigmagen rescore <run-folder>`
+re-scores the saved replies without calling any model again.
+
+### Running it on GitHub for free (no local setup)
+
+The [benchmark workflow](.github/workflows/benchmark.yml) runs any set of Ollama models on GitHub's
+own runners, free for public repos. Start it from **Actions → benchmark → Run workflow**. Each model
+runs as its own job; the results are merged, scored and committed to `results/` automatically.
+[publish-results](.github/workflows/publish-results.yml) re-publishes an earlier run from its saved
+artifacts (kept 90 days) with the current scoring, without re-running any model.
 
 ## Project layout
 
@@ -137,9 +156,30 @@ sigmagen/
   sigma_eval.py            lightweight Sigma evaluator (from detection-as-code)
   report.py                Markdown report
   mock_responses/          reference rules, also used by the offline mock models
-tests/                     59 tests, including mocked API calls
+scripts/publish_results.py merges per-model CI runs into dated, re-scored result folders
+tests/                     83 tests, including mocked API calls and hostile model output
 config.yaml                models and settings
 ```
+
+## Security
+
+Every rule this project scores is written by an LLM, so it is **untrusted input**. A stress test
+found that a single malicious or broken reply could hang or crash a benchmark run. The fixes:
+
+| Attack | Before | Now |
+|---|---|---|
+| Catastrophic-backtracking regex in a `\|re` field (ReDoS) | hung indefinitely | `regex` engine with a 0.5 s timeout |
+| YAML "billion laughs" alias bomb | hung, memory blow-up | anchors/aliases refused |
+| Deeply nested YAML | uncaught `RecursionError` aborted the run | caught; depth limited to 12 |
+| Multi-megabyte reply | parsed in full | capped at 64 KB |
+| Malformed detection (non-string keys, dict values, garbage conditions) | could crash scoring | reported as "malformed detection" |
+| Spreadsheet formulas in model output (`=HYPERLINK(...)`) | written to `results.csv` as-is | neutralised |
+
+All cases are regression-tested in [`tests/test_security.py`](tests/test_security.py). The
+[security workflow](.github/workflows/security.yml) runs Bandit, pip-audit, Semgrep (code, workflow
+and secret rules) and actionlint on every change and weekly. Workflow actions are pinned to commit
+SHAs, workflow inputs are validated, and permissions are read-only except where results are committed.
+See [SECURITY.md](SECURITY.md).
 
 ## Limitations
 
