@@ -12,12 +12,16 @@ on:
         default: '["llama3.2:3b", "qwen2.5:3b", "gemma3:4b", "qwen2.5-coder:7b"]'
         required: true
       runs:
-        description: "Repetitions per scenario and prompt style"
+        description: "Repetitions per scenario and prompt style (1-5)"
         default: "2"
         required: true
 
 permissions:
   contents: read
+
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
 
 jobs:
   run:
@@ -26,11 +30,12 @@ jobs:
     timeout-minutes: 330
     strategy:
       fail-fast: false
+      max-parallel: 6
       matrix:
         model: ${{ fromJSON(inputs.models) }}
     services:
       ollama:
-        image: ollama/ollama:latest
+        image: ollama/ollama:0.40.21   # pinned; bump deliberately and record it in the results
         ports:
           - 11434:11434
         env:
@@ -40,9 +45,16 @@ jobs:
       RUNS: ${{ inputs.runs }}
       PYTHONUNBUFFERED: "1"
     steps:
-      - uses: actions/checkout@v4
+      - name: Validate inputs
+        run: |
+          [[ "$MODEL" =~ ^[A-Za-z0-9._/-]+(:[A-Za-z0-9._-]+)?$ ]] || { echo "Invalid model tag: $MODEL"; exit 1; }
+          [[ "$RUNS" =~ ^[1-5]$ ]] || { echo "runs must be 1-5"; exit 1; }
 
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
           cache: pip
@@ -53,14 +65,15 @@ jobs:
       - name: Wait for Ollama and pull the model
         run: |
           for i in $(seq 1 60); do curl -sf http://localhost:11434/api/version && break; sleep 2; done
-          curl -sS --fail http://localhost:11434/api/pull -d "{\"model\": \"$MODEL\", \"stream\": false}"
+          jq -n --arg m "$MODEL" '{model: $m, stream: false}' \
+            | curl -sS --fail http://localhost:11434/api/pull -H 'Content-Type: application/json' -d @-
           echo
-          curl -sS http://localhost:11434/api/tags > model-info.json
-          curl -sS http://localhost:11434/api/version > ollama-version.json
+          curl -sS --fail http://localhost:11434/api/tags > model-info.json
+          curl -sS --fail http://localhost:11434/api/version > ollama-version.json
 
       - name: Write config for this model
         run: |
-          python - <<'EOF'
+          python - <<'PYEOF'
           import os, yaml
           cfg = {
               "runs": int(os.environ["RUNS"]),
@@ -76,7 +89,7 @@ jobs:
               }],
           }
           open("ci-config.yaml", "w").write(yaml.safe_dump(cfg, sort_keys=False))
-          EOF
+          PYEOF
 
       - name: Benchmark with the basic prompt
         run: python -m sigmagen run --config ci-config.yaml --prompt basic --results-dir out
@@ -88,16 +101,16 @@ jobs:
         id: pkg
         if: always()
         run: |
-          echo "slug=$(echo "$MODEL" | tr ':/' '--')" >> "$GITHUB_OUTPUT"
+          echo "slug=$(echo "$MODEL" | tr -c 'A-Za-z0-9._\n-' '-')" >> "$GITHUB_OUTPUT"
           mkdir -p out && cp model-info.json ollama-version.json out/ 2>/dev/null || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: run-${{ steps.pkg.outputs.slug }}
           path: out/
 
-  merge:
+  publish:
     name: Merge results and commit
     needs: run
     if: always()
@@ -105,9 +118,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
           cache: pip
@@ -115,34 +128,13 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: run-*
           path: parts
 
-      - name: Merge per prompt style
-        run: |
-          DATE=$(date -u +%Y-%m-%d)
-          echo "DATE=$DATE" >> "$GITHUB_ENV"
-          for p in basic guided; do
-            dirs=$(ls -d parts/*/*_"$p" 2>/dev/null || true)
-            if [ -n "$dirs" ]; then
-              python -m sigmagen merge "results/${DATE}_ollama_${p}" $dirs
-            fi
-          done
-          python - <<'EOF'
-          import glob, json, os
-          info = {}
-          for f in glob.glob("parts/*/model-info.json"):
-              for m in json.load(open(f)).get("models", []):
-                  info[m["name"]] = {"digest": m.get("digest"), "size": m.get("size"),
-                                     "details": m.get("details")}
-          versions = {os.path.basename(os.path.dirname(f)): json.load(open(f))
-                      for f in glob.glob("parts/*/ollama-version.json")}
-          out = f"results/{os.environ['DATE']}_ollama_models.json"
-          json.dump({"models": info, "ollama": versions}, open(out, "w"), indent=2)
-          print(open(out).read())
-          EOF
+      - name: Merge, re-score and write reports
+        run: python scripts/publish_results.py parts --results-dir results --label ollama
 
       - name: Add reports to the job summary
         run: cat results/*_ollama_*/report.md >> "$GITHUB_STEP_SUMMARY"
@@ -152,5 +144,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f results/
-          git commit -m "Add benchmark results ($DATE, Ollama)" || echo "Nothing to commit"
-          git push
+          git commit -m "Add benchmark results ($(date -u +%Y-%m-%d), Ollama)" || { echo "Nothing to commit"; exit 0; }
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

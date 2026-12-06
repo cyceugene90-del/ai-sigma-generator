@@ -1,0 +1,44 @@
+name: security
+
+# Free security checks: code (Bandit, Semgrep), dependencies (pip-audit), secrets (Semgrep
+# secrets rules) and workflow files (actionlint). Runs on every change and weekly, because
+# new vulnerabilities are published for dependencies that haven't changed.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install scanners
+        run: pip install bandit pip-audit semgrep actionlint-py
+
+      - name: Bandit (Python code)
+        run: bandit -r . -x ./tests,./.venv --severity-level low
+
+      - name: pip-audit (known-vulnerable dependencies)
+        run: pip-audit -r requirements.txt
+
+      - name: Semgrep (code, workflows and secrets)
+        run: semgrep scan --config p/python --config p/github-actions --config p/secrets --error --metrics=off
+
+      - name: actionlint (workflow files)
+        run: actionlint
