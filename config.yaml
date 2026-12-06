@@ -1,14 +1,14 @@
-# Experiment configuration. Uncomment the models you want to test.
-# Settings at the top are defaults; any model can override them.
+# Experiment configuration. Everything enabled here is FREE.
+# Uncomment the models you want to test. Settings at the top are defaults; any model can override them.
 
 prompt: guided        # basic | guided
 runs: 3               # repetitions per model and scenario (measures consistency)
 temperature: 0.2      # set to null for models that reject a temperature value
 max_tokens: 1500
-concurrency: 4        # parallel requests; set to 1 for local models or strict rate limits
+concurrency: 4        # parallel requests across all models
 
 models:
-  # --- Offline mocks: free, no keys needed. Used by CI to test the pipeline. ---
+  # --- Offline mocks: free, no keys, no internet. Used by CI to test the pipeline. ---
   - name: mock-perfect
     provider: mock
     model: perfect
@@ -16,7 +16,11 @@ models:
     provider: mock
     model: flawed
 
-  # --- Local open-weight models through Ollama (free; run `ollama pull <model>` first) ---
+  # =====================================================================================
+  # FREE OPTION 1: local open-weight models with Ollama (https://ollama.com)
+  # Free forever, no account, no key, no rate limits; runs on your own computer.
+  # Install Ollama, then: ollama pull llama3.1:8b   (and any others you want)
+  # =====================================================================================
   # - name: llama-3.1-8b
   #   provider: openai_compatible
   #   base_url: http://localhost:11434/v1
@@ -26,20 +30,58 @@ models:
   #   base_url: http://localhost:11434/v1
   #   model: qwen2.5:7b
 
-  # --- Hosted APIs (keys go in .env; see .env.example). Check current model IDs and prices. ---
+  # =====================================================================================
+  # FREE OPTION 2: Google Gemini API free tier (https://aistudio.google.com/apikey)
+  # Free key, no billing account needed. Do NOT link a billing account if you want it to
+  # stay free. Free-tier prompts may be used by Google to improve its products, which is fine
+  # here because every test event is synthetic.
+  # Pick a model ID marked "Free of charge" on https://ai.google.dev/gemini-api/docs/pricing
+  # and set rpm to its free-tier limit (see the "Rate limits" page in AI Studio).
+  # =====================================================================================
+  # - name: gemini-free
+  #   provider: openai_compatible
+  #   base_url: https://generativelanguage.googleapis.com/v1beta/openai
+  #   model: <free-gemini-model-id>
+  #   api_key_env: GEMINI_API_KEY
+  #   max_tokens: 4000        # "thinking" models spend tokens on reasoning before the answer
+  #   rpm: 5
+
+  # =====================================================================================
+  # FREE OPTION 3: Groq free tier (https://console.groq.com/keys)
+  # No credit card. Going over the limit returns an error (HTTP 429), never a charge.
+  # Copy a model ID from https://console.groq.com/docs/models; your limits are under
+  # Settings > Limits in the console.
+  # =====================================================================================
+  # - name: groq-free
+  #   provider: openai_compatible
+  #   base_url: https://api.groq.com/openai/v1
+  #   model: <groq-model-id>
+  #   api_key_env: GROQ_API_KEY
+  #   rpm: 20
+
+  # =====================================================================================
+  # FREE OPTION 4: OpenRouter ":free" models (https://openrouter.ai/keys)
+  # Any model ID ending in ":free" costs nothing, but the free quota is small (about
+  # 50 requests per day without credits), so use runs: 1 and a few scenarios.
+  # Use a specific :free model, not the random "openrouter/free" router: a benchmark needs
+  # the same model every time. List: https://openrouter.ai/models?pricing=free
+  # =====================================================================================
+  # - name: openrouter-free
+  #   provider: openai_compatible
+  #   base_url: https://openrouter.ai/api/v1
+  #   model: <vendor/model-name:free>
+  #   api_key_env: OPENROUTER_API_KEY
+  #   rpm: 15
+
+  # =====================================================================================
+  # PAID (costs money; left off on purpose). Only enable if you choose to pay.
+  # =====================================================================================
   # - name: claude
   #   provider: anthropic
-  #   model: claude-sonnet-5-5
+  #   model: <model-id>
   #   api_key_env: ANTHROPIC_API_KEY
-  #   price_in_per_mtok: 0.0     # fill in from the provider's pricing page
-  #   price_out_per_mtok: 0.0
   # - name: openai
   #   provider: openai_compatible
   #   base_url: https://api.openai.com/v1
   #   model: <model-id>
   #   api_key_env: OPENAI_API_KEY
-  # - name: gemini
-  #   provider: openai_compatible
-  #   base_url: https://generativelanguage.googleapis.com/v1beta/openai
-  #   model: <model-id>
-  #   api_key_env: GEMINI_API_KEY

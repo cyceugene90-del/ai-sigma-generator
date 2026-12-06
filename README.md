@@ -85,31 +85,42 @@ cd ai-sigma-generator
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-python -m pytest                 # 57 tests, no network needed
+python -m pytest                 # 59 tests, no network needed
 python -m sigmagen run --models mock-perfect,mock-flawed --runs 1   # offline dry run
 ```
 
-### With free local models (Ollama)
+### Running it for free
+
+**No paid API key is needed.** All of these options are free:
+
+| Option | Cost | Key | Good for |
+|---|---|---|---|
+| **Ollama** (local open-weight models) | Free, no limits | None | Unlimited runs, small vs. large model comparisons |
+| **Google Gemini API free tier** | Free (no billing account) | [AI Studio](https://aistudio.google.com/apikey) | A strong hosted model |
+| **Groq free tier** | Free, no card; over the limit returns an error, not a bill | [Groq console](https://console.groq.com/keys) | Fast hosted open-weight models |
+| **OpenRouter `:free` models** | Free, small daily quota | [OpenRouter](https://openrouter.ai/keys) | Trying extra models occasionally |
+
+Free tiers have rate limits, so each hosted model in `config.yaml` has an `rpm` setting that
+spaces out requests automatically. Free-tier limits change, so check each provider's limits page
+and adjust `rpm` to match.
 
 ```bash
+# Ollama (local)
 ollama pull llama3.1:8b
 ollama pull qwen2.5:7b
-# uncomment the Ollama models in config.yaml (and set concurrency: 1), then:
+
+# Free hosted keys (optional)
+cp .env.example .env       # paste in GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY
+                           # .env is git-ignored: never commit it
+
+# uncomment the free models you want in config.yaml, then:
 python -m sigmagen run --prompt basic
 python -m sigmagen run --prompt guided
 ```
 
-### With hosted APIs
-
-```bash
-cp .env.example .env       # add the keys you need (.env is git-ignored)
-# uncomment the hosted models in config.yaml and check current model IDs and prices
-python -m sigmagen run --runs 3
-```
-
-Any OpenAI-compatible server works (OpenAI, Ollama, LM Studio, vLLM, Groq, OpenRouter, Gemini's
-OpenAI endpoint), as does the Anthropic API. Set `price_in_per_mtok` / `price_out_per_mtok` in the
-config to get cost estimates.
+Paid APIs (Anthropic, OpenAI) are supported but switched off in the config. Any
+OpenAI-compatible server works, including LM Studio and vLLM. For paid models, set
+`price_in_per_mtok` / `price_out_per_mtok` to get cost estimates.
 
 Each run writes `results/<timestamp>_<prompt>/` containing `report.md`, `results.csv`, `run.json` and
 every raw model reply under `responses/`.
@@ -120,13 +131,13 @@ every raw model reply under `responses/`.
 scenarios/                 attack descriptions + hidden test events
 sigmagen/
   cli.py                   run / report / scenarios commands
-  providers.py             OpenAI-compatible, Anthropic and offline mock providers
+  providers.py             OpenAI-compatible, Anthropic and offline mock providers, rate-limit pacing
   prompts.py               basic and guided prompt styles
   scoring.py               extraction, validation and detection scoring
   sigma_eval.py            lightweight Sigma evaluator (from detection-as-code)
   report.py                Markdown report
   mock_responses/          reference rules, also used by the offline mock models
-tests/                     57 tests, including mocked API calls
+tests/                     59 tests, including mocked API calls
 config.yaml                models and settings
 ```
 
