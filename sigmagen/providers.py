@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -41,6 +42,7 @@ class ModelConfig:
     temperature: float | None = None
     max_tokens: int = 1500
     timeout_s: int = 180
+    rpm: float | None = None  # max requests per minute; set this for free tiers
     price_in_per_mtok: float | None = None
     price_out_per_mtok: float | None = None
     extra_body: dict = field(default_factory=dict)  # extra JSON fields sent in the API request
@@ -180,7 +182,25 @@ def _mock(cfg: ModelConfig, system: str, prompt: str, scenario_id: str) -> Compl
     return Completion(rule, latency_s=0.0, input_tokens=len(prompt) // 4, output_tokens=len(rule) // 4)
 
 
+_pace_lock = threading.Lock()
+_next_slot: dict[str, float] = {}
+
+
+def _pace(cfg: ModelConfig) -> None:
+    """Space out requests to one model so free-tier per-minute limits are never hit."""
+    if not cfg.rpm:
+        return
+    interval = 60.0 / cfg.rpm
+    with _pace_lock:
+        now = time.monotonic()
+        slot = max(now, _next_slot.get(cfg.name, now))
+        _next_slot[cfg.name] = slot + interval
+    if slot > now:
+        time.sleep(slot - now)
+
+
 def complete(cfg: ModelConfig, system: str, prompt: str, scenario_id: str) -> Completion:
+    _pace(cfg)
     if cfg.provider == "openai_compatible":
         return _openai_compatible(cfg, system, prompt)
     if cfg.provider == "anthropic":
