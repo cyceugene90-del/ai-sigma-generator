@@ -64,7 +64,7 @@ jobs:
 
       - name: Wait for Ollama and pull the model
         run: |
-          for i in $(seq 1 60); do curl -sf http://localhost:11434/api/version && break; sleep 2; done
+          for _ in $(seq 1 60); do curl -sf http://localhost:11434/api/version && break; sleep 2; done
           jq -n --arg m "$MODEL" '{model: $m, stream: false}' \
             | curl -sS --fail http://localhost:11434/api/pull -H 'Content-Type: application/json' -d @-
           echo
