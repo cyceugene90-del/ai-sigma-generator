@@ -76,16 +76,56 @@ proves the scenario is fair.
 
 ## Results
 
-> **TODO:** run the experiment (see below), then paste the summary table from `report.md` here,
-> with model versions and the date. LLMs change quickly, so date-stamp every result.
+**Run:** 2026-12-06 · GitHub Actions CPU runners (free) · Ollama 0.40.21 · all models Q4_K_M ·
+temperature 0.2 · 12 scenarios × 2 runs × 2 prompt styles = 48 rules per model.
+Raw replies, CSVs and full reports: [`results/`](results/).
 
-| Model | Valid Sigma | Correct ATT&CK | Avg recall | Rules with FPs | Fully correct |
-|---|---|---|---|---|---|
-| *your results here* | | | | | |
+### Guided prompt (log schema + Sigma conventions)
+
+| Model | Params | Valid YAML | Strictly valid Sigma | Correct ATT&CK | Avg recall | **Detection logic correct** | **Fully correct** | Median latency |
+|---|---|---|---|---|---|---|---|---|
+| `qwen2.5-coder:7b` | 7.6B | 83% | 75% | 8% | 39% | **12%** (3/24) | **12%** | 48.6 s |
+| `gemma3:4b` | 3.9B | 100% | 0% | 8% | – | **0%** | **0%** | 34.4 s |
+| `qwen2.5:3b` | 3.1B | 71% | 0% | 8% | – | **0%** | **0%** | 38.2 s |
+| `llama3.2:3b` | 3.2B | 42% | 0% | 4% | – | **0%** | **0%** | 16.8 s |
+
+### Basic prompt (attack description only)
+
+| Model | Valid YAML | Strictly valid Sigma | **Detection logic correct** | Median latency |
+|---|---|---|---|---|
+| `qwen2.5-coder:7b` | 75% | 54% | **0%** | 51.2 s |
+| `llama3.2:3b` | 79% | 0% | **0%** | 25.6 s |
+| `gemma3:4b` | 62% | 0% | **0%** | 22.4 s |
+| `qwen2.5:3b` | 33% | 0% | **0%** | 168.2 s |
+
+The only working rules came from Qwen2.5-Coder 7B with the guided prompt: event-log clearing
+(2/2 runs) and regsvr32 "Squiblydoo" (1/2).
 
 ### Key takeaways
 
-*Write what you found: common failure modes, whether guidance helped, surprises.*
+1. **Small local models can't yet write working detections.** Of 144 rules from the three
+   3–4B models, none worked. The 7B coding model got 3 of 24 right, and only with guidance.
+2. **Without guidance, small models don't know the Sigma format.** They invented their own YAML
+   schemas (`fields:`/`patterns:`, `rules:`/`filter:`, `signature:`/`risk_score:`) that look
+   plausible but no SIEM can run.
+3. **Guidance fixes structure, not logic.** With the guided prompt Gemma 3 produced 100% valid
+   YAML, but more than half its conditions used invented pipe syntax (`CommandLine | contains "sh"`),
+   and most of the rest defined no usable detections, so pySigma rejected every rule.
+4. **The best model's #1 bug is silent: duplicate YAML keys.** 12 of Qwen2.5-Coder's 21 failed
+   guided rules repeated a key, e.g. `CommandLine|contains: "http://"` then
+   `CommandLine|contains: "https://"`. YAML keeps only the last one, so the rule quietly stops
+   detecting plain-HTTP downloads with no error anywhere. The scorer now flags this explicitly.
+   It's a good check to add to any Sigma linting pipeline.
+5. **ATT&CK mapping is unreliable.** Exact technique matches were 8% at best. For example, a
+   certutil download (T1105) was tagged as PowerShell (T1059.001).
+6. **A guided prompt cut wasted output.** Qwen 2.5 3B's median time per rule dropped from 168 s to
+   38 s, and its output tokens halved, because it stopped rambling.
+
+### Limitations of this run
+
+These are small, 4-bit-quantised models on CPU, chosen because they run free on GitHub. They
+are **not** representative of large hosted models, which the same harness can test via the free
+Gemini, Groq or OpenRouter tiers (see below). 12 scenarios and 2 runs per cell is a small sample.
 
 ## Getting started
 
