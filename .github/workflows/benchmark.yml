@@ -1,0 +1,155 @@
+name: benchmark
+
+# Runs the benchmark against free open-weight models served by Ollama on GitHub's runners.
+# Free for public repositories: no API keys, nothing to install locally.
+# Start it from the Actions tab: benchmark > Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Ollama models to test (JSON list of tags from ollama.com/library)"
+        default: '["llama3.2:3b", "qwen2.5:3b", "gemma3:4b", "qwen2.5-coder:7b"]'
+        required: true
+      runs:
+        description: "Repetitions per scenario and prompt style"
+        default: "2"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    name: ${{ matrix.model }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJSON(inputs.models) }}
+    services:
+      ollama:
+        image: ollama/ollama:latest
+        ports:
+          - 11434:11434
+        env:
+          OLLAMA_CONTEXT_LENGTH: "8192"
+    env:
+      MODEL: ${{ matrix.model }}
+      RUNS: ${{ inputs.runs }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Wait for Ollama and pull the model
+        run: |
+          for i in $(seq 1 60); do curl -sf http://localhost:11434/api/version && break; sleep 2; done
+          curl -sS --fail http://localhost:11434/api/pull -d "{\"model\": \"$MODEL\", \"stream\": false}"
+          echo
+          curl -sS http://localhost:11434/api/tags > model-info.json
+          curl -sS http://localhost:11434/api/version > ollama-version.json
+
+      - name: Write config for this model
+        run: |
+          python - <<'EOF'
+          import os, yaml
+          cfg = {
+              "runs": int(os.environ["RUNS"]),
+              "temperature": 0.2,
+              "max_tokens": 1500,
+              "concurrency": 1,          # CPU runner: one generation at a time
+              "models": [{
+                  "name": os.environ["MODEL"],
+                  "provider": "openai_compatible",
+                  "base_url": "http://localhost:11434/v1",
+                  "model": os.environ["MODEL"],
+                  "timeout_s": 900,
+              }],
+          }
+          open("ci-config.yaml", "w").write(yaml.safe_dump(cfg, sort_keys=False))
+          EOF
+
+      - name: Benchmark with the basic prompt
+        run: python -m sigmagen run --config ci-config.yaml --prompt basic --results-dir out
+
+      - name: Benchmark with the guided prompt
+        run: python -m sigmagen run --config ci-config.yaml --prompt guided --results-dir out
+
+      - name: Package results
+        id: pkg
+        if: always()
+        run: |
+          echo "slug=$(echo "$MODEL" | tr ':/' '--')" >> "$GITHUB_OUTPUT"
+          mkdir -p out && cp model-info.json ollama-version.json out/ 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: run-${{ steps.pkg.outputs.slug }}
+          path: out/
+
+  merge:
+    name: Merge results and commit
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: run-*
+          path: parts
+
+      - name: Merge per prompt style
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          echo "DATE=$DATE" >> "$GITHUB_ENV"
+          for p in basic guided; do
+            dirs=$(ls -d parts/*/*_"$p" 2>/dev/null || true)
+            if [ -n "$dirs" ]; then
+              python -m sigmagen merge "results/${DATE}_ollama_${p}" $dirs
+            fi
+          done
+          python - <<'EOF'
+          import glob, json, os
+          info = {}
+          for f in glob.glob("parts/*/model-info.json"):
+              for m in json.load(open(f)).get("models", []):
+                  info[m["name"]] = {"digest": m.get("digest"), "size": m.get("size"),
+                                     "details": m.get("details")}
+          versions = {os.path.basename(os.path.dirname(f)): json.load(open(f))
+                      for f in glob.glob("parts/*/ollama-version.json")}
+          out = f"results/{os.environ['DATE']}_ollama_models.json"
+          json.dump({"models": info, "ollama": versions}, open(out, "w"), indent=2)
+          print(open(out).read())
+          EOF
+
+      - name: Add reports to the job summary
+        run: cat results/*_ollama_*/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f results/
+          git commit -m "Add benchmark results ($DATE, Ollama)" || echo "Nothing to commit"
+          git push
