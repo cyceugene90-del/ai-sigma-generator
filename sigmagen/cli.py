@@ -3,6 +3,7 @@
   python -m sigmagen run [--config config.yaml] [--prompt guided] [--runs 3] [--scenarios a,b] [--models x,y]
   python -m sigmagen report results/<run-folder>
   python -m sigmagen merge <out-folder> <run-folder> <run-folder> ...
+  python -m sigmagen rescore results/<run-folder>
   python -m sigmagen scenarios
 """
 
@@ -30,8 +31,23 @@ ROOT = Path(__file__).resolve().parent.parent
 CSV_FIELDS = [
     "model", "scenario", "run", "status", "latency_s", "input_tokens", "output_tokens", "cost_usd",
     "extracted", "valid_yaml", "valid_sigma", "unknown_fields", "technique_match", "match_total",
-    "match_hit", "recall", "nomatch_total", "false_positives", "harness_unsupported", "fully_correct", "error",
+    "match_hit", "recall", "nomatch_total", "false_positives", "harness_unsupported", "evaluated",
+    "detection_correct", "fully_correct", "error", "eval_error",
 ]
+
+
+FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def csv_safe(row: dict) -> dict:
+    """Stop model-generated text from running as a formula when results.csv is opened in Excel/Sheets."""
+    out = {}
+    for key in CSV_FIELDS:
+        value = row.get(key, "")
+        if isinstance(value, str) and value.startswith(FORMULA_PREFIXES):
+            value = "'" + value
+        out[key] = value
+    return out
 
 
 def load_dotenv(path: Path) -> None:
@@ -59,7 +75,10 @@ def _one(cfg: ModelConfig, scenario, run: int, prompt_style: str, out_dir: Path)
     except ProviderError as exc:
         return {**row, **Score(error=str(exc)).to_row(), "status": "api_error"}
 
-    score, rule_text = score_rule(completion.text, scenario)
+    try:
+        score, _ = score_rule(completion.text, scenario)
+    except Exception as exc:  # a scoring bug must not abort the whole benchmark
+        score = Score(error=f"scoring error: {type(exc).__name__}: {str(exc)[:120]}")
     resp_dir = out_dir / "responses" / safe_name(cfg.name)
     resp_dir.mkdir(parents=True, exist_ok=True)
     (resp_dir / f"{scenario.id}_run{run}.txt").write_text(completion.text, encoding="utf-8")
@@ -128,7 +147,7 @@ def cmd_run(args) -> int:
         writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS)
         writer.writeheader()
         for row in rows:
-            writer.writerow({k: row.get(k, "") for k in CSV_FIELDS})
+            writer.writerow(csv_safe(row))
 
     report = build_report(out_dir)
     (out_dir / "report.md").write_text(report, encoding="utf-8")
@@ -171,7 +190,7 @@ def cmd_merge(args) -> int:
         for src in sources:
             with (src / "results.csv").open(encoding="utf-8") as inp:
                 for row in csv.DictReader(inp):
-                    writer.writerow({k: row.get(k, "") for k in CSV_FIELDS})
+                    writer.writerow(csv_safe(row))
             responses = src / "responses"
             if responses.exists():
                 for f in responses.rglob("*"):
@@ -182,6 +201,36 @@ def cmd_merge(args) -> int:
 
     (out / "report.md").write_text(build_report(out), encoding="utf-8")
     print(f"Merged {len(sources)} runs into {out / 'report.md'}")
+    return 0
+
+
+def cmd_rescore(args) -> int:
+    """Score the saved replies in a run folder again (after a scoring change) without calling any model."""
+    run_dir = Path(args.run_dir)
+    meta = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
+    scenarios = {s.id: s for s in load_scenarios(only=meta["scenarios"])}
+    with (run_dir / "results.csv").open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    rescored = 0
+    for row in rows:
+        if row["status"] != "ok":
+            continue
+        reply_path = run_dir / "responses" / safe_name(row["model"]) / f"{row['scenario']}_run{row['run']}.txt"
+        if not reply_path.exists():
+            continue
+        try:
+            score, _ = score_rule(reply_path.read_text(encoding="utf-8"), scenarios[row["scenario"]])
+        except Exception as exc:
+            score = Score(error=f"scoring error: {type(exc).__name__}: {str(exc)[:120]}")
+        row.update(score.to_row())
+        rescored += 1
+    with (run_dir / "results.csv").open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(csv_safe(row))
+    (run_dir / "report.md").write_text(build_report(run_dir), encoding="utf-8")
+    print(f"Rescored {rescored} replies in {run_dir}")
     return 0
 
 
@@ -213,6 +262,10 @@ def main(argv: list[str] | None = None) -> int:
     mg.add_argument("out", help="folder to write the merged run to")
     mg.add_argument("run_dirs", nargs="+")
     mg.set_defaults(func=cmd_merge)
+
+    rs = sub.add_parser("rescore", help="score saved replies again without calling models")
+    rs.add_argument("run_dir")
+    rs.set_defaults(func=cmd_rescore)
 
     sc = sub.add_parser("scenarios", help="list scenarios")
     sc.set_defaults(func=cmd_scenarios)

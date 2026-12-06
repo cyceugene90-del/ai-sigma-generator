@@ -8,8 +8,13 @@ Checks, in order (later checks are skipped when an earlier one makes them imposs
   5. technique - its ATT&CK tags include an accepted technique (exact or parent)
   6. detection - recall on hidden attack events, false positives on hidden benign events
 
-A rule is "fully correct" when it is valid Sigma, catches every attack event and
-raises no false positives.
+Steps 3 and 6 are scored independently. pySigma rejects a whole rule over metadata
+alone (an id that is not a UUID, an unknown status or level), so the detection logic is
+still run against the events when strict validation fails. That separates "the rule
+would not load into a Sigma toolchain" from "the detection idea is wrong".
+
+  detection_correct - the detection logic catches every attack event, no false positives
+  fully_correct     - detection_correct AND strictly valid Sigma (ready to deploy)
 """
 
 from __future__ import annotations
@@ -22,7 +27,33 @@ from sigma.backends.splunk import SplunkBackend
 from sigma.collection import SigmaCollection
 
 from .scenarios import Scenario
-from .sigma_eval import SigmaEvalError, matches
+from .sigma_eval import MalformedRuleError, SigmaEvalError, matches
+
+# Limits for untrusted model output. Real Sigma rules are a few KB, never use YAML
+# anchors/aliases, and are only a few levels deep.
+MAX_REPLY_CHARS = 64_000
+MAX_DEPTH = 12
+
+
+class _NoAliasLoader(yaml.SafeLoader):
+    """SafeLoader that refuses anchors/aliases, so a 'billion laughs' YAML bomb can't expand."""
+
+    def compose_node(self, parent, index):
+        if self.check_event(yaml.events.AliasEvent):
+            raise yaml.composer.ComposerError(
+                None, None, "YAML aliases are not allowed in a Sigma rule", self.peek_event().start_mark
+            )
+        return super().compose_node(parent, index)
+
+
+def _depth(node, level: int = 0) -> int:
+    if level > MAX_DEPTH:
+        return level
+    if isinstance(node, dict):
+        return max((_depth(v, level + 1) for v in node.values()), default=level)
+    if isinstance(node, list):
+        return max((_depth(v, level + 1) for v in node), default=level)
+    return level
 
 ALLOWED_FIELDS = {
     "windows": {"Image", "OriginalFileName", "CommandLine", "ParentImage", "ParentCommandLine", "User", "CurrentDirectory"},
@@ -45,12 +76,15 @@ class Score:
     nomatch_total: int = 0
     false_positives: int = 0
     harness_unsupported: bool = False
+    evaluated: bool = False
+    detection_correct: bool = False
     fully_correct: bool = False
     error: str = ""
+    eval_error: str = ""
 
     @property
     def recall(self) -> float | None:
-        if self.harness_unsupported or not self.valid_sigma or not self.match_total:
+        if not self.evaluated or not self.match_total:
             return None
         return self.match_hit / self.match_total
 
@@ -120,17 +154,27 @@ def score_rule(reply: str, scenario: Scenario) -> tuple[Score, str | None]:
     if rule_text is None:
         score.error = "empty reply"
         return score, None
+    if len(rule_text) > MAX_REPLY_CHARS:
+        score.error = f"reply too large ({len(rule_text):,} characters)"
+        return score, rule_text[:2000]
     score.extracted = True
 
     try:
-        docs = [d for d in yaml.safe_load_all(rule_text) if d is not None]
+        # _NoAliasLoader extends yaml.SafeLoader (no Python object construction) and also refuses aliases.
+        docs = [d for d in yaml.load_all(rule_text, Loader=_NoAliasLoader) if d is not None]  # nosemgrep  # nosec B506
     except yaml.YAMLError as exc:
-        score.error = f"invalid YAML: {str(exc).splitlines()[0]}"
+        score.error = f"invalid YAML: {str(exc).splitlines()[0][:160]}"
+        return score, rule_text
+    except (RecursionError, MemoryError, ValueError, TypeError) as exc:
+        score.error = f"invalid YAML: {type(exc).__name__}"
         return score, rule_text
     if not docs or not isinstance(docs[0], dict):
         score.error = "reply is not a YAML mapping"
         return score, rule_text
     rule = docs[0]
+    if _depth(rule) > MAX_DEPTH:
+        score.error = f"invalid YAML: nested deeper than {MAX_DEPTH} levels"
+        return score, rule_text
     score.valid_yaml = True
 
     score.technique_match = _technique_match(rule.get("tags") or [], scenario.accepted_techniques)
@@ -146,16 +190,28 @@ def score_rule(reply: str, scenario: Scenario) -> tuple[Score, str | None]:
         SplunkBackend().convert(collection)
         score.valid_sigma = True
     except Exception as exc:  # pySigma raises many exception types
-        score.error = f"invalid Sigma: {type(exc).__name__}: {str(exc).splitlines()[0][:160] if str(exc) else ''}"
-        return score, rule_text
+        msg = str(exc).splitlines()[0][:160] if str(exc) else ""
+        score.error = f"invalid Sigma: {type(exc).__name__}: {msg}"
 
+    # Run the detection logic against the hidden events, even if strict validation failed.
+    if not isinstance(detection, dict) or "condition" not in detection:
+        score.eval_error = "no detection section with a condition"
+        return score, rule_text
     try:
         score.match_hit = sum(matches(rule, e) for e in scenario.match_events)
         score.false_positives = sum(matches(rule, e) for e in scenario.nomatch_events)
+        score.evaluated = True
+    except MalformedRuleError as exc:
+        score.eval_error = f"malformed detection: {exc}"
+        return score, rule_text
     except SigmaEvalError as exc:
-        score.harness_unsupported = True
-        score.error = f"not evaluated (harness): {exc}"
+        score.harness_unsupported = score.valid_sigma
+        score.eval_error = f"not evaluated: {exc}"
+        return score, rule_text
+    except Exception as exc:  # malformed detection the evaluator can't walk (incl. RecursionError)
+        score.eval_error = f"malformed detection: {type(exc).__name__}: {str(exc)[:120]}"
         return score, rule_text
 
-    score.fully_correct = score.match_hit == score.match_total and score.false_positives == 0
+    score.detection_correct = score.match_hit == score.match_total and score.false_positives == 0
+    score.fully_correct = score.detection_correct and score.valid_sigma
     return score, rule_text
