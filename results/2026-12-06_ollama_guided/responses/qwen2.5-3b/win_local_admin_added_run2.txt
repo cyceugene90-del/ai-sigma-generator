@@ -1,0 +1,33 @@
+```yaml
+---
+author: SigmaTeam
+created: 2023-11-15
+detection:
+  condition: all
+  - CommandLine | contains "net.exe"
+  - CommandLine | contains "net1.exe"
+  - Image | contains "net.exe"
+  - Image | contains "net1.exe"
+  - User | contains "Administrator"
+  - ParentImage | contains "explorer.exe"
+  - ParentCommandLine | contains "cmd.exe"
+level: high
+modified: 2023-11-15
+notes: This rule detects an attempt to add an account to the local Administrators group using net.exe or net1.exe. It filters out normal administrative use by ensuring the command is run from the context of a user with administrative privileges and the command is executed from the context of a command prompt or explorer.
+id: 8a2b45d0-0000-4000-8000-000000000000
+logsource:
+  category: process_creation
+  product: windows
+level: high
+modified: 2023-11-15
+platform: windows
+score: 5
+tags:
+- attack.execution
+- attack.t1059.001
+title: Detect account added to local Administrators group using net.exe or net1.exe
+id: 8a2b45d0-0000-4000-8000-000000000000
+description: A process is detected attempting to add an account to the local Administrators group using net.exe or net1.exe. The process is run from the context of a user with administrative privileges and the command is executed from the context of a command prompt or explorer.
+falsepositives:
+- Normal administrative use
+```

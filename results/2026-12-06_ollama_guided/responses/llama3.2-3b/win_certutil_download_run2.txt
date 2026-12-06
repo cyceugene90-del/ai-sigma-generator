@@ -1,0 +1,22 @@
+```yml
+title: Windows Certutil Download File
+id: 6c4d3e6a-7d44-4f6a-9c7e-3e5f8c6b2a4a
+status: experimental
+description: Detects the built-in Windows certutil utility being used to download a file from a web URL.
+author: Detection Engineer
+date: 2023-12-15
+tags:
+  - attack.execution
+  - attack.T1059.001
+  - attack.T1210.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: 
+    Image | contains: certutil.exe
+    CommandLine | contains: |re: (https?|ftp)://
+  falsepositives:
+    - Legitimate use of certutil.exe
+  level: HIGH
+```

@@ -1,0 +1,30 @@
+---
+signature: Linux Command Line Opens Reverse Shell Using /dev/tcp or /dev/udp
+severity: High
+references:
+- https://www.cvedetails.com/cve/CVE-2018-14848/
+rule:
+  file:
+    path: /usr/bin/bash
+    contains:
+      - "bash /dev/tcp"
+      - "bash /dev/udp"
+  strings:
+    - type: contain
+      string: "bash /dev/tcp"
+      condition: presence
+      priority: high
+      adobepaas: true
+      tags:
+        - linux
+        - reverse-shell
+      platforms:
+        - linux
+  timestamps:
+    - source: process_creation_time
+      condition: creation
+      type: process
+      priority: high
+  detectors:
+    - string
+    - timestamps

@@ -1,0 +1,59 @@
+```yml
+{
+  "name": "LSASS Process Memory Dumped via comsvcs.dll",
+  "description": "Detects LSASS process memory being dumped by calling the MiniDump export of comsvcs.dll through rundll32",
+  "type": "process",
+  "processes": [
+    {
+      "name": "comsvcs.dll"
+    }
+  ],
+  "filters": [
+    {
+      "name": "comsvcs.dll",
+      "path": "C:\\Windows\\System32\\comsvcs.dll"
+    }
+  ],
+  "conditions": [
+    {
+      "name": "comsvcs.dll",
+      "path": "C:\\Windows\\System32\\comsvcs.dll"
+    },
+    {
+      "name": "rundll32.exe",
+      "path": "C:\\Windows\\System32\\rundll32.exe"
+    },
+    {
+      "name": "comsvcs.dll",
+      "api": "MiniDumpExport"
+    },
+    {
+      "name": "rundll32.exe",
+      "api": "MiniDumpExport"
+    },
+    {
+      "name": "comsvcs.dll",
+      "api": "MiniDumpExport",
+      "ordinal": 0x2c
+    },
+    {
+      "name": "rundll32.exe",
+      "api": "MiniDumpExport",
+      "ordinal": 0x2c
+    }
+  ],
+  "tactics": [
+    "Process Privilege Escalation"
+  ],
+  "techniques": [
+    "LSASS Process Memory Dumping"
+  ],
+  "level": "high",
+  "description": "LSASS process memory being dumped by calling the MiniDump export of comsvcs.dll through rundll32",
+  "tags": [
+    "comsvcs.dll",
+    "rundll32.exe",
+    "MiniDumpExport"
+  ]
+}
+```

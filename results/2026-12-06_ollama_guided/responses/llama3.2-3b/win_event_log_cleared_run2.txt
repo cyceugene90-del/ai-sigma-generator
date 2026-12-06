@@ -1,0 +1,25 @@
+```yml
+id: 3f9c4c43-2d8b-4c9e-8f1d-6f8c8c8c8c8
+status: experimental
+title: Windows Event Log Cleared with wevtutil
+description: Detects the use of the wevtutil command-line tool to clear Windows event logs.
+author: Detection Engineer
+date: 2023-12-15
+logsource:
+  category: process_creation
+  product: windows
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1210.001
+detection:
+  condition: 
+    event_type: process_creation
+    image |contains: wevtutil.exe
+    CommandLine |contains: /clear
+    User |notnull
+    falsepositives:
+      - Normal administrative use of wevtutil
+      - Scheduled maintenance tasks
+level: low
+```

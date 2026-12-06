@@ -1,0 +1,25 @@
+```yaml
+title: LSASS Memory Dump via Rundll32
+id: 76a4e9e9-9e9d-4c9a-a9a9-a9a9a9a9a9a9
+status: experimental
+description: Detects LSASS process memory being dumped by calling the MiniDump export of comsvcs.dll through rundll32.
+author: Sigma Detection Engineer
+date: 2023-10-27
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    Image | contains "comsvcs.dll"
+    Image | contains "MiniDump"
+    Image | contains "rundll32.exe"
+    ParentImage | not | contains "lsass.exe"
+    |re:.+\.exe$
+  falsepositives:
+    - Scheduled tasks using rundll32 to call comsvcs.dll.
+    - Legitimate software using MiniDump for debugging or diagnostics.
+  level: high
+```

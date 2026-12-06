@@ -1,0 +1,24 @@
+```yaml
+---
+status: experimental
+id: 987c45d6-6b7c-42b9-8c40-0c87d5d9a123
+title: Detect curl or wget output being piped into a shell interpreter
+id: detect-curl-wget-shell-pipe
+description: >
+  Detects Linux process creation events where curl or wget output is being piped into a shell interpreter (sh, bash, zsh, dash), optionally through sudo.
+  Piping downloads into other tools such as jq, or saving them to a file, must not alert.
+author: SigmaTeam
+date: 2023-09-15
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  condition: |
+    CommandLine |contains|curl|CommandLine |contains|wget|CommandLine |all|endswith|sh|CommandLine |all|endswith|bash|CommandLine |all|endswith|zsh|CommandLine |all|endswith|dash|CommandLine |all|endswith|sudo|CommandLine |all|endswith|jq|CommandLine |all|endswith|tee|CommandLine |all|endswith|cat|CommandLine |all|endswith|echo
+  falsepositives: |
+    Administrative use, normal file operations, or other legitimate uses of these tools.
+  level: high
+tags:
+  - attack.execution
+  - attack.t1059.001
+```

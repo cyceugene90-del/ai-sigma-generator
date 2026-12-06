@@ -1,0 +1,25 @@
+```yaml
+name: PowerShell_Base64_Encoded_Command
+severity: high
+description: Detects PowerShell being started with a Base64-encoded command passed on the command line.
+attack_type: Command Injection
+category: Malware
+detection:
+  type: process_creation
+  platform: windows
+  process: powershell.exe
+  file_name: powershell.exe
+  file_path: C:\\Program Files\\WindowsPowerShell\\Scripts\\powershell.exe
+  arguments:
+    - "*[Base64 encoded string]*"
+    - "-EncodedCommand"
+  negative_lookahead:
+    - "!powershell.exe"
+    - "powershell7.exe"
+  metadata:
+    tags:
+      - PowerShell
+      - Command Injection
+      - Base64
+      - Malicious
+```

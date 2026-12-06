@@ -1,0 +1,25 @@
+```yaml
+title: Added User to Local Administrators Group
+id: 7c8d4d3f-4c5d-4d3d-9d3d-4c5d4c5d4c
+status: experimental
+description: Detects an account being added to the local Administrators group with net.exe or net1.exe.
+author: Detection Engineer
+date: 2023-12-31
+tags:
+  - attack.execution
+  - attack.T1059.001
+  - tactics.T1003
+  - techniques.T1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: 
+    |or
+    - Image |contains 'net.exe' |or 'net1.exe'
+    - CommandLine |contains 'net localgroup Administrators'
+    - CommandLine |contains 'net1 localgroup Administrators'
+  falsepositives:
+    - Normal administrative use
+  level: high
+```

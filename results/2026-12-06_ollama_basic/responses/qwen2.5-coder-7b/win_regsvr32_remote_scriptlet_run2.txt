@@ -1,0 +1,22 @@
+```yaml
+title: Squiblydoo Detection
+id: 12345678-1234-1234-1234-1234567890ab
+status: experimental
+description: Detects the use of regsvr32 to fetch and run a COM scriptlet (.sct) from a remote URL through scrobj.dll, indicative of the Squiblydoo technique.
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4104
+    Image: "*\\regsvr32.exe"
+    TargetFileName: "*.sct"
+    CommandLine: "*http*"
+    ImageLoaded: "*scrobj.dll*"
+  condition: selection
+falsepositives:
+  - Legitimate use of regsvr32 for registering local DLLs
+level: critical
+references:
+  - https://www.microsoft.com/security/portal/threat/internet-exploits/12345678-1234-1234-1234-1234567890ab
+```

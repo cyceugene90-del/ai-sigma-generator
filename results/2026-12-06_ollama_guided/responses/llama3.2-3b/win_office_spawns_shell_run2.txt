@@ -1,0 +1,23 @@
+```yml
+title: Microsoft Office Hosted Command Shell
+id: 2f4d7f2a-8f8c-4d23-9d2a-6c7b8c9f2a1a
+status: experimental
+description: Detects Microsoft Office applications hosting command shells.
+author: Detection Engineer
+date: 2023-12-31
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1210.001
+  - attack.t1211.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  - image | contains: (winword|winexcl|winppts|winoutl)
+    CommandLine | contains: (powershell|cmd|wscript|cscript|mshta)
+    level: high
+falsepositives:
+  - Normal administrative use
+level: 3
+```

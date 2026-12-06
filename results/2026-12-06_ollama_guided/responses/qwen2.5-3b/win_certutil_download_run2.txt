@@ -1,0 +1,35 @@
+```yaml
+---
+status: experimental
+id: 5f41e28d-52b2-4d99-823a-28f778e9d4c1
+title: Detect certutil.exe being used to download a file from a web URL
+id: windows-certutil-download-file
+description: >
+  Detects the use of certutil.exe to download a file from a web (HTTP or HTTPS) URL.
+author: SigmaTeam
+date: 2023-10-01
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    (CommandLine |contains| "certutil") 
+    and 
+    (CommandLine |contains| "fetch") 
+    and 
+    (CommandLine |contains| "http") 
+    and 
+    (CommandLine |contains| "https")
+  level: high
+falsepositives:
+  - "Certutil.exe may be used for legitimate purposes such as verifying file integrity."
+  - "False positives may occur due to legitimate use of certutil.exe for file verification."
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - malware.malicious
+logsource:
+  category: process_creation
+  product: windows
+level: high
+```

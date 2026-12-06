@@ -1,0 +1,326 @@
+```yaml
+id: 9876
+name: Detect_curl_or_wget_piped_into_shell
+description: Detects curl or wget output being piped straight into a shell interpreter (sh, bash, zsh, dash), optionally through sudo.
+severity: High
+references:
+- name: N/A
+  url: N/A
+type: indicator
+ Detection:
+   - DetectionMethod:
+       - ProcessCommandLine
+       - ProcessCommandLineArguments
+       - ProcessCommandLineEnvironment
+       - ProcessCommandLineRedirectedOutput
+       - ProcessCommandLineRedirectedInput
+       - ProcessCommandLineRedirectedError
+       - ProcessCommandLineArgumentsContains
+       - ProcessCommandLineArgumentsContainsSudo
+       - ProcessCommandLineArgumentsContainsShell
+       - ProcessCommandLineArgumentsContainsWget
+       - ProcessCommandLineArgumentsContainsCurl
+       - ProcessCommandLineArgumentsContainsJq
+       - ProcessCommandLineArgumentsContainsFileSave
+fields:
+   ProcessCommandLine:
+      CommandLine: $ curl -o /tmp/file.txt https://example.com/file.txt | sudo -u user bash -c 'echo $@'
+      CommandLineArguments: "-o /tmp/file.txt https://example.com/file.txt"
+      CommandLineEnvironment: N/A
+      CommandLineRedirectedOutput: /tmp/file.txt
+      CommandLineRedirectedInput: N/A
+      CommandLineRedirectedError: N/A
+   ProcessCommandLineArguments:
+      Contains: sudo
+      Contains: bash
+      Contains: curl
+      Contains: wget
+   ProcessCommandLineEnvironment:
+      Contains: sudo
+      Contains: bash
+      Contains: sh
+      Contains: zsh
+      Contains: dash
+   ProcessCommandLineArgumentsContains:
+      Contains: sudo
+      Contains: bash
+      Contains: sh
+      Contains: zsh
+      Contains: dash
+   ProcessCommandLineArgumentsContainsSudo:
+      Contains: sudo
+   ProcessCommandLineArgumentsContainsShell:
+      Contains: bash
+      Contains: sh
+      Contains: zsh
+      Contains: dash
+   ProcessCommandLineArgumentsContainsWget:
+      Contains: wget
+   ProcessCommandLineArgumentsContainsCurl:
+      Contains: curl
+   ProcessCommandLineArgumentsContainsJq:
+      Contains: jq
+   ProcessCommandLineArgumentsContainsFileSave:
+      Contains: >- 
+         -f
+         -o
+         -t
+         -a
+         -c
+         -z
+         -i
+         -p
+         -P
+         -q
+         -v
+         -V
+         -n
+         -N
+         -x
+         -X
+         -T
+         -H
+         -u
+         -U
+         -G
+         -Y
+         -C
+         -c
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+         -C
+        

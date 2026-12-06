@@ -1,0 +1,30 @@
+```yml
+id: 6f4a4e5a-7f5a-4e5a-9f5a-6e4a5f4a6a5
+title: Piping Download Output into Shell Interpreter
+status: experimental
+description: Detects curl or wget output being piped into a shell interpreter.
+author: [Your Name]
+date: 2023-12-31
+logsource:
+  category: process_creation
+  product: linux
+  type: file
+detection:
+  condition: 
+    file.info.Image | contains: ['curl', 'wget']
+    file.info.CommandLine | contains: ['|', '|', '|']
+    file.info.ParentImage | contains: ['sudo']
+    file.info.User | contains: ['root']
+    file.info.CurrentDirectory | contains: ['/bin', '/usr/bin']
+  file.info CommandLine | contains: ['|', '|', '|']
+  file.info.ParentImage | contains: ['sudo']
+  file.info.User | contains: ['root']
+  file.info.CurrentDirectory | contains: ['/bin', '/usr/bin']
+  level: HIGH
+falsepositives:
+  - Normal administrative use
+  - Normal use of curl or wget
+tags:
+  - attack.execution
+  - attack.t1059.001
+```

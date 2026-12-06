@@ -1,0 +1,23 @@
+```yml
+{
+  "name": "Squiblydoo",
+  "description": "Detects regsvr32 being used to fetch and run a COM scriptlet (.sct) from a remote URL through scrobj.dll",
+  "type": "registry",
+  "registry_keys": [
+    ["HKEY_CLASSES_ROOT\\*.sct", "load", "regsvr32 /s /n /t"]
+  ],
+  "searches": [
+    ["scrobj.dll", "regsvr32 /s /n /t"]
+  ],
+  "tags": [
+    "squiblydoo"
+  ],
+  "severity": "high",
+  "description_fields": [
+    {
+      "name": "registry_key",
+      "type": "string"
+    }
+  ]
+}
+```

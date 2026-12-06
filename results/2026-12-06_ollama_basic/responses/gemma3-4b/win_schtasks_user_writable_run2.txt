@@ -1,0 +1,21 @@
+```yaml
+name: Schtasks - Executable in User-Writable Folder
+severity: high
+fields:
+  - name: process.exe
+    value: schtasks.exe
+  - name: process.command_line
+    value: " /create /tn \"<task_name>\" /tr \"<path_to_executable>\""
+  - name: file.path
+    value: |
+      Temp%TEMP%
+      %TEMP%
+      C:\Users\Public
+      C:\ProgramData
+      C:\Users\<username>\Downloads
+  condition: any_of
+  tags:
+    - task_creation
+    - malware
+    - suspicious
+```

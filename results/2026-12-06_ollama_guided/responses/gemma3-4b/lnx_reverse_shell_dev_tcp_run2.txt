@@ -1,0 +1,25 @@
+```yaml
+title: Linux Reverse Shell Detection - /dev/tcp or /dev/udp
+id: 123e4567-e89b-12d3-a456-426614174000
+status: experimental
+description: Detects Linux command line usage of /dev/tcp or /dev/udp, indicative of a reverse shell.
+author: Sigma Detection Engineer
+date: 2023-10-27
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  sufficiency: moderate
+  condition: |
+    Image | contains "/dev/tcp"
+    | contains "/dev/udp"
+    CommandLine | re ".*/dev/tcp.*"
+    | re ".*/dev/udp.*"
+falsepositives:
+  - Administrators using /dev/tcp or /dev/udp for legitimate network testing or development.
+  - Debugging tools utilizing network sockets.
+level: high
+```

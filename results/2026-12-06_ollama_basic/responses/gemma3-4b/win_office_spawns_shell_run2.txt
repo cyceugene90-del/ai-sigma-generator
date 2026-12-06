@@ -1,0 +1,31 @@
+```yaml
+name: Suspicious Shell Execution with Office
+severity: high
+fields:
+  - name: process.executable
+    type: string
+    match:
+      - contains: "winword.exe"
+        description: Microsoft Word
+      - contains: "excel.exe"
+        description: Microsoft Excel
+      - contains: "powerpnt.exe"
+        description: Microsoft PowerPoint
+      - contains: "outlook.exe"
+        description: Microsoft Outlook
+  - name: process.commandline
+    type: string
+    match:
+      - contains: "powershell.exe"
+        description: PowerShell execution
+      - contains: "cmd.exe"
+        description: Command Shell execution
+      - contains: "wscript.exe"
+        description: Windows Script Host execution
+      - contains: "cscript.exe"
+        description: Windows Script Host execution
+      - contains: "mshta.exe"
+        description: Microsoft HTML Host execution
+    threshold: 1
+    negate: true
+```

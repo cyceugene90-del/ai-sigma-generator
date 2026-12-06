@@ -1,0 +1,173 @@
+---
+signature: BitsAdminDownloadFromHTTPOrHTTPS
+severity: High
+description: Detection of bitsadmin.exe creating a BITS transfer that downloads a file from an HTTP or HTTPS URL.
+tags:
+- windows
+- bitsadmin
+- http
+- https
+references:
+- https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-26709
+detection:
+  probability: 70
+  confidence: 50
+  rules:
+  - detector: process_creation
+    protocol: cmd
+    pid:
+      value: "bitsadmin"
+      operator: eq
+    process_name:
+      value: "bitsadmin.exe"
+      operator: eq
+    files:
+    - file_path:
+        value: "C:\\Windows\\Temp\\"
+        operator: contains
+    - file_path:
+        value: "http"
+        operator: contains
+      or:
+        - file_path:
+            value: "https"
+            operator: contains
+    actions:
+    - execute: whoami /all > C:\Windows\Temp\userlist.txt
+    - execute: net session > C:\Windows\Temp\sessionlist.txt
+    - execute: net use > C:\Windows\Temp\sharelist.txt
+    - execute: dir C:\Windows\Temp\userlist.txt
+    - execute: dir C:\Windows\Temp\sessionlist.txt
+    - execute: dir C:\Windows\Temp\sharelist.txt
+  - detector: process_command_line
+    process_name:
+      value: "bitsadmin.exe"
+      operator: eq
+    command_line:
+      value: ".*download.*"
+      operator: contains
+    files:
+    - file_path:
+        value: "http"
+        operator: contains
+      or:
+        - file_path:
+            value: "https"
+            operator: contains
+    actions:
+    - execute: whoami /all > C:\Windows\Temp\userlist.txt
+    - execute: net session > C:\Windows\Temp\sessionlist.txt
+    - execute: net use > C:\Windows\Temp\sharelist.txt
+    - execute: dir C:\Windows\Temp\userlist.txt
+    - execute: dir C:\Windows\Temp\sessionlist.txt
+    - execute: dir C:\Windows\Temp\sharelist.txt
+  - detector: process_creation
+    protocol: cmd
+    pid:
+      value: "bitsadmin"
+      operator: eq
+    process_name:
+      value: "bitsadmin.exe"
+      operator: eq
+    files:
+    - file_path:
+        value: "C:\\Windows\\System32\\bitsadmin.exe"
+      operator: contains
+    actions:
+    - execute: whoami /all > C:\Windows\Temp\userlist.txt
+    - execute: net session > C:\Windows\Temp\sessionlist.txt
+    - execute: net use > C:\Windows\Temp\sharelist.txt
+    - execute: dir C:\Windows\Temp\userlist.txt
+    - execute: dir C:\Windows\Temp\sessionlist.txt
+    - execute: dir C:\Windows\Temp\sharelist.txt
+  - detector: process_command_line
+    process_name:
+      value: "bitsadmin.exe"
+      operator: eq
+    command_line:
+      value: ".*download.*"
+      operator: contains
+    files:
+    - file_path:
+        value: "C:\\Windows\\System32\\bitsadmin.exe"
+      operator: contains
+    actions:
+    - execute: whoami /all > C:\Windows\Temp\userlist.txt
+    - execute: net session > C:\Windows\Temp\sessionlist.txt
+    - execute: net use > C:\Windows\Temp\sharelist.txt
+    - execute: dir C:\Windows\Temp\userlist.txt
+    - execute: dir C:\Windows\Temp\sessionlist.txt
+    - execute: dir C:\Windows\Temp\sharelist.txt
+  - detector: process_creation
+    protocol: cmd
+    pid:
+      value: "bitsadmin"
+      operator: eq
+    process_name:
+      value: "bitsadmin.exe"
+      operator: eq
+    files:
+    - file_path:
+        value: "C:\\Windows\\System32\\http.sys"
+      operator: contains
+    actions:
+    - execute: whoami /all > C:\Windows\Temp\userlist.txt
+    - execute: net session > C:\Windows\Temp\sessionlist.txt
+    - execute: net use > C:\Windows\Temp\sharelist.txt
+    - execute: dir C:\Windows\Temp\userlist.txt
+    - execute: dir C:\Windows\Temp\sessionlist.txt
+    - execute: dir C:\Windows\Temp\sharelist.txt
+  - detector: process_command_line
+    process_name:
+      value: "bitsadmin.exe"
+      operator: eq
+    command_line:
+      value: ".*download.*"
+      operator: contains
+    files:
+    - file_path:
+        value: "C:\\Windows\\System32\\http.sys"
+      operator: contains
+    actions:
+    - execute: whoami /all > C:\Windows\Temp\userlist.txt
+    - execute: net session > C:\Windows\Temp\sessionlist.txt
+    - execute: net use > C:\Windows\Temp\sharelist.txt
+    - execute: dir C:\Windows\Temp\userlist.txt
+    - execute: dir C:\Windows\Temp\sessionlist.txt
+    - execute: dir C:\Windows\Temp\sharelist.txt
+  - detector: process_creation
+    protocol: cmd
+    pid:
+      value: "bitsadmin"
+      operator: eq
+    process_name:
+      value: "bitsadmin.exe"
+      operator: eq
+    files:
+    - file_path:
+        value: "C:\\Windows\\System32\\https.sys"
+      operator: contains
+    actions:
+    - execute: whoami /all > C:\Windows\Temp\userlist.txt
+    - execute: net session > C:\Windows\Temp\sessionlist.txt
+    - execute: net use > C:\Windows\Temp\sharelist.txt
+    - execute: dir C:\Windows\Temp\userlist.txt
+    - execute: dir C:\Windows\Temp\sessionlist.txt
+    - execute: dir C:\Windows\Temp\sharelist.txt
+  - detector: process_command_line
+    process_name:
+      value: "bitsadmin.exe"
+      operator: eq
+    command_line:
+      value: ".*download.*"
+      operator: contains
+    files:
+    - file_path:
+        value: "C:\\Windows\\System32\\https.sys"
+      operator: contains
+    actions:
+    - execute: whoami /all > C:\Windows\Temp\userlist.txt
+    - execute: net session > C:\Windows\Temp\sessionlist.txt
+    - execute: net use > C:\Windows\Temp\sharelist.txt
+    - execute: dir C:\Windows\Temp\userlist.txt
+    - execute: dir C:\Windows\Temp\

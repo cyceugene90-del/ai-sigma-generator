@@ -1,0 +1,159 @@
+---
+signature: Squiblydoo Attack via regsvr32 and scrobj.dll
+severity: High
+tags:
+- Squiblydoo
+- Squiblydoo Attack
+- Squiblydoo Attack via regsvr32
+- Squiblydoo Attack via scrobj.dll
+event_fields:
+- event.received.timestamp
+- process.name
+- process.pid
+- process.parent.name
+- process.parent.pid
+- process.command_line
+- process.user.username
+- process.user.domain
+insight: A process using regsvr32 to register a COM object via scrobj.dll has attempted to fetch a scriptlet (.sct) from a remote URL. This is indicative of the Squiblydoo attack vector, where a malicious scriptlet is executed through a legitimate-looking COM registration.
+detectors:
+- rule:
+    schema: sigma://rules-core/rules/transforms/transform.yml
+    transform:
+      - condition: process.name == "regsvr32"
+        add_field: process.name
+      - condition: process.command_line.contains("scrobj.dll")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains(".sct")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL")
+        add_field: process.command_line
+      - condition: process.command_line.contains("URL

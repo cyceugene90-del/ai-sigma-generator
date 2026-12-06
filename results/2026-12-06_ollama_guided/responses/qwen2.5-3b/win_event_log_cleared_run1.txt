@@ -1,0 +1,26 @@
+```
+---
+author: AutomatedSystemSecurity
+created: 2023-10-01
+modified: 2023-10-01
+title: Detect Windows Event Log Cleared with wevtutil
+id: 9f8e7a5d-1234-5678-90ab-cdef12345678
+status: experimental
+description: Detects a Windows event log being cleared with the wevtutil command-line tool.
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: all
+  expressions:
+  - Image: |
+      (CommandLine | contains "wevtutil") | and | (CommandLine | contains "clear")
+  level: high
+  tags:
+    - attack.execution
+    - attack.t1059.001
+  falsepositives:
+    - Normal administrative use of wevtutil
+  author: AutomatedSystemSecurity
+  date: 2023-10-01
+```

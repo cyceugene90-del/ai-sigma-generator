@@ -1,0 +1,20 @@
+```yaml
+name: "Reverse Shell - /dev/tcp/udp"
+severity: "high"
+status: "detection"
+attack_type: "command_and_control"
+data_source: "process_list"
+fields:
+  - name: command_line
+    type: "string"
+    pattern: "bash /dev/tcp/.*"
+    or: true
+    patterns:
+      - "bash /dev/udp/.*"
+    reference_url: "https://github.com/corbert/bash-reverse-shell-detection"
+tags:
+  - "reverse_shell"
+  - "linux"
+  - "bash"
+  - "command_and_control"
+```

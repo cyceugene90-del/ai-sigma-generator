@@ -1,0 +1,22 @@
+```yml
+title: Schtasks.exe Creating Scheduled Task in User-Writable Folder
+id: 2e3f4d4f-7a5e-4d23-8f3b-9c4d8b3f2a1a
+status: experimental
+description: Detects schtasks.exe creating a scheduled task whose program lives in a user-writable folder.
+author: Detection Engineer
+date: 2023-12-15
+tags:
+  - attack.execution
+  - attack.T1059.001
+  - attack.T1210.001
+  - attack.T1210.002
+  - attack.T1210.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: Image | contains: schtasks.exe and CommandLine | contains: /create and (ParentImage | contains: C:\Users\Public or ParentImage | contains: C:\ProgramData or ParentImage | contains: C:\Users\%USERPROFILE%\Downloads)
+  falsepositives:
+    - Normal administrative use
+  level: high
+```

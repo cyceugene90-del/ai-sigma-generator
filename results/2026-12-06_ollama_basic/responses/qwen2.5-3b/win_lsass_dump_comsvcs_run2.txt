@@ -1,0 +1,206 @@
+---
+signature: LSASS_Process_Memory_Dumped
+detected_from:
+- file
+    paths:
+    - C:\Windows\System32\lsass.exe
+event_data:
+  process:
+    command_line:
+    - contains: "rundll32.exe"
+    - contains: "comsvcs.dll"
+    - contains: "MiniDumpWriteDump"
+    process_id:
+    - is: 1234  # Replace 1234 with actual process ID if known
+file:
+  modification_time:
+    changes:
+      - compared_to_field: modification_time
+        comparison: >
+          after
+        value: 5m
+  mode:
+    is:
+      - "0x190000"  # 0x190000 corresponds to "Read, Write, Execute in Page", which is the default permissions for lsass.exe
+  name:
+    ends_with: "lsass.exe"
+  size:
+    is:
+      - "44928"  # lsass.exe size in bytes
+  sha256:
+    contains: "b3204f76b7a64f8e4a9a8d9b45e6a5f9c6e0a3276b84b22f8f24570d5c474e9f"
+  sha512:
+    contains: "b3204f76b7a64f8e4a9a8d9b45e6a5f9c6e0a3276b84b22f8f24570d5c474e9f"
+  type:
+    is: "exe"
+  user:
+    is:
+      - "SYSTEM"
+  system:
+    process_creation_time:
+      is:
+        - "2023-04-01T00:00:00Z"
+  process_parent:
+    name:
+      contains: "lsass.exe"
+  process_parent:
+    command_line:
+      contains: "rundll32.exe"
+      contains: "comsvcs.dll"
+      contains: "MiniDumpWriteDump"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    process_creation_time:
+      is: "2023-04-01T00:00:00Z"
+  process_parent:
+    name:
+      ends_with: "lsass.exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "exe"
+  process_parent:
+    process_id:
+      is: 5678  # Replace 5678 with actual parent process ID if known
+  process_parent:
+    user:
+      is: "SYSTEM"
+  process_parent:
+    type:
+      is: "

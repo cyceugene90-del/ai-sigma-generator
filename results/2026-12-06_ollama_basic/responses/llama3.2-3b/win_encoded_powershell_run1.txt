@@ -1,0 +1,26 @@
+```yml
+{
+  "name": "Base64 Encoded PowerShell Command",
+  "description": "Detects PowerShell being started with a Base64-encoded command",
+  "type": "anomaly",
+  "tags": ["powershell", "base64"],
+  "tactics": ["Obfuscation"],
+  "techniques": ["T1003"],
+  "score": 0.5,
+  "conditions": [
+    {
+      "condition": "process_creation",
+      "file_name": ["powershell.exe", "powershell7.exe"],
+      "file_type": "executable",
+      "process_creation_time": "1h",
+      "command_line": {
+        "contains": {
+          "base64": {
+            "value": ".*"
+          }
+        }
+      }
+    }
+  ]
+}
+```

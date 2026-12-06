@@ -1,0 +1,65 @@
+```yml
+{
+  "name": "Added to Local Administrators Group",
+  "description": "Detects an account being added to the local Administrators group with net.exe or net1.exe",
+  "pattern": [
+    {
+      "all": [
+        {
+          "type": "process",
+          "name": ["net.exe", "net1.exe"],
+          "paths": ["C:\\Windows\\System32\\net.exe", "C:\\Windows\\System32\\net1.exe"]
+        },
+        {
+          "type": "process",
+          "name": ["net.exe", "net1.exe"],
+          "paths": ["C:\\Windows\\System32\\net.exe", "C:\\Windows\\System32\\net1.exe"]
+        }
+      ]
+    },
+    {
+      "all": [
+        {
+          "type": "registry",
+          "key": ["HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell"],
+          "value": ["S-1-5-32-544"]
+        }
+      ]
+    },
+    {
+      "all": [
+        {
+          "type": "registry",
+          "key": ["HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell"],
+          "value": ["S-1-5-32-544"]
+        },
+        {
+          "type": "registry",
+          "key": ["HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell\\LocalGroups"],
+          "value": ["S-1-5-32-544"]
+        }
+      ]
+    }
+  ],
+  "anomaly_score": 0.5,
+  "description_fields": [
+    {
+      "name": "event_data",
+      "fields": [
+        {
+          "name": "process_name",
+          "regex": "\\b(net|net1)\\b"
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "local-administrators-group"
+  ],
+  "threshold": 0.5,
+  "malicious_tags": [],
+  "id": "d4c3f6e4-7c5f-11ec-9f1f-00c04fc2dd7c",
+  "version": 1,
+  "last_updated": "2022-01-01T00:00:00.000000"
+}
+```

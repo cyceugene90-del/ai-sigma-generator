@@ -1,0 +1,22 @@
+```yaml
+name: VSS Shadow Copy Deletion - Silent Detection
+severity: informational
+description: Detects the use of vssadmin or wmic to delete Volume Shadow Copies, a common precursor to ransomware activity.  This rule is for monitoring and investigation only, not for triggering alerts.
+query:
+  activity:
+    - name: "vssadmin"
+      keywords:
+        - "delete"
+        - "shadowcopy"
+    - name: "wmic"
+      keywords:
+        - "shadowcopy"
+        - "delete"
+  condition: false  # No alert trigger
+  tags:
+    - shadowcopy
+    - vssadmin
+    - wmic
+    - ransomware
+    - silent
+```

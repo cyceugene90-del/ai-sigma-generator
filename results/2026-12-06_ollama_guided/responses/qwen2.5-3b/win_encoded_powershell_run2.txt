@@ -1,0 +1,23 @@
+```
+---
+id: 987c45d4-78a9-423d-8b92-4715b7d379e7
+title: Detect PowerShell with Base64-encoded command line
+status: experimental
+author: SigmaTeam
+date: 2023-04-15
+description: Detects PowerShell (Windows PowerShell or PowerShell 7) being started with a Base64-encoded command passed on the command line, even if the binary is renamed.
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    (CommandLine | re.match("(?i)^\s*base64\s+decode\s+command\s+with\s+powershell$") | or (CommandLine | contains | "base64")) and
+    (CommandLine | re.match("(?i)^\s*powershell\s+exe\s+with\s+base64\s+encoded\s+command\s+line$") | or (CommandLine | contains | "powershell.exe"))
+  level: high
+tags:
+  - attack.execution
+  - attack.t1059.001
+falsepositives:
+  - "Normal PowerShell usage may trigger this rule."
+  - "Renamed PowerShell binaries may cause false positives."
+```

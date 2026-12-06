@@ -1,0 +1,125 @@
+```yml
+rules:
+  - id: certutil_download
+    name: Windows certutil Utility Download
+    description: 'Detects the built-in Windows certutil utility being used to download a file from a web URL'
+    tags:
+      - threat_type:Abuse
+      - attack_type:Data Exfiltration
+    severity: HIGH
+    description: 'The certutil utility is used to download a file from a web URL. This is a potential indicator of malicious activity.'
+    filter:
+      all:
+        - type: network
+          category: outgoing
+          protocol: tcp
+          destination:
+            port: 80
+            protocol: tcp
+            service: http
+            or
+            port: 443
+            protocol: tcp
+            service: https
+          data:
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$|.*\.exe$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*\.exe$|.*\.zip$|.*\.rar$|.*\.rar$|.*\.zip$
+              description: File extension
+            - type: string
+              value: ^.*

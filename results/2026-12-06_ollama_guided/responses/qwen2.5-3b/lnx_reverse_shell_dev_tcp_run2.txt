@@ -1,0 +1,24 @@
+```yaml
+---
+status: experimental
+id: 5f41e4b9-62c8-445d-8c94-8020a640d56c
+title: Detect Linux command line that opens a reverse shell using bash /dev/tcp or /dev/udp
+id: c64a0d5e-9b9a-407f-847c-4b927079114d
+description: A Linux process creation event that matches the criteria of opening a reverse shell using bash /dev/tcp or /dev/udp.
+author: SigmaTeam
+date: 2023-07-15
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  expressions:
+  - Image: /bin/bash
+    CommandLine: \|\| /dev/tcp
+    CommandLine: \|\| /dev/udp
+  level: high
+  falsepositives:
+    - Normal administrative use
+  tags:
+    - attack.execution
+    - attack.t1059.001
+```

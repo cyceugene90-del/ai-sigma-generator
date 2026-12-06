@@ -1,0 +1,208 @@
+---
+signature: Unusual certutil activity to download file from URL
+description: certutil.exe is being used to download a file from a URL, which is unusual behavior.
+event_to_match:
+  - event: 2007
+    schema_uri: https://schemas.microsoft.com/intrusiondetect/2015/Windows/EventLog/Security
+  - event: 4688
+    schema_uri: https://schemas.microsoft.com/intrusiondetect/2015/Windows/SecurityAudit
+detectors:
+  - detector:
+      rule: Windows-Event-Log
+      events:
+        - event: 4688
+          values:
+            - ProcessName: certutil.exe
+            - CommandLine: contains: "url"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+    score: 5
+  - detector:
+      rule: Windows-Process-Create
+      events:
+        - event: 4688
+          values:
+            - ProcessName: certutil.exe
+            - CommandLine: contains: "url"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "http"
+            - Path: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-Process-Create
+      events:
+        - event: 4688
+          values:
+            - ProcessName: certutil.exe
+            - CommandLine: contains: "http"
+            - CommandLine: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-Process-Create
+      events:
+        - event: 4688
+          values:
+            - ProcessName: certutil.exe
+            - CommandLine: contains: "url"
+            - CommandLine: contains: "http"
+            - CommandLine: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+            - Path: contains: "http"
+            - Path: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+            - Path: contains: "http"
+            - Path: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+            - Path: contains: "http"
+            - Path: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+            - Path: contains: "http"
+            - Path: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+            - Path: contains: "http"
+            - Path: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+            - Path: contains: "http"
+            - Path: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+            - Path: contains: "http"
+            - Path: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+            - Path: contains: "http"
+            - Path: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+            - Path: contains: "http"
+            - Path: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+            - Path: contains: "http"
+            - Path: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+            - Path: contains: "http"
+            - Path: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+            - Path: contains: "http"
+            - Path: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+            - Path: contains: "http"
+            - Path: contains: "https"
+    score: 5
+  - detector:
+      rule: Windows-File-Change
+      events:
+        - event: 3391
+          values:
+            - ProcessName: certutil.exe
+            - Path: contains: "url"
+            - Path: contains: "http"
+            -

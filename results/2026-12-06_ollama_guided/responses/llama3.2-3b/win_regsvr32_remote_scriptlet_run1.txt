@@ -1,0 +1,24 @@
+---
+id: 2f5d6c7c-7f9a-4c4d-8d9e-3e8c2f7a6d4a
+status: experimental
+title: Squiblydoo Detection
+description: Detects regsvr32 being used to fetch and run a COM scriptlet (.sct) from a remote URL through scrobj.dll
+author: [Your Name]
+date: 2023-12-15
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - technique.t1059.001
+  - technique.t1210.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: 
+    Image | contains: regsvr32.exe
+    CommandLine | contains: scrobj.dll
+    CommandLine | contains: .sct
+    CommandLine | contains: |re:https?://
+  falsepositives:
+    - Legitimate use of regsvr32.exe
+  level: high

@@ -1,0 +1,19 @@
+```yml
+id: 6c4f5f7d-7a8a-4c7b-9e2a-8c4a3b2c1d4e
+status: experimental
+title: Abused certutil Download
+description: Detects certutil being used to download a file from a web URL
+author: [Your Name]
+date: 2023-12-31
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: 
+    Image | contains: certutil.exe
+    CommandLine | contains: |all: (|contains: -url |contains: -download |contains: -get |contains: -fetch |contains: -retrieve |contains: -fetchurl)
+  level: high
+falsepositives:
+  - Legitimate use of certutil for hashing files
+level: low
+```

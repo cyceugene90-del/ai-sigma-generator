@@ -1,0 +1,47 @@
+```yml
+id: 0f2f0e4d-8d7a-4c8a-9e6d-8c4c0d4b2b2a
+title: Piping Download Output into Shell Interpreter
+status: experimental
+description: Detects curl or wget output being piped into a shell interpreter.
+author: [Your Name]
+date: 2023-12-31
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  condition: 
+    Image | contains: /bin/sh
+    Image | contains: /bin/bash
+    Image | contains: /bin/zsh
+    Image | contains: /bin/dash
+    CommandLine | contains: |all: (curl|wget) |contains: |pipe
+    CommandLine | contains: |all: (curl|wget) |contains: |sudo
+    ParentImage | contains: /bin/sh
+    ParentImage | contains: /bin/bash
+    ParentImage | contains: /bin/zsh
+    ParentImage | contains: /bin/dash
+    User | contains: root
+    User | contains: bin
+    User | contains: daemon
+    User | contains: uucp
+    User | contains: sync
+    User | contains: games
+    User | contains: news
+    User | contains: mail
+    User | contains: lp
+    User | contains: maildrop
+    User | contains: postfix
+    User | contains: cron
+    User | contains: apache
+    User | contains: httpd
+    User | contains: nginx
+    User | contains: mysql
+    User | contains: postgres
+    User | contains: mysql
+    User | contains: postgres
+    CommandLine | contains: |all: (curl|wget) |contains: |pipe
+    CommandLine | contains: |all: (curl|wget) |contains: |sudo
+  falsepositives:
+    - Normal administrative use
+  level: HIGH
+```

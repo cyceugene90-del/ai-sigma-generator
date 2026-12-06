@@ -1,0 +1,26 @@
+```yaml
+---
+author: AutomatedSecurityBot
+created: 2023-07-15
+modified: 2023-07-15
+title: Detect Volume Shadow Copies being deleted
+id: 5f89a4d5-476d-406f-8778-8a43d2a78b6e
+status: experimental
+description: Detects vssadmin or wmic commands to delete volume shadow copies, potentially indicative of ransomware activity.
+tags:
+- attack.execution
+- attack.ransomware
+- attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    (CommandLine |contains| "vssadmin") |or| (CommandLine |contains| "wmic") |and|
+    (CommandLine |contains| "Delete") |and|
+    (CommandLine |contains| "ShadowCopy") |and|
+    (CommandLine |contains| "Volume")
+falsepositives:
+  - "False positives may occur with legitimate use of vssadmin and wmic for volume management."
+level: high
+```

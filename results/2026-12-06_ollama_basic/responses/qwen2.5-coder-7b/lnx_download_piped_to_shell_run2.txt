@@ -1,0 +1,23 @@
+```yaml
+title: Suspicious Command Execution with curl or wget
+id: 12345678-1234-1234-1234-1234567890ab
+status: test
+description: Detects suspicious command execution where curl or wget output is piped straight into a shell interpreter, optionally through sudo.
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    command|re: '(curl|wget)\s+(http[s]?://\S+)\s*\|\s*(sh|bash|zsh|dash)'
+    or:
+      command|re: '(sudo\s+)?(curl|wget)\s+(http[s]?://\S+)\s*\|\s*(sh|bash|zsh|dash)'
+  condition: selection
+falsepositives:
+  - Legitimate use of curl or wget for legitimate purposes.
+fields:
+  - command
+  - parent_command
+  - user
+  - source_ip
+  - destination_ip
+```

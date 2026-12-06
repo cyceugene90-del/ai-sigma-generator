@@ -1,0 +1,29 @@
+```yaml
+title: Admin Group Addition via net.exe
+id: 123e4567-e89b-12d3-a456-426614174000
+status: experimental
+description: Detects the addition of an account to the local Administrators group using net.exe or net1.exe.
+author: Sigma Detection Engineer
+date: 2023-10-27
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    (
+      CommandLine | contains "net.exe"
+      # OR
+      CommandLine | contains "net1.exe"
+    )
+    AND
+    Image | contains "C:\\Windows\\System32\\net.exe"
+    AND
+    User | contains "Administrator"
+falsepositives:
+  - "Normal administrative tasks involving net.exe for user management."
+  - "Scheduled tasks or scripts that legitimately use net.exe."
+level: high
+```

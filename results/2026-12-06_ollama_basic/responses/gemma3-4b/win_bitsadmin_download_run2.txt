@@ -1,0 +1,29 @@
+```yaml
+name: BITS_HTTP_Download
+severity: high
+description: Detects BITSadmin.exe initiating HTTP/HTTPS file downloads.
+attack_type: Malware.BitTorrent
+actor: BITSadmin.exe
+query:
+  activity:
+    - process:
+        name: bitsadmin.exe
+    - process:
+        name: powershell.exe
+        command: "Invoke-WebRequest"
+    - network:
+        destination:
+          ip:
+            - type: HTTP
+            - type: HTTPS
+        file_name:
+          regex: ".*\.exe$"
+          max_size: 1000000 # 1MB - Adjust as needed
+        url:
+          regex: "http[s]?://.*"
+  negative_lookups:
+    - file:
+        name: BITSadmin.exe
+        action: list_jobs
+        action: cancel_jobs
+```

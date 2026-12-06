@@ -1,0 +1,27 @@
+```yaml
+name: PowerShell_Base64_Command
+severity: high
+description: Detects PowerShell execution with a Base64-encoded command line argument.
+attack_type: Command Injection, Malware
+log_source: Windows
+product: Sigma
+reporter: Threat Detection
+fields:
+  - name: command_line
+    type: string
+    description: The command line used to execute the process.
+    pattern: "^powershell.exe\\s+(.*)$"
+    condition: |
+      command_line =~ /powershell\.exe/i and
+      command_line.matches('[^ ]*\\s+([A-Za-z0-9+/]+)=([^ ]*)' | '([A-Za-z0-9+/]+)\\s*[A-Za-z0-9+/]+') and
+      command_line.matches('[^ ]*\\s+([A-Za-z0-9+/]+)=([^ ]*)' | '([A-Za-z0-9+/]+)\\s*[A-Za-z0-9+/]+')
+  - name: process_name
+    type: string
+    description: The name of the process being executed.
+    condition: command_line =~ /powershell\.exe/i
+tags:
+  - PowerShell
+  - Command Injection
+  - Base64
+  - Malware
+```

@@ -1,0 +1,25 @@
+```yaml
+name: BITS_HTTP_Download
+severity: 2
+fields:
+  - name: process.executable
+    type: string
+    patterns:
+      - bitsadmin.exe
+  - name: network.destination
+    type: string
+    patterns:
+      - http
+      - https
+  - name: file.path
+    type: string
+    patterns:
+      - /download/
+      - /get/
+      - /download.php
+      - /get.php
+      - /download.aspx
+      - /get.aspx
+    negate: true
+description: Detect bitsadmin.exe creating a BITS transfer that downloads a file from an HTTP or HTTPS URL. Listing or cancelling BITS jobs must not alert.
+```

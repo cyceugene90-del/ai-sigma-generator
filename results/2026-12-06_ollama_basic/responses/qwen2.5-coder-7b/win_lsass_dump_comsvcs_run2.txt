@@ -1,0 +1,25 @@
+```yaml
+title: LSASS Memory Dump via rundll32
+id: 12345678-1234-1234-1234-1234567890ab
+status: test
+description: Detects attempts to dump LSASS process memory by calling the MiniDump export of comsvcs.dll through rundll32.
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image: '*\\rundll32.exe'
+    CommandLine: '*comsvcs.dll,MiniDump*'
+    or:
+      CommandLine: '*comsvcs.dll,#1*'
+  condition: selection
+falsepositives:
+  - Legitimate use of rundll32 for legitimate purposes
+references:
+  - https://www.microsoft.com/en-us/download/details.aspx?id=17630
+  - https://www.microsoft.com/en-us/download/details.aspx?id=17631
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.t1055
+```

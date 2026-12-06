@@ -1,0 +1,32 @@
+```yml
+id: 5f4dcc9d-7e1a-4b3f-a5b7-0a2e9d9c59c9
+status: experimental
+title: Linux Reverse Shell via /dev/tcp or /dev/udp
+description: Detects a Linux process that creates a reverse shell using the bash /dev/tcp or /dev/udp pseudo-devices.
+author: [Your Name]
+date: 2023-12-31
+logsource:
+  category: process_creation
+  product: linux
+  type: file
+  fields:
+    - Image
+    - CommandLine
+    - ParentImage
+    - User
+    - CurrentDirectory
+detection:
+  condition:
+    file CommandLine | contains (bash | /dev/tcp | /dev/udp)
+  phase: initial
+  track: true
+  tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.t1210.001
+    - attack.t1211.001
+  level: medium
+  falsepositives:
+    - Normal use of bash
+    - Normal use of /dev/tcp or /dev/udp
+```

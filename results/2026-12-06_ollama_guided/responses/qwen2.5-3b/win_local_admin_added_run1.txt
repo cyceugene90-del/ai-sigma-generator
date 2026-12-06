@@ -1,0 +1,33 @@
+```yaml
+---
+author: SigmaTeam
+created: 2023-10-01
+detection:
+  condition: all
+  - CommandLine | contains: "net"
+  - CommandLine | contains: "net1"
+  - Image | contains: "net"
+  - Image | contains: "net1"
+  - User | contains: "Administrator"
+  - User | contains: "admin"
+  - ParentImage | contains: "explorer"
+  - ParentImage | contains: "svchost"
+  - ParentCommandLine | contains: "net"
+  - ParentCommandLine | contains: "net1"
+level: high
+modified: 2023-10-01
+name: Detect account added to local Administrators group
+id: 987c4a5d-786d-4c2a-9b8e-56a8a2f8c7d8
+logsource:
+  category: process_creation
+  product: windows
+description: Detects an account being added to the local Administrators group with net.exe or net1.exe. Logs must not alert on other group additions or group listings.
+title: Detect net.exe/net1.exe adding account to Administrators group
+status: experimental
+falsepositives:
+  - "False positive due to normal administrative use"
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - malware.malicious
+```

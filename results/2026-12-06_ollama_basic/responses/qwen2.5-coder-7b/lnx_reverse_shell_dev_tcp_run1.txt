@@ -1,0 +1,18 @@
+```yaml
+title: Linux Reverse Shell via Bash Pseudo-Devices
+id: 12345678-1234-1234-1234-1234567890ab
+description: Detects Linux commands that open a reverse shell using bash's /dev/tcp or /dev/udp pseudo-devices.
+status: test
+tags: linux, reverse-shell, bash
+detection:
+  selection:
+    command|contains: "/dev/tcp" or "/dev/udp"
+    command|contains: "bash"
+    command|contains: "exec"
+  condition: selection
+falsepositives:
+  - Legitimate use of bash for network communication
+level: critical
+references:
+  - https://www.sans.org/reading-room/whitepapers/forensics/linux-reverse-shell-detection
+```

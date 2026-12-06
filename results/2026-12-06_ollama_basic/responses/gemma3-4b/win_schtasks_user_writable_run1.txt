@@ -1,0 +1,25 @@
+```yaml
+name: Schtasks - Executable in User-Writable Folder
+severity: high
+fields:
+  - name: process.executable
+    type: string
+    query: schtasks.exe
+  - name: process.command_line
+    type: string
+    query: |
+      contains:
+        - "%TEMP%"
+        - "C:\\Users\\Public"
+        - "C:\\ProgramData"
+        - "C:\\Downloads"
+  - name: process.parent
+    type: string
+    query: |
+      contains:
+        - "%TEMP%"
+        - "C:\\Users\\Public"
+        - "C:\\ProgramData"
+        - "C:\\Downloads"
+condition: all
+```

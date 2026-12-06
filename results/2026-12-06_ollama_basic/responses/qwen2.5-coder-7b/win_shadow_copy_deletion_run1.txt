@@ -1,0 +1,18 @@
+```yaml
+title: Volume Shadow Copies Deletion by Ransomware
+id: 12345678-1234-1234-1234-1234567890ab
+status: experimental
+description: Detects Volume Shadow Copies being deleted by ransomware using vssadmin or wmic.
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: 'vssadmin.exe'
+    Image|endswith: 'wmic.exe'
+    CommandLine|contains: 'delete shadows'
+  condition: selection
+falsepositives:
+  - Legitimate administrative tasks
+level: critical
+```

@@ -1,0 +1,28 @@
+```yml
+{
+  "rules": [
+    {
+      "name": "Linux reverse shell via /dev/tcp or /dev/udp",
+      "description": "Detects a Linux command line that opens a reverse shell using the bash /dev/tcp or /dev/udp pseudo-devices",
+      "pattern": [
+        {
+          "type": "regex",
+          "regex": "(\\s*[^\\s]+)\\s*\\b(\\w+\\/dev\\/tcp|\\w+\\/dev\\/udp)\\s*\\b(\\w+)\\b"
+        }
+      ],
+      "severity": "high",
+      "description_fields": [
+        "command"
+      ],
+      "tags": [
+        "linux",
+        "reverse-shell",
+        "bash"
+      ],
+      "metadata": {
+        "author": "Detection Engineer"
+      }
+    }
+  ]
+}
+```

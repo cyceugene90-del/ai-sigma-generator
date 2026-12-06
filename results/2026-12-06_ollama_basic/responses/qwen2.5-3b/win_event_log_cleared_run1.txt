@@ -1,0 +1,27 @@
+---
+signature: Windows Event Log Cleared with wevtutil
+author: Sigma
+date: "2023-09-01"
+description: >
+    Detects a Windows event log being cleared using the wevtutil command-line tool.
+event:
+  - type: "LOG_EVENT"
+    source: "Windows"
+    severity: "INFO"
+    platform: "Windows"
+  - event_data:
+      LogName: ".*"
+      CommandLine: "wevtutil cl .*"
+condition: and(
+    @timestamp > "24 hours",
+    event_data.LogName =~ "^.*",
+    event_data.CommandLine =~ "^wevtutil cl .*$"
+)
+references:
+  - title: Windows Event Log Management
+    url: "https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/wsevtutil"
+  - title: wevtutil Command-Line Tool
+    url: "https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/wsevtutil"
+  - title: Microsoft Security Advisory MS15-070
+    url: "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/MS15-070"
+aws: []

@@ -1,0 +1,22 @@
+```yaml
+---
+status: experimental
+id: 987c45d0-6b7a-5b4c-893e-56a3c8d9e1f2
+title: Detect PowerShell with Base64-encoded command line
+description: Detects PowerShell (Windows PowerShell or PowerShell 7) being started with a Base64-encoded command passed on the command line.
+author: SigmaTeam
+date: 2023-04-15
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  condition: |
+    (CommandLine | contains "base64") &&
+    (CommandLine | re "(?i)^\s*\"[a-zA-Z0-9+/]{40,}\"")
+falsepositives: "False positives may occur with legitimate use of base64 encoding in PowerShell scripts."
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - malware-packaging
+```

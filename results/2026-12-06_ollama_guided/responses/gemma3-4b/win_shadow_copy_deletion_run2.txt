@@ -1,0 +1,22 @@
+```yaml
+title: VSSAdmin or WMIC Shadow Copy Deletion
+id: 76a8b2c1-4d9e-4a3f-8b9a-d1e2f3c4b5a6
+status: experimental
+description: Detects the use of vssadmin or wmic to delete Volume Shadow Copies, which is a common precursor to ransomware activity.
+author: Sigma Detection Engineer
+date: 2024-02-29
+tags:
+  - attack.subprocess.windows
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    CommandLine | contains "vssadmin delete shadows"
+    CommandLine | contains "wmic shadowstorage delete"
+  level: high
+falsepositives:
+  - Administrators routinely use vssadmin and wmic to manage shadow copies.
+  - Scheduled maintenance tasks may trigger these commands.
+```

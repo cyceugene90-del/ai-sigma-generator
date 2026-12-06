@@ -1,0 +1,24 @@
+```yaml
+title: Bitsadmin HTTP/HTTPS File Download Transfer
+id: 88689999-9999-4999-a999-999999999999
+status: experimental
+description: Detects bitsadmin.exe creating a BITS transfer that downloads a file from an HTTP or HTTPS URL.
+author: Sigma Detection Engineer
+date: 2024-02-29
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    (Image | contains "bitsadmin.exe" )
+    and
+    (CommandLine | contains "http://" )
+    or
+    (CommandLine | contains "https://" )
+  falsepositives:
+    - "Scheduled tasks or legitimate administrative use of bitsadmin may trigger this rule.  Review alerts carefully."
+  level: high
+```

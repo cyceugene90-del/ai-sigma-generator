@@ -1,0 +1,27 @@
+```yaml
+title: PowerShell with Base64 Command Line Argument
+id: 76a8d4e9-9b3d-4a7a-a93f-9d6e1a2b3c4d
+status: experimental
+description: Detects PowerShell being started with a Base64-encoded command line argument.
+author: Sigma Detection Engineer
+date: 2023-10-27
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    (
+      ParentImage | contains "powershell.exe"
+      | or
+      ParentImage | contains "pwsh.exe"
+    )
+    and
+    CommandLine | re ".+base64"
+  level: high
+falsepositives:
+  - Administrators routinely use PowerShell with base64 encoded commands for legitimate purposes.
+  - Scheduled tasks or scripts may execute PowerShell with base64 encoded arguments.
+```

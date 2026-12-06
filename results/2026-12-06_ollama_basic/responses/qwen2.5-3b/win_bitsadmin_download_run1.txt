@@ -1,0 +1,23 @@
+```yaml
+"id": "b3d964f3-9587-492d-861f-82406c5f204e"
+"status": "active"
+"description": "Detect bitsadmin.exe creating a BITS transfer that downloads a file from an HTTP or HTTPS URL."
+"severity": "high"
+"tags": ["bitsadmin", "httphttps", "malware", "download"]
+"timestamp": ""
+"fields": [
+    "process_command_line": "bitsadmin /transfer <transfer_name> <command>"
+]
+"event": "process_creation"
+"detectors": [
+    {
+        "type": "event",
+        "trigger": "process_command_line",
+        "condition": "process_command_line =~ /bitsadmin /transfer .* (https?://).*download"
+    }
+]
+"references": [
+    "url": "https://technet.microsoft.com/en-us/library/cc753199(v=ws.11).aspx"
+]
+"solution": "Review BITS transfer jobs and ensure they are not being used for unauthorized downloads."
+```

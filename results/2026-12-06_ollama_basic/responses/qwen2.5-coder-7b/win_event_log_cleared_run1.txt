@@ -1,0 +1,121 @@
+```yaml
+title: Windows Event Log Cleared with wevtutil
+id: 12345678-1234-1234-1234-1234567890ab
+status: test
+description: Detects when the wevtutil command-line tool is used to clear Windows event logs, excluding queries.
+logsource:
+  category: System
+  product: windows
+detection:
+  selection:
+    EventID: 4663
+    Message: "*wevtutil*clear*"
+  condition: selection and not Message contains "query"
+falsepositives:
+  - Legitimate use of wevtutil for log management
+references:
+  - https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+tags:
+  - attack.privilege_escalation
+  - attack.t1070
+  - attack.t1070.004
+  - attack.t1070.005
+  - attack.t1070.006
+  - attack.t1070.007
+  - attack.t1070.008
+  - attack.t1070.009
+  - attack.t1070.010
+  - attack.t1070.011
+  - attack.t1070.012
+  - attack.t1070.013
+  - attack.t1070.014
+  - attack.t1070.015
+  - attack.t1070.016
+  - attack.t1070.017
+  - attack.t1070.018
+  - attack.t1070.019
+  - attack.t1070.020
+  - attack.t1070.021
+  - attack.t1070.022
+  - attack.t1070.023
+  - attack.t1070.024
+  - attack.t1070.025
+  - attack.t1070.026
+  - attack.t1070.027
+  - attack.t1070.028
+  - attack.t1070.029
+  - attack.t1070.030
+  - attack.t1070.031
+  - attack.t1070.032
+  - attack.t1070.033
+  - attack.t1070.034
+  - attack.t1070.035
+  - attack.t1070.036
+  - attack.t1070.037
+  - attack.t1070.038
+  - attack.t1070.039
+  - attack.t1070.040
+  - attack.t1070.041
+  - attack.t1070.042
+  - attack.t1070.043
+  - attack.t1070.044
+  - attack.t1070.045
+  - attack.t1070.046
+  - attack.t1070.047
+  - attack.t1070.048
+  - attack.t1070.049
+  - attack.t1070.050
+  - attack.t1070.051
+  - attack.t1070.052
+  - attack.t1070.053
+  - attack.t1070.054
+  - attack.t1070.055
+  - attack.t1070.056
+  - attack.t1070.057
+  - attack.t1070.058
+  - attack.t1070.059
+  - attack.t1070.060
+  - attack.t1070.061
+  - attack.t1070.062
+  - attack.t1070.063
+  - attack.t1070.064
+  - attack.t1070.065
+  - attack.t1070.066
+  - attack.t1070.067
+  - attack.t1070.068
+  - attack.t1070.069
+  - attack.t1070.070
+  - attack.t1070.071
+  - attack.t1070.072
+  - attack.t1070.073
+  - attack.t1070.074
+  - attack.t1070.075
+  - attack.t1070.076
+  - attack.t1070.077
+  - attack.t1070.078
+  - attack.t1070.079
+  - attack.t1070.080
+  - attack.t1070.081
+  - attack.t1070.082
+  - attack.t1070.083
+  - attack.t1070.084
+  - attack.t1070.085
+  - attack.t1070.086
+  - attack.t1070.087
+  - attack.t1070.088
+  - attack.t1070.089
+  - attack.t1070.090
+  - attack.t1070.091
+  - attack.t1070.092
+  - attack.t1070.093
+  - attack.t1070.094
+  - attack.t1070.095
+  - attack.t1070.096
+  - attack.t1070.097
+  - attack.t1070.098
+  - attack.t1070.099
+  - attack.t1070.100
+  - attack.t1070.101
+  - attack.t1070.102
+  - attack.t1070.103
+  - attack.t1070.

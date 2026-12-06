@@ -1,0 +1,121 @@
+```yaml
+name: Squiblydoo - Regsvr32 COM Scriptlet Download
+severity: high
+status: detection
+attack_stage: attack.execution
+actor:
+  - any
+query:
+  - process.name: regsvr32.exe
+    target.path: "%TEMP%\regsvr32.exe"
+    file.name: "%TEMP%\*.sct"
+    file.type: "scriptlet"
+    network.destination:
+      - dst: "https://*"
+      - dst: "http://*"
+    process.children:
+      - process.name: scrobj.dll
+    event.type: "file.download"
+  - process.name: scrobj.dll
+    event.type: "process.spawn"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process.name: regsvr32.exe
+    process.parent: scrobj.dll
+  - process.name: regsvr32.exe
+    process.parent: "%TEMP%\regsvr32.exe"
+  - process

@@ -1,0 +1,112 @@
+```yaml
+id: PowerShellBase64EncodedCommand
+name: Detect PowerShell with Base64-encoded command
+description: This rule detects PowerShell (Windows PowerShell or PowerShell 7) being started with a Base64-encoded command passed on the command line. The rule is resilient to attackers renaming the PowerShell binary.
+severity: High
+alert_keywords: ['powershell', 'base64', 'command_line']
+default_enabled: true
+references:
+- https://github.com/PowerShellMafia/PowerShellGetFromGitHub
+resources:
+- type: process
+  endpoint: command-line
+  processes:
+  - name: powershell
+    command: '^powershell.exe$'
+    command_line: '.*'
+    encoding: base64
+  - name: powershell
+    command: '^pwsh.exe$'
+    command_line: '.*'
+    encoding: base64
+conditions:
+- type: and
+  rules:
+  - reference: alert_keywords
+  - reference: resources
+output_fields:
+- name: process_name
+  value: $process_name
+- name: command_line
+  value: $command_line
+- name: encoding
+  value: $encoding
+- name: process_id
+  value: $process_id
+- name: parent_process_id
+  value: $parent_process_id
+- name: process_command_line
+  value: $process_command_line
+- name: process_command_line_length
+  value: $process_command_line_length
+- name: process_command_line_encoding
+  value: $process_command_line_encoding
+- name: process_command_line_type
+  value: $process_command_line_type
+- name: process_command_line_type_length
+  value: $process_command_line_type_length
+- name: process_command_line_type_encoding
+  value: $process_command_line_type_encoding
+- name: process_command_line_type_length_encoding
+  value: $process_command_line_type_length_encoding
+- name: process_command_line_type_length_type
+  value: $process_command_line_type_length_type
+- name: process_command_line_type_length_type_encoding
+  value: $process_command_line_type_length_type_encoding
+- name: process_command_line_type_length_type_length
+  value: $process_command_line_type_length_type_length
+- name: process_command_line_type_length_type_length_encoding
+  value: $process_command_line_type_length_type_length_encoding
+- name: process_command_line_type_length_type_length_type
+  value: $process_command_line_type_length_type_length_type
+- name: process_command_line_type_length_type_length_type_encoding
+  value: $process_command_line_type_length_type_length_type_encoding
+- name: process_command_line_type_length_type_length_type_length
+  value: $process_command_line_type_length_type_length_type_length
+- name: process_command_line_type_length_type_length_type_length_encoding
+  value: $process_command_line_type_length_type_length_type_length_encoding
+- name: process_command_line_type_length_type_length_type_length_type
+  value: $process_command_line_type_length_type_length_type_length_type
+- name: process_command_line_type_length_type_length_type_length_type_encoding
+  value: $process_command_line_type_length_type_length_type_length_type_encoding
+- name: process_command_line_type_length_type_length_type_length_type_length
+  value: $process_command_line_type_length_type_length_type_length_type_length
+- name: process_command_line_type_length_type_length_type_length_type_length_encoding
+  value: $process_command_line_type_length_type_length_type_length_type_length_encoding
+- name: process_command_line_type_length_type_length_type_length_type_length_type
+  value: $process_command_line_type_length_type_length_type_length_type_length_type
+- name: process_command_line_type_length_type_length_type_length_type_length_type_encoding
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_encoding
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_encoding
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_encoding
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_type
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type_encoding
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_type_encoding
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type_length
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_type_length
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_encoding
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_encoding
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_encoding
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_encoding
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_encoding
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_encoding
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type_encoding
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type_encoding
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type_length
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type_length
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type_length_encoding
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type_length_encoding
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type_encoding
+  value: $process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type_encoding
+- name: process_command_line_type_length_type_length_type_length_type_length_type_length_type_length_type_length_type

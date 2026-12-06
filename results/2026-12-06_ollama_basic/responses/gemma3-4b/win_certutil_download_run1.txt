@@ -1,0 +1,31 @@
+```yaml
+name: CertUtilHTTPDownload
+severity: high
+fields:
+  - name: CommandLine
+    description: The command line used by certutil.
+    patterns:
+      - "%cmd% certutil -urlcache -urlcast <URL> <FILENAME>"
+      - "%cmd% certutil -urlcache -urlcast <URL>"
+      - "%cmd% certutil -urlcache <URL>"
+      - "%cmd% certutil -urlcast <URL> -out <FILENAME>"
+      - "%cmd% certutil -urlcache -urlcast <URL> -out <FILENAME>"
+      - "%cmd% certutil -urlcache -urlcast <URL> -silent"
+      - "%cmd% certutil -urlcache -urlcast <URL> -verbose"
+    condition: true
+  - name: NetworkConnect
+    description: Whether the command initiated a network connection.
+    patterns:
+      - "http"
+      - "https"
+    condition: true
+  - name: FileWrite
+    description: Whether the command created a new file.
+    patterns:
+      - "created"
+    condition: true
+  tags:
+    - malware
+    - command_injection
+    - exploit
+```

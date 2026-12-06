@@ -1,0 +1,23 @@
+```yaml
+name: Administrators Group Addition - net.exe/net1.exe
+severity: medium
+description: Detects the addition of a user to the local Administrators group using net.exe or net1.exe.
+attack_type: Account_Takeover
+data_sources:
+  - name: Process
+    fields:
+      - name: CommandLine
+        regex: "net.exe|net1.exe"
+  - name: Event
+    fields:
+      - name: EventName
+        equals: "Create"
+  - name: Object
+    fields:
+      - name: ObjectType
+        equals: "User"
+  condition: |
+    Process.CommandLine.endswith("net.exe") or Process.CommandLine.endswith("net1.exe") and
+    Event.EventName == "Create" and
+    Object.ObjectType == "User"
+```

@@ -1,0 +1,20 @@
+```yml
+{
+  "name": "Squiblydoo",
+  "description": "Detects regsvr32 being used to fetch and run a COM scriptlet (.sct) from a remote URL through scrobj.dll",
+  "type": "registry",
+  "patterns": [
+    {
+      "match": ".*\\.(sct|scrobj)\\s*\\=\\s*\"(.*\\.\\w+\\.com)\".*",
+      "msg": "Squiblydoo",
+      "max_matches": 1,
+      "time": "1m",
+      "tags": ["squiblydoo", "com_scriptlet"]
+    }
+  ],
+  "rules": [
+    {
+      "match": ".*\\.(sct|scrobj)\\s*\\=\\s*\"(.*\\.\\w+\\.com)\".*",
+      "not_match": [
+        {
+          "match": ".*\\.(dll|exe|ocx|sys|bat|vbs|cmd|msi|zip|rar|7z|rar|rar5|rar6|rar7|rar8|rar9|rar10|rar11|rar12|rar13|rar14|rar15|rar16|rar17|rar18|rar19|rar20|rar21|rar22|rar23|rar24|rar25|rar26|rar27|rar28|rar29|rar30|rar31|rar32|rar33|rar34|rar35|rar36|rar37|rar38|rar39|rar40|rar41|rar42|rar43|rar44|rar45|rar46|rar47|rar48|rar49|rar50|rar51|rar52|rar53|rar54|rar55|rar56|rar57|rar58|rar59|rar60|rar61|rar62|rar63|rar64|rar65|rar66|rar67|rar68|rar69|rar70|rar71|rar72|rar73|rar74|rar75|rar76|rar77|rar78|rar79|rar80|rar81|rar82|rar83|rar84|rar85|rar86|rar87|rar88|rar89|rar90|rar91|rar92|rar93|rar94|rar95|rar96|rar97|rar98|rar99|rar100|rar101|rar102|rar103|rar104|rar105|rar106|rar107|rar108|rar109|rar110|rar111|rar112|rar113|rar114|rar115|rar116|rar117|rar118|rar119|rar120|rar121|rar122|rar123|rar124|rar125|rar126|rar127|rar128|rar129|rar130|rar131|rar132|rar133|rar134|rar135|rar136|rar137|rar138|rar139|rar140|rar141|rar142|rar143|rar144|rar145|rar146|rar147|rar148|rar149|rar150|rar151|rar152|rar153|rar154|rar155|rar156|rar157|rar158|rar159|rar160|rar161|rar162|rar163|rar164|rar165|rar166|rar167|rar168|rar169|rar170|rar171|rar172|rar173|rar174|rar175|rar176|rar177|rar178|rar179|rar180|rar181|rar182|rar183|rar184|rar185|rar186|rar187|rar188|rar189|rar190|rar191|rar192|rar193|rar194|rar195|rar196|rar197|rar198|rar199|rar200|rar201|rar202|rar203|rar204|rar205|rar206|rar207|rar208|rar209|rar210|rar211|rar212|rar213|rar214|rar215|rar216|rar217|rar218|rar219|rar220|rar221|rar222|rar223|rar224|rar225|rar226|rar227|rar228|rar229|rar230|rar231|rar232|rar233|rar234|rar235|rar236|rar237|rar238|rar239|rar240|rar241|rar242|rar243|rar244|rar245|rar246|rar247|rar248|rar249|rar250|rar251|rar252|rar253|rar254|rar255|rar256|rar257|rar258|rar259|rar260|rar261|rar262|rar263|rar264|rar265|rar266|rar267|rar268|rar269|rar270|rar271|rar272|rar273|rar274|rar275|rar276|rar277|rar278|rar279|rar280|rar281|rar282|rar283|rar284|rar285|rar286|rar287|rar288|rar289|rar290|rar291|rar292|rar293|rar294|rar295|rar296|rar297|rar298|rar299|rar300|rar301|rar302|rar303|rar304|rar305|rar306|rar307|rar308|rar309|rar310|rar311|rar312|rar313|rar314|rar315|rar316|rar317|rar318|rar319|rar320|rar321|rar322|rar323|rar324|rar325|rar326|rar327|rar328|rar329|rar330|rar331|rar332|rar333|rar334|rar335|rar336|rar337|rar338|rar339|rar340|rar341|rar342|rar343|rar344|rar345|rar346|rar347|rar348|rar349|rar350|rar351|rar352|rar353|rar354|rar355|rar356|rar357|rar358|rar359|rar360|rar361|rar362|rar363|rar364|rar365|rar366|rar367|rar368|rar369|rar370|rar371|rar372|rar373|rar374|rar375|rar376|rar377|rar378|rar379|rar380|rar381|rar382|rar383|rar384|rar385|rar386|rar387|rar388|rar389|rar390|rar391|rar392|rar393|rar394|rar395|rar396|rar397|rar398|rar399|rar400|rar401|rar402|rar403|rar404|rar405|rar406|rar407|rar408|rar409|rar410|rar411|rar412|rar413|rar414|rar415|rar416|rar417|rar418|rar419|rar420|rar421|rar422|rar423|rar424|rar425|rar426

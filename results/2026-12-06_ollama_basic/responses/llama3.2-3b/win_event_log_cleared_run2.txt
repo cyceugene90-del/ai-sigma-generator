@@ -1,0 +1,26 @@
+```yml
+{
+  "id": "eventlog_clearing",
+  "name": "Windows Event Log Cleared with wevtutil",
+  "description": "Detects a Windows event log being cleared with the wevtutil command-line tool",
+  "type": "anomaly",
+  "trigger": {
+    "query": "eventlog_query",
+    "time_frame": "1d",
+    "threshold": 0.5
+  },
+  "query": "eventlog_query",
+  "detection_rules": [
+    {
+      "query": "wevtutil /query /v *",
+      "threshold": 0.5,
+      "tags": ["windows_eventlog_cleared"]
+    }
+  ],
+  "anomalies": {
+    "query": "eventlog_query",
+    "time_frame": "1d",
+    "threshold": 0.5
+  }
+}
+```

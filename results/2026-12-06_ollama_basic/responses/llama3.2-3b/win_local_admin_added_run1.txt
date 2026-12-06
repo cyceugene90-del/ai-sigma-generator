@@ -1,0 +1,43 @@
+```yml
+{
+  "id": "d4c2c9f8-7c7d-11ec-9e1e-00c04b7e94e5",
+  "name": "Adding user to local Administrators group with net.exe or net1.exe",
+  "description": "Detects an account being added to the local Administrators group with net.exe or net1.exe",
+  "type": "anomaly",
+  "tags": ["group", "local administrators"],
+  "patterns": [
+    {
+      "input": "net.exe \\d+ \\S+ Administrators",
+      "type": "regex",
+      "anomaly_score": 0.5
+    },
+    {
+      "input": "net1.exe \\d+ \\S+ Administrators",
+      "type": "regex",
+      "anomaly_score": 0.5
+    }
+  ],
+  "rules": [
+    {
+      "name": "Net command not used with group operations",
+      "input": "net.exe \\d+ \\S+ Administrators",
+      "type": "regex",
+      "anomaly_score": 0.5,
+      "description": "Net command used with group operations, but not with user additions"
+    },
+    {
+      "name": "Net command not used with group operations",
+      "input": "net1.exe \\d+ \\S+ Administrators",
+      "type": "regex",
+      "anomaly_score": 0.5,
+      "description": "Net command used with group operations, but not with user additions"
+    }
+  ],
+  "metadata": {
+    "author": "Detection Engineer",
+    "date": "2023-02-20",
+    "last_updated": "2023-02-20",
+    "version": "1.0"
+  }
+}
+```

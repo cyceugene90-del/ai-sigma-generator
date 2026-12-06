@@ -1,0 +1,163 @@
+```yaml
+rule:
+  id: 9876
+  name: Detect LSASS process memory being dumped
+  description: >
+    This rule detects LSASS process memory being dumped by calling the MiniDump export of comsvcs.dll through rundll32. Attackers may call the export by name or by its ordinal number.
+  severity: High
+  tags:
+    - sigma
+    - detection
+    - attack
+  timestamp: never
+  status: testing
+  detection:
+    severity: High
+    fields:
+      _time:
+        type: timestamp
+      process_name:
+        type: string
+        read_from: process_name
+      process_id:
+        type: string
+        read_from: process_id
+      cmdline:
+        type: string
+        read_from: cmdline
+      memory_dump:
+        type: string
+        read_from: memory_dump
+    conditions:
+      - _time: []
+      - process_name: lsass
+      - process_id: '1'
+      - cmdline: contains: rundll32
+      - cmdline: contains: comsvcs.dll
+      - cmdline: contains: MiniDump
+      - memory_dump: contains: comsvcs.dll
+      - memory_dump: contains: rundll32
+      - memory_dump: contains: MiniDump
+      - memory_dump: contains: LSASS
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LSASS_
+      - memory_dump: contains: LS

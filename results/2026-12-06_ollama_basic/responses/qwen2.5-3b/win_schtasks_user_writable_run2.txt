@@ -1,0 +1,39 @@
+```yaml
+"id": "SIGMA-12345",
+"name": "Scheduled Task with User-Writable Path",
+"rule": {
+    "description": "Detect schtasks.exe creating a scheduled task whose program lives in a user-writable folder such as a Temp folder, C:\\Users\\Public, C:\\ProgramData or a Downloads folder. Tasks pointing at Program Files, and task queries, must not alert.",
+    "severity": "MEDIUM",
+    "tags": [
+        "windows",
+        "schtasks",
+        "user-writable"
+    ],
+    "insight": "This rule detects potential malicious activity by monitoring schtasks.exe for scheduled tasks with executable paths in user-writable directories.",
+    "detectors": [
+        {
+            "type": "event",
+            "schema": "windows/process_creation",
+            "properties": {
+                "CommandLine": [
+                    "C:\\Windows\\System32\\schtasks.exe",
+                    "Program Files",
+                    "C:\\Users\\Public",
+                    "C:\\ProgramData",
+                    "C:\\Users\\Public\\Downloads"
+                ],
+                "CommandLineContains": [
+                    "C:\\Windows\\System32\\schtasks.exe",
+                    "C:\\Users\\Public\\",
+                    "C:\\ProgramData\\",
+                    "C:\\Users\\Public\\Downloads\\"
+                ],
+                "CommandLineNotContains": [
+                    "C:\\Program Files\\",
+                    "C:\\Program Files (x86)\\"
+                ]
+            }
+        }
+    ]
+}
+```

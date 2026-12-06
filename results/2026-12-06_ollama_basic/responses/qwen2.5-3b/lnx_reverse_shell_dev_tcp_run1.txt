@@ -1,0 +1,154 @@
+---
+signature: Linux Command Line Opens Reverse Shell Using /dev/tcp or /dev/udp
+severity: High
+tags:
+- linux
+- reverse-shell
+- command-line
+risk-score: 93
+description: A Linux command line command is detected that attempts to open a reverse shell using the /dev/tcp or /dev/udp pseudo-devices, which is a common method for establishing a reverse shell connection.
+alert-on:
+- auditlog
+insight: This rule can be used to detect potential malicious activity where an attacker is attempting to establish a reverse shell connection on a Linux system. The rule focuses on commands that use the /dev/tcp or /dev/udp pseudo-devices, which are often used in the construction of reverse shells.
+detectors:
+- condition: >-
+  (event.message | regex_search, "open", ignore_case=True) and
+  (event.message | regex_search, "tcp", ignore_case=True) and
+  (event.message | regex_search, "dev", ignore_case=True) and
+  (event.message | regex_search, "(", ignore_case=True) and
+  (event.message | regex_search, ")", ignore_case=True)
+  or
+  (event.message | regex_search, "udp", ignore_case=True)
+  or
+  (event.message | regex_search, "dev", ignore_case=True)
+  or
+  (event.message | regex_search, "(", ignore_case=True) and
+  (event.message | regex_search, ")", ignore_case=True)
+  and
+  (event.hostname | regex_search, "localhost", ignore_case=True, match_all=False)
+  and
+  (event.severity | regex_search, "info", ignore_case=True, match_all=False)
+  and
+  (event.severity | regex_search, "warning", ignore_case=True, match_all=False)
+  and
+  (event.severity | regex_search, "critical", ignore_case=True, match_all=False)
+  and
+  (event.severity | regex_search, "error", ignore_case=True, match_all=False)
+  and
+  (event.severity | regex_search, "notice", ignore_case=True, match_all=False)
+  and
+  (event.severity | regex_search, "alert", ignore_case=True, match_all=False)
+  and
+  (event.severity | regex_search, "emergency", ignore_case=True, match_all=False)
+  and
+  (event.severity | regex_search, "unknown", ignore_case=True, match_all=False)
+  and
+  (event.severity | regex_search, "debug", ignore_case=True, match_all=False)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message | regex_search, "bash", ignore_case=True)
+  and
+  (event.message

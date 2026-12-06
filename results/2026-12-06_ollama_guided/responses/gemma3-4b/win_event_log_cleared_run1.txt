@@ -1,0 +1,23 @@
+```yaml
+title: Windows Event Log Cleared with wevtutil
+id: 86a3d9e8-4b9c-4d9a-8b7e-9f2a1b3c4d5e
+status: experimental
+description: Detects the clearing of Windows event logs using the wevtutil command-line tool.
+author: Sigma Detection Engineer
+date: 2024-02-29
+tags:
+  - attack.subprocess.multi_process
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    event_data.Image | contains "wevtutil.exe"
+    event_data.CommandLine | contains "clear"
+    event_data.CommandLine | contains "log"
+  falsepositives:
+    - Administrators routinely use wevtutil to clear logs for troubleshooting.
+  level: high
+```

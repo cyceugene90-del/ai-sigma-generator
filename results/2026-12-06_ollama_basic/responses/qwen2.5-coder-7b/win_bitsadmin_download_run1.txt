@@ -1,0 +1,22 @@
+```yaml
+title: BITS Download from HTTP/HTTPS URL
+id: 12345678-1234-1234-1234-1234567890ab
+status: experimental
+description: Detects bitsadmin.exe creating a BITS transfer that downloads a file from an HTTP or HTTPS URL.
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image: 'C:\\Windows\\System32\\bitsadmin.exe'
+    CommandLine: '* /transfer * /priority normal * http*://*'
+    CommandLine: '* /transfer * /priority normal * https*://*'
+  condition: selection
+falsepositives:
+  - Normal BITS job creation
+references:
+  - https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin
+tags:
+  - attack.command_and_control
+  - attack.t1105
+```

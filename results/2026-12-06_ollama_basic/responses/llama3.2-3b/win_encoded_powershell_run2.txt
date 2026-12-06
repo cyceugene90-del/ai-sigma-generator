@@ -1,0 +1,25 @@
+```yml
+{
+  "id": "d4d8f3e8-1f8c-11ec-9e7b-00c04b4f86b2",
+  "name": "PowerShell Base64 Command",
+  "description": "Detects PowerShell being started with a Base64-encoded command",
+  "type": "process",
+  "process": {
+    "name": "powershell.exe",
+    "paths": ["powershell.exe", "powershell7.exe"]
+  },
+  "conditions": [
+    {
+      "name": "has_base64_encoded_command",
+      "type": "command_line",
+      "command_line": "base64 -w 0 $command_line"
+    }
+  ],
+  "fields": [
+    {
+      "name": "command_line",
+      "type": "string"
+    }
+  ]
+}
+```

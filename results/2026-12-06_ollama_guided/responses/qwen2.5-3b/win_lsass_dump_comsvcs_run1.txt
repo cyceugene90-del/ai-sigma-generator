@@ -1,0 +1,208 @@
+```yaml
+---
+author: SigmaTeam
+created: 2023-09-15
+modified: 2023-09-15
+id: lsass-memory-dump-detector
+status: experimental
+title: Detect LSASS process memory dump via rundll32
+description: Detects LSASS process memory being dumped by calling the MiniDump export of comsvcs.dll through rundll32.
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  expressions:
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - comsvcs.dll
+    - MiniDump
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1000
+    - 1000
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1001
+    - 1001
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1002
+    - 1002
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1003
+    - 1003
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1004
+    - 1004
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1005
+    - 1005
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1006
+    - 1006
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1007
+    - 1007
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1008
+    - 1008
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1009
+    - 1009
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1010
+    - 1010
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1011
+    - 1011
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1012
+    - 1012
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1013
+    - 1013
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1014
+    - 1014
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1015
+    - 1015
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1016
+    - 1016
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1017
+    - 1017
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1018
+    - 1018
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1019
+    - 1019
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1020
+    - 1020
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1021
+    - 1021
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1022
+    - 1022
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1023
+    - 1023
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1024
+    - 1024
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1025
+    - 1025
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1026
+    - 1026
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1027
+    - 1027
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1028
+    - 1028
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1029
+    - 1029
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1030
+    - 1030
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1031
+    - 1031
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1032
+    - 1032
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1033
+    - 1033
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1034
+    - 1034
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1035
+    - 1035
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1036
+    - 1036
+  - image: LSASS
+    | contains: CommandLine
+    - rundll32
+    - 1

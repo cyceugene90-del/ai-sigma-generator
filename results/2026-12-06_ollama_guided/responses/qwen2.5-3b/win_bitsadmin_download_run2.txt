@@ -1,0 +1,31 @@
+```yaml
+---
+author: SigmaTeam
+created: 2023-10-01
+modified: 2023-10-01
+id: detect-bitsadmin-http-https
+name: Detect bitsadmin.exe creating a BITS transfer from HTTP/HTTPS URL
+description: >
+  Detects the creation of a BITS transfer by bitsadmin.exe that downloads a file from an HTTP or HTTPS URL.
+status: experimental
+level: high
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    (CommandLine | contains "bitsadmin.exe") 
+    and (CommandLine | re "(http|https)://")
+    and (CommandLine | re "(\\bdownload\\b|\\bget\\b)")
+  fields:
+    Image: "bitsadmin.exe"
+    CommandLine: "%command%"
+  falsepositives:
+    - "False positive due to legitimate use of bitsadmin.exe for file transfers"
+    - "False positive due to scheduled tasks or background processes"
+  tags:
+    - attack.execution
+    - attack.t1059.001
+    - malware.malware
+id: a8b9c0d0-e1f2-1323-8456-07d8e5f01234
+```

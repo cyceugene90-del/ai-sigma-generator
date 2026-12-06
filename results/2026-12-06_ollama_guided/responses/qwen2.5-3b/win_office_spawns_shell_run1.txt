@@ -1,0 +1,31 @@
+```yaml
+---
+status: experimental
+id: MSWordExcelPowerPointOutlookMaliciousMacro
+title: Detect Microsoft Word, Excel, PowerPoint or Outlook starting a command shell, PowerShell or a script host
+id: 807b9c4a-811e-5c7d-8000-000000000000
+author: SigmaTeam
+date: 2023-04-01
+description: Detects Microsoft Word, Excel, PowerPoint or Outlook starting a command shell, PowerShell or a script host, which suggests a malicious macro or attachment.
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    (CommandLine | contains "powershell.exe") or
+    (CommandLine | contains "wscript.exe") or
+    (CommandLine | contains "cscript.exe") or
+    (CommandLine | contains "mshta.exe") or
+    (CommandLine | contains "cmd.exe") or
+    (CommandLine | contains "powershell") or
+    (CommandLine | contains "cmd")
+    and
+    (Image | contains "Microsoft Office") or
+    (OriginalFileName | contains "Microsoft Office") or
+    (ParentImage | contains "Microsoft Office")
+falsepositives: "False positives may occur from legitimate Office macros or scripts."
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001
+```

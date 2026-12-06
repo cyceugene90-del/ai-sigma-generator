@@ -1,0 +1,23 @@
+```yml
+{
+  "rules": [
+    {
+      "name": "Piping downloads into shell interpreter",
+      "description": "Detects curl or wget output being piped straight into a shell interpreter (sh, bash, zsh, dash), optionally through sudo.",
+      "pattern": [
+        {
+          "type": "regex",
+          "regex": "(curl|wget)\\s+.*\\|\\s+\\+\\s+"
+        },
+        {
+          "type": "regex",
+          "regex": "(curl|wget)\\s+.*\\|\\s+\\+\\s+.*\\s+sudo\\s+"
+        }
+      ],
+      "severity": "INFO",
+      "description": "Piping downloads into other tools such as jq, or saving them to a file is allowed. This rule is only triggered when the output is piped directly into a shell interpreter (sh, bash, zsh, dash), optionally through sudo.",
+      "tags": ["command_execution", "potentially_unsafe"]
+    }
+  ]
+}
+```

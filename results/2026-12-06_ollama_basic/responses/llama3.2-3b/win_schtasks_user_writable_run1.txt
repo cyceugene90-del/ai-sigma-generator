@@ -1,0 +1,90 @@
+```yml
+{
+  "name": "Scheduled Task in User-Writable Folder",
+  "description": "Detects schtasks.exe creating a scheduled task in a user-writable folder",
+  "pattern": [
+    {
+      "all": [
+        {
+          "type": "process",
+          "name": "schtasks.exe"
+        }
+      ]
+    },
+    {
+      "all": [
+        {
+          "type": "task",
+          "properties": {
+            "ProgramFiles": false
+          }
+        }
+      ]
+    },
+    {
+      "all": [
+        {
+          "type": "task",
+          "properties": {
+            "ProgramFiles": false,
+            "TaskQueries": false
+          }
+        }
+      ]
+    },
+    {
+      "all": [
+        {
+          "type": "task",
+          "properties": {
+            "ProgramFiles": false,
+            "TaskQueries": false,
+            "ProgramFilesDirectory": [
+              "C:\\\\Program Files",
+              "C:\\\\Program Files (x86)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "all": [
+        {
+          "type": "task",
+          "properties": {
+            "ProgramFiles": false,
+            "TaskQueries": false,
+            "ProgramFilesDirectory": [
+              "C:\\\\Program Files",
+              "C:\\\\Program Files (x86)"
+            ],
+            "WorkingDirectory": [
+              "C:\\\\Users\\\\Public",
+              "C:\\\\ProgramData",
+              "C:\\\\Users\\\\%USERPROFILE%\\\\Downloads"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "anomalies": [
+    {
+      "type": "task",
+      "properties": {
+        "ProgramFiles": false,
+        "TaskQueries": false,
+        "ProgramFilesDirectory": [
+          "C:\\\\Program Files",
+          "C:\\\\Program Files (x86)"
+        ],
+        "WorkingDirectory": [
+          "C:\\\\Users\\\\Public",
+          "C:\\\\ProgramData",
+          "C:\\\\Users\\\\%USERPROFILE%\\\\Downloads"
+        ]
+      }
+    }
+  ]
+}
+```

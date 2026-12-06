@@ -1,0 +1,23 @@
+```yaml
+title: Linux Reverse Shell via Bash Pseudo-Devices
+id: 123e4567-e89b-12d3-a456-426614174000
+status: experimental
+description: Detects Linux command lines that attempt to open a reverse shell using bash pseudo-devices /dev/tcp or /dev/udp.
+author: Detection Engineer
+date: 2023-04-01
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image: /bin/bash
+    CommandLine|contains: '/dev/tcp'
+    CommandLine|contains: '/dev/udp'
+  condition: selection
+falsepositives:
+  - Normal administrative use of bash for network-related tasks.
+level: high
+```

@@ -1,0 +1,16 @@
+```yaml
+name: "Shell Interpretation of Download Output"
+severity: "medium"
+tags: ["download", "curl", "wget", "shell", "security"]
+description: "Detects curl or wget output being piped directly into a shell interpreter (sh, bash, zsh, dash), potentially via sudo."
+detection:
+  query: |
+    process where process_name in ("curl", "wget") and
+    process_args contains " | " and
+    any(process_args contains "sh", process_args contains "bash", process_args contains "zsh", process_args contains "dash")
+  condition: "true"
+  false_positive_handling: "Whitelist known safe scenarios (e.g., jq processing)"
+  metadata:
+    category: "Security"
+    confidence: "70"
+```

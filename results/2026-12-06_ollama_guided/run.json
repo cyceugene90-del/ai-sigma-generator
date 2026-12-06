@@ -1,0 +1,42 @@
+{
+  "started_utc": "20261206-073852",
+  "prompt": "guided",
+  "runs": 2,
+  "temperature": 0.2,
+  "scenarios": [
+    "lnx_download_piped_to_shell",
+    "lnx_reverse_shell_dev_tcp",
+    "win_bitsadmin_download",
+    "win_certutil_download",
+    "win_encoded_powershell",
+    "win_event_log_cleared",
+    "win_local_admin_added",
+    "win_lsass_dump_comsvcs",
+    "win_office_spawns_shell",
+    "win_regsvr32_remote_scriptlet",
+    "win_schtasks_user_writable",
+    "win_shadow_copy_deletion"
+  ],
+  "models": [
+    {
+      "name": "gemma3:4b",
+      "provider": "openai_compatible",
+      "model": "gemma3:4b"
+    },
+    {
+      "name": "llama3.2:3b",
+      "provider": "openai_compatible",
+      "model": "llama3.2:3b"
+    },
+    {
+      "name": "qwen2.5:3b",
+      "provider": "openai_compatible",
+      "model": "qwen2.5:3b"
+    },
+    {
+      "name": "qwen2.5-coder:7b",
+      "provider": "openai_compatible",
+      "model": "qwen2.5-coder:7b"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+```yaml
+name: Squiblydoo - Regsvr32 COM Scriptlet Download
+severity: high
+fields:
+  - name: process.command_line
+    value: "regsvr32"
+    condition: "contains"
+  - name: process.module_name
+    value: "scrobj.dll"
+    condition: "contains"
+  - name: file.path
+    value: "*.sct"
+    condition: "contains"
+  - name: network.destination
+    value: "<remote_url>"
+    condition: "contains"
+  - name: process.parent
+    value: "<parent_process>"
+    condition: "contains"
+  - name: process.executable_name
+    value: "regsvr32"
+    condition: "not"
+```

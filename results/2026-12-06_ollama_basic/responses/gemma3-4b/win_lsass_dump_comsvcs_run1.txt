@@ -1,0 +1,23 @@
+```yaml
+name: LSASS Memory Dump - Rundll32
+trigger: process
+event: process
+platform: windows
+category: malware.exploit.remote
+confidence: 70
+fields:
+  - name: process.command_line
+    query: |
+      rundll32 comsvcs.dll.exe *MiniDump*
+      rundll32 comsvcs.dll.exe *0*MiniDump*
+    value: "command_line"
+  - name: process.image_name
+    query: |
+      comsvcs.dll.exe
+    value: "image_name"
+  - name: process.parent_image_name
+    query: |
+      rundll32
+    value: "parent_image_name"
+severity: 9
+```

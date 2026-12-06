@@ -1,0 +1,162 @@
+```yaml
+title: Suspicious Scheduled Task in User-Writable Folder
+id: 12345678-1234-1234-1234-1234567890ab
+status: experimental
+description: Detects scheduled tasks created by schtasks.exe pointing to programs in user-writable folders.
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image: 'C:\\Windows\\System32\\schtasks.exe'
+    CommandLine: '* /create*'
+    TargetPath: '*\\Temp\\*', '*\\Users\\Public\\*', '*\\ProgramData\\*', '*\\Downloads\\*'
+  exception:
+    CommandLine: '* /create* /tn "Program Files" *'
+    CommandLine: '* /create* /tn "Task Query" *'
+falsepositives:
+  - Legitimate administrative tasks
+references:
+  - https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks
+  - https://www.sans.org/reading-room/whitepapers/windows/identifying-malicious-scheduled-tasks
+author: Your Name
+date: 2023/04/01
+tags:
+  - attack.spearphishing
+  - attack.t1053
+  - attack.t1059
+  - attack.t1060
+  - attack.t1062
+  - attack.t1064
+  - attack.t1065
+  - attack.t1068
+  - attack.t1070
+  - attack.t1072
+  - attack.t1074
+  - attack.t1075
+  - attack.t1076
+  - attack.t1077
+  - attack.t1078
+  - attack.t1079
+  - attack.t1080
+  - attack.t1081
+  - attack.t1082
+  - attack.t1083
+  - attack.t1084
+  - attack.t1085
+  - attack.t1086
+  - attack.t1087
+  - attack.t1088
+  - attack.t1089
+  - attack.t1090
+  - attack.t1091
+  - attack.t1092
+  - attack.t1093
+  - attack.t1094
+  - attack.t1095
+  - attack.t1096
+  - attack.t1097
+  - attack.t1098
+  - attack.t1099
+  - attack.t1100
+  - attack.t1101
+  - attack.t1102
+  - attack.t1103
+  - attack.t1104
+  - attack.t1105
+  - attack.t1106
+  - attack.t1107
+  - attack.t1108
+  - attack.t1109
+  - attack.t1110
+  - attack.t1111
+  - attack.t1112
+  - attack.t1113
+  - attack.t1114
+  - attack.t1115
+  - attack.t1116
+  - attack.t1117
+  - attack.t1118
+  - attack.t1119
+  - attack.t1120
+  - attack.t1121
+  - attack.t1122
+  - attack.t1123
+  - attack.t1124
+  - attack.t1125
+  - attack.t1126
+  - attack.t1127
+  - attack.t1128
+  - attack.t1129
+  - attack.t1130
+  - attack.t1131
+  - attack.t1132
+  - attack.t1133
+  - attack.t1134
+  - attack.t1135
+  - attack.t1136
+  - attack.t1137
+  - attack.t1138
+  - attack.t1139
+  - attack.t1140
+  - attack.t1141
+  - attack.t1142
+  - attack.t1143
+  - attack.t1144
+  - attack.t1145
+  - attack.t1146
+  - attack.t1147
+  - attack.t1148
+  - attack.t1149
+  - attack.t1150
+  - attack.t1151
+  - attack.t1152
+  - attack.t1153
+  - attack.t1154
+  - attack.t1155
+  - attack.t1156
+  - attack.t1157
+  - attack.t1158
+  - attack.t1159
+  - attack.t1160
+  - attack.t1161
+  - attack.t1162
+  - attack.t1163
+  - attack.t1164
+  - attack.t1165
+  - attack.t1166
+  - attack.t1167
+  - attack.t1168
+  - attack.t1169
+  - attack.t1170
+  - attack.t1171
+  - attack.t1172
+  - attack.t1173
+  - attack.t1174
+  - attack.t1175
+  - attack.t1176
+  - attack.t1177
+  - attack.t1178
+  - attack.t1179
+  - attack.t1180
+  - attack.t1181
+  - attack.t1182
+  - attack.t1183
+  - attack.t1184
+  - attack.t1185
+  - attack.t1186
+  - attack.t1187
+  - attack.t1188
+  - attack.t1189
+  - attack.t1190
+  - attack.t1191
+  - attack.t1192
+  - attack.t1193
+  - attack.t1194
+  - attack.t1195
+  - attack.t1196
+  - attack.t1197
+  - attack.t1198
+  - attack.t1199
+  - attack.t1200
+  - attack.t

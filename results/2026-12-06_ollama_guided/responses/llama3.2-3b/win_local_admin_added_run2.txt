@@ -1,0 +1,19 @@
+```yml
+title: Adding User to Local Administrators Group with Elevated Privileges
+id: 2f5a4f5a-1234-4d61-9f7a-8c7a5f5a6d2f
+status: experimental
+description: Detects adding a user to the local Administrators group using net.exe or net1.exe
+author: Detection Engineer
+date: 2023-12-15
+tags: attack.execution, attack.T1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  - image | contains: net.exe
+    - original_file_name | contains: net1.exe
+    - not (parent_image | contains: system32\config\services.exe or parent_image | contains: system32\config\settings.exe)
+  falsepositives:
+  - Normal administrative use
+  level: medium
+```

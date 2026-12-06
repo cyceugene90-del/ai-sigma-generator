@@ -1,0 +1,33 @@
+```yaml
+---
+author: SigmaTeam
+detection:
+  condition: all(
+    process_name |contains| "lsass",
+    process_arguments |contains| "MiniDumpWriteDump",
+    process_arguments |contains| "comsvcs.dll",
+    process_arguments |contains| "rundll32"
+  )
+id: 4f68c4d5-0b8a-472f-a56c-41086f46a80f
+level: high
+logsource:
+  category: process_creation
+  product: windows
+modified: 2023-09-15
+name: Detect LSASS process memory being dumped
+output_field_names: [Image, OriginalFileName, CommandLine, ParentImage, ParentCommandLine, User, CurrentDirectory]
+probability: 80
+raw_score: 5
+score: 5
+status: experimental
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - signature_required
+title: Detect LSASS process memory being dumped
+description: >
+  Detect LSASS process memory being dumped by calling the MiniDump export of comsvcs.dll through rundll32. Attackers may call the export by name or by its ordinal number.
+falsepositives:
+  - "Normal administrative use of LSASS process"
+id: 4f68c4d5-0b8a-472f-a56c-41086f46a80f
+```

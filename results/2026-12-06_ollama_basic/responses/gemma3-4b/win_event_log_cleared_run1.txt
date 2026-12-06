@@ -1,0 +1,24 @@
+```yaml
+name: Windows Event Log Cleared - wevtutil
+severity: 2
+status: detection
+description: Detects the clearing of Windows event logs using the wevtutil command-line tool.
+log_source: Windows
+product: Windows
+category: System
+fields:
+  - name: event_category
+    type: keyword
+    value: wevtutil
+  - name: event_id
+    type: keyword
+    value: 0
+  - name: event_type
+    type: keyword
+    value: clear
+  - name: command_line
+    type: string
+    value: wevtutil
+query: |
+  EventCode.Equals("0") AND EventCategory.Equals("wevtutil") AND EventType.Equals("clear")
+```

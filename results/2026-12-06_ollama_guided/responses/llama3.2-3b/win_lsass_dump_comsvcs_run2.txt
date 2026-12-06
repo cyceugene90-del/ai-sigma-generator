@@ -1,0 +1,35 @@
+```yml
+title: LSASS Memory Dump via comsvcs.dll
+id: 4c5d3e1a-9b9f-4c1e-9d4d-3c1f2d8d8d8d
+status: experimental
+description: Detects LSASS process memory being dumped via comsvcs.dll
+author: detection-engine
+date: 2023-12-31
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1210.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: image | contains: comsvcs.dll
+  condition: CommandLine | contains: rundll32
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:MiniDumpExport"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:MiniDumpExport,|contains,|re:Export"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Export,|contains,|re:Dump"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Dump,|contains,|re:Export"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Dump,|contains,|re:Export,|contains,|re:Dump"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Dump,|contains,|re:Export,|contains,|re:Dump,|contains,|re:Dump"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Dump,|contains,|re:Export,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Dump,|contains,|re:Export,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Dump,|contains,|re:Export,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Dump,|contains,|re:Export,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Dump,|contains,|re:Export,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Dump,|contains,|re:Export,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Dump,|contains,|re:Export,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Dump,|contains,|re:Export,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Dump,|contains,|re:Export,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Dump,|contains,|re:Export,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump"
+  condition: CommandLine | contains: "comsvcs.dll,MiniDumpExport,|contains,|endswith,|re:Dump,|contains,|re:Export,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:Dump,|contains,|re:

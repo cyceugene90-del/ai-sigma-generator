@@ -1,0 +1,28 @@
+```yaml
+name: Suspicious Shell Execution with Office
+severity: high
+fields:
+  - name: process_name
+    type: string
+    match:
+      - "winword.exe"
+      - "excel.exe"
+      - "powerpnt.exe"
+      - "outlook.exe"
+  - name: command_line
+    type: string
+    match:
+      - contains: "powershell.exe"
+      - contains: "cmd.exe"
+      - contains: "wscript.exe"
+      - contains: "cscript.exe"
+      - contains: "mshta.exe"
+  - name: parent_name
+    type: string
+    match:
+      - "winword.exe"
+      - "excel.exe"
+      - "powerpnt.exe"
+      - "outlook.exe"
+condition: all
+```

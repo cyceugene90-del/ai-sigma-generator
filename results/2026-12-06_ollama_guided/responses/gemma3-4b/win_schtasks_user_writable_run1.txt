@@ -1,0 +1,30 @@
+```yaml
+title: Schtasks Creating Tasks in User-Writable Folders
+id: 9a3e9d4e-6b8a-4c9d-a99b-2d7e1a3f4b8c
+status: experimental
+description: Detects schtasks.exe creating scheduled tasks with programs located in user-writable folders.
+author: Sigma Detection Engineer
+date: 2024-02-29
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    Event.Image | contains "schtasks.exe" and
+    (
+      Event.CommandLine | contains "CreateTask" and
+      (
+        Event.Image | contains "C:\\Users\\Temp" or
+        Event.Image | contains "C:\\Users\\Public" or
+        Event.Image | contains "C:\\ProgramData" or
+        Event.Image | contains "C:\\Downloads"
+      )
+    )
+  falsepositives:
+    - Administrators creating tasks in Temp folders for legitimate software installation.
+    - Scheduled tasks created by legitimate applications using user-writable folders.
+  level: high
+```

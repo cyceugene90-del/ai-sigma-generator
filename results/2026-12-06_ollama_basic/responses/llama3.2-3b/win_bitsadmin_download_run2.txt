@@ -1,0 +1,52 @@
+```yml
+{
+  "name": "BITS Download",
+  "description": "Detects BITS transfer creating a BITS job to download a file from an HTTP or HTTPS URL",
+  "type": "process_creation",
+  "process_to_detect": [
+    {
+      "image": "bitsadmin.exe"
+    }
+  ],
+  "conditions": [
+    {
+      "name": "is_http_or_https_url",
+      "match_if": [
+        {
+          "type": "string",
+          "name": "url",
+          "regex": [
+            "https?://",
+            "www\\.",
+            "ftp://"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "is_download_job",
+      "match_if": [
+        {
+          "type": "string",
+          "name": "job_type",
+          "value": "download"
+        }
+      ]
+    },
+    {
+      "name": "is_not_listing_or_cancelling",
+      "match_if": [
+        {
+          "type": "string",
+          "name": "job_type",
+          "value": "list|cancel"
+        }
+      ]
+    }
+  ],
+  "alert": {
+    "description": "BITS download job detected",
+    "level": "high"
+  }
+}
+```

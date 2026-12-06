@@ -1,0 +1,41 @@
+```yaml
+title: Suspicious Scheduled Task with User-Writable Program Path
+id: 12345678-1234-1234-1234-1234567890ab
+status: test
+description: Detects scheduled tasks created by schtasks.exe with programs located in user-writable folders.
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image: 'C:\\Windows\\System32\\schtasks.exe'
+    CommandLine: '* /create*'
+    TargetPath: '*C:\\Users\\*\\AppData\\Local\\Temp\\*'
+    TargetPath: '*C:\\Users\\*\\Public\\*'
+    TargetPath: '*C:\\ProgramData\\*'
+    TargetPath: '*C:\\Users\\*\\Downloads\\*'
+  exception:
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Program Files\\*"'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Program Files (x86)\\*"'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\*"'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\*"'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -File *"'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -File *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -Command *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -File * -ArgumentList *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -Command * -ArgumentList *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -File * -ArgumentList * -ArgumentList *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -Command * -ArgumentList * -ArgumentList *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -File * -ArgumentList * -ArgumentList * -ArgumentList *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -Command * -ArgumentList * -ArgumentList * -ArgumentList *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -File * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -Command * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -File * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -Command * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -File * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -Command * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -NoProfile -ExecutionPolicy Bypass -File * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList * -ArgumentList *'
+    CommandLine: '* /create* /tn "Microsoft*" /tr "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -EncodedCommand * -

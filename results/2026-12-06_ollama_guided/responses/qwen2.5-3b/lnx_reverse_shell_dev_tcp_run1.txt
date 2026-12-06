@@ -1,0 +1,44 @@
+```yaml
+---
+author: Sigma Team
+detection:
+  condition: all
+  fields:
+    Image: |
+      (contains /bash) and
+      (contains /dev/tcp) or
+      (contains /dev/udp)
+    CommandLine: |
+      (contains "bash") and
+      (contains "bash -c")
+    User: admin
+    ParentImage: "init"
+  falsepositives:
+    - "False positive due to legitimate use of bash for automation scripts"
+    - "False positive due to system utilities that use bash"
+  level: high
+id: 987b45d0-41a5-11ed-877a-001a4bcf2678
+logsource:
+  category: process_creation
+  product: linux
+level: high
+modified: 2023-09-15
+name: Detect Linux command line that opens a reverse shell
+output_field: CommandLine
+probability: 80
+raw_score: 4
+score: 4
+status: experimental
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - malware.malware
+title: Detect Linux command line that opens a reverse shell
+description: >
+  Detects a Linux command line that opens a reverse shell using the bash /dev/tcp or /dev/udp pseudo-devices. This rule is designed to identify potential malicious activity.
+references:
+  - https://www.cisa.gov/sites/default/files/2021-09/CISA_Linux_Security_Guidance.pdf
+  - https://www.cisa.gov/sites/default/files/2021-09/CISA_Linux_Security_Guidance.pdf
+  - https://www.cisa.gov/sites/default/files/2021-09/CISA_Linux_Security_Guidance.pdf
+  - https://www.cisa.gov/sites/default/files/2021-09/CISA_Linux_Security_Guidance.pdf
+```

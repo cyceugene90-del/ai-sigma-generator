@@ -1,0 +1,26 @@
+```yml
+title: LSASS Process Memory Dump via comsvcs.dll
+id: 8d7f8a4c-7f6d-4a5e-bb5f-3d5f8d4d8d4c
+status: experimental
+description: Detects LSASS process memory being dumped by calling the MiniDump export of comsvcs.dll
+author: detection-engine
+date: 2023-12-15
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1210.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: 
+    processCommandLine | contains: rundll32.exe
+    processCommandLine | contains: comsvcs.dll
+    processCommandLine | contains: MiniDump
+    processCommandLine | contains: lsass.exe
+    processCommandLine | contains: lsass
+    processCommandLine | contains: lsass.exe | all
+  falsepositives:
+    - Normal administrative use
+  level: high
+```

@@ -1,0 +1,31 @@
+```yaml
+title: Suspicious Curl/Wget Piping to Shell
+id: 86a3d9e9-4b9d-4d1e-a9c3-b7f123456789
+status: experimental
+description: Detects curl or wget output being piped directly into a shell interpreter (sh, bash, zsh, dash), potentially via sudo.
+author: Sigma Detection Team
+date: 2024-02-29
+tags:
+  - attack.subprocess.command_and_script
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  condition: |
+    CommandLine | contains "sh"
+    OR
+    CommandLine | contains "bash"
+    OR
+    CommandLine | contains "zsh"
+    OR
+    CommandLine | contains "dash"
+    AND
+    Image | contains "curl"
+    OR
+    Image | contains "wget"
+falsepositives:
+  - "Normal administrative use of curl/wget with shell commands."
+  - "Scripts that legitimately use shell interpreters."
+level: high
+```

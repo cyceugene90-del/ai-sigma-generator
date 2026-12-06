@@ -1,0 +1,273 @@
+```yaml
+---
+signature: Detect Account Added to Local Administrators Group
+author: Sigma
+date: "2023-09-01"
+description: >
+    Detects an account being added to the local Administrators group using net.exe or net1.exe.
+event:
+  azure:
+    - type: azure_security_center
+      event: audit_event
+  amazon:
+    - type: amazon_security_group
+      event: security_event
+  google:
+    - type: google_secure_config
+      event: security_event
+detectors:
+  - detector:
+      condition:
+        and:
+          - condition:
+              eq:
+                - azure_security_center:
+                    event:
+                      resource:
+                        managed_by: Microsoft.Compute/virtualMachines
+                      data:
+                        properties:
+                          eventTimestamp: >-
+                            data.eventTimestamp
+                          resourceGuid: >-
+                            data.resourceGuid
+                          subscriptionId: >-
+                            data.subscriptionId
+                          resourceType: >-
+                            data.resourceType
+                          resourceName: >-
+                            data.resourceName
+                          resourceLocation: >-
+                            data.resourceLocation
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid
+                          resourceGuid: >-
+                            data.resourceGuid

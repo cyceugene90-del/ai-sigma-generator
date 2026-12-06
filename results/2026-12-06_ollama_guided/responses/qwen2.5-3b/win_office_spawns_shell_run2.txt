@@ -1,0 +1,32 @@
+```yaml
+---
+status: experimental
+id: 987c45d5-6b7c-4d7f-8a7e-5d7f6a7b8c9d
+title: Detect Microsoft Office macros or attachments starting command shell, PowerShell, or script host
+id: MSO-01
+description: >
+  Detects Microsoft Word, Excel, PowerPoint, or Outlook starting a command shell, PowerShell, or a script host (wscript, cscript, mshta) which suggests a malicious macro or attachment.
+author: SigmaTeam
+date: 2023-04-01
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    (CommandLine |contains| "cmd.exe") or
+    (CommandLine |contains| "powershell") or
+    (CommandLine |contains| "wscript") or
+    (CommandLine |contains| "cscript") or
+    (CommandLine |contains| "mshta") and
+    (Image |contains| "word") or
+    (Image |contains| "excel") or
+    (Image |contains| "powerpoint") or
+    (Image |contains| "outlook") and
+    (CommandLine |all| (OriginalFileName |contains| "macro"), (CommandLine |contains| "vbscript"), (CommandLine |contains| "wshshell"))
+falsepositives:
+  - Normal administrative use
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001
+```

@@ -1,0 +1,31 @@
+```yaml
+title: CertUtil Download Abuse
+id: 88e9e9e9-8e9e-4e9e-8e9e-8e9e9e9e9e9e
+status: experimental
+description: Detects the abuse of certutil to download files from web URLs.
+author: Sigma Detection Engineer
+date: 2023-10-27
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    (
+      logsource.product == "windows"
+      and logsource.category == "process_creation"
+      and Image | contains "certutil.exe"
+      and CommandLine | contains "http:" or CommandLine | contains "https:"
+      and CommandLine | not contains "hash"
+      and CommandLine | not contains "md5"
+      and CommandLine | not contains "sha1"
+      and CommandLine | not contains "sha256"
+      and CommandLine | not contains "sha512"
+    )
+falsepositives:
+  - Administrators using certutil for legitimate file hashing.
+  - Scheduled tasks using certutil for file integrity checks.
+level: high
+```

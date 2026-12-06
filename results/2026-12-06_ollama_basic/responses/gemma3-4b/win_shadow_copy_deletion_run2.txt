@@ -1,0 +1,24 @@
+```yaml
+name: VSS Shadow Copy Deletion - Silent Detection
+severity: informational
+description: Detects the use of vssadmin or wmic to delete Volume Shadow Copies, which is a common precursor to ransomware activity.  This rule is for monitoring and investigation purposes only and should not trigger alerts.
+attack_type: suspicious_activity
+category: malware
+query: |
+  EventCode: 4692  # vssadmin delete shadow
+  OR
+  EventCode: 4693  # wmic shadowcopy delete
+  OR
+  EventCode: 4694  # wmic shadowcopy list
+  CommandLine: "*vssadmin*"
+  OR
+  CommandLine: "*wmic shadowcopy*"
+  ProcessName: vssadmin.exe
+  OR
+  ProcessName: wmic.exe
+  User: *SYSTEM*
+  NOT EventCode: 4695 # vssadmin create shadow - this is normal
+  NOT EventCode: 4702 # wmic shadowcopy create - this is normal
+  NOT EventCode: 4703 # wmic shadowcopy list - this is normal
+limit: 5 # Limit to prevent false positives from normal usage
+```

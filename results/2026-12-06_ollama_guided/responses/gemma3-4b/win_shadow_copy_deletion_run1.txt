@@ -1,0 +1,26 @@
+```yaml
+title: Volume Shadow Copy Deletion Detection
+id: 9a3e9d8f-4b7c-4d2a-8e1b-c3a7d6b9f812
+status: experimental
+description: Detects volume shadow copy deletions using vssadmin or wmic, which is a common ransomware tactic.
+author: Sigma Detection Engineer
+date: 2024-02-29
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    CommandLine | contains "vssadmin"
+    CommandLine | contains "wmic"
+    CommandLine | contains "shadow"
+    CommandLine | contains "copy"
+    ParentImage | contains "vssadmin.exe"
+    ParentImage | contains "wmic.exe"
+level: high
+falsepositives:
+  - Administrators routinely use vssadmin and wmic to manage shadow copies.
+  - Scheduled tasks may execute these commands.
+```

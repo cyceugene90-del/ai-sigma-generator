@@ -1,0 +1,27 @@
+```yml
+title: Volume Shadow Copy Deletion with VSSadmin or WMIC
+id: 2f7a9f7c-9d11-4f8c-9f1e-6a2c5a3b9c4d
+status: experimental
+description: Detects volume shadow copy deletion with vssadmin or wmic, indicating potential ransomware activity.
+author: Detection Engineer
+date: 2023-12-15
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1210.001
+  - attack.t1211.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: 
+    Image | contains: vssadmin.exe or wmic.exe
+    CommandLine | contains: delete or deletefile
+    ParentImage | contains: vssadmin.exe or wmic.exe
+    ParentCommandLine | contains: delete or deletefile
+    User | contains: SYSTEM
+    CurrentDirectory | contains: C:\Windows\System32
+  falsepositives:
+    - Legitimate administrative use
+  level: high
+```

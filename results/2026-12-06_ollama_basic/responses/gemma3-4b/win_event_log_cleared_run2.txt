@@ -1,0 +1,86 @@
+```yaml
+name: Windows Event Log Cleared - wevtutil
+severity: 2
+status: detection
+description: Detects the clearing of Windows event logs using the wevtutil command-line tool.
+filters:
+  - name: EventCommandLine
+    operator: equals
+    value: "wevtutil.exe"
+  - name: EventLogName
+    operator: in
+    value:
+      - System
+      - Application
+      - Security
+      - Setup
+      - Forwarders
+      - DistributedTracing
+      - Performance
+      - PowerShell
+      - Microsoft-Windows-PowerShell
+      - Microsoft-Windows-SMS
+      - Microsoft-Windows-WindowsDriver
+      - Microsoft-Windows-WindowsUpdate
+      - Microsoft-Windows-UpdateServices
+      - Microsoft-Windows-WindowsStorage
+      - Microsoft-Windows-Storage-Troubleshoot
+      - Microsoft-Windows-TransportGuid
+      - Microsoft-Windows-Transport-EventFilter
+      - Microsoft-Windows-Transport-EventLog
+      - Microsoft-Windows-Transport-EventLogFilter
+      - Microsoft-Windows-Transport-EventLogFilterEvent
+      - Microsoft-Windows-Transport-EventLogFilterEventSource
+      - Microsoft-Windows-Transport-EventLogFilterEventSourceEvent
+      - Microsoft-Windows-Transport-EventLogFilterEventSourceEventFilter
+      - Microsoft-Windows-Transport-EventLogFilterEventSourceEventFilterEvent
+      - Microsoft-Windows-Transport-EventLogFilterEventSourceEventFilterEventFilter
+      - Microsoft-Windows-Transport-EventLogFilterEventSourceEventFilterEventFilterEvent
+      - Microsoft-Windows-Transport-EventLogFilterEventSourceEventFilterEventFilterEventFilter
+      - Microsoft-Windows-Transport-EventLogFilterEventSourceEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-Transport-EventLogFilterEventSourceEventFilterEventFilterEventFilterEventFilter
+      - Microsoft-Windows-Transport-EventLogFilterEventSourceEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-Transport-EventLogFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilter
+      - Microsoft-Windows-Transport-EventLogFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - MicrosoftWindowsEventFilter
+      - Microsoft-Windows-EventForwarding
+      - Microsoft-Windows-EventForwarding-EventFilter
+      - Microsoft-Windows-EventForwarding-EventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSource
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilter
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilter
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilter
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent
+      - Microsoft-Windows-EventForwarding-EventFilterEventSourceEventFilterEventFilterEventFilterEventFilterEventFilterEventFilterEvent

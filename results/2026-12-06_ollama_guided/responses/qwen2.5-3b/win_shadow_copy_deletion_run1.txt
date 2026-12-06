@@ -1,0 +1,34 @@
+```yaml
+---
+status: experimental
+id: VSS_SHADOW_COPY_DELETION
+title: Detect VSS Shadow Copies being deleted
+description: >
+  Detects deletion of VSS Shadow Copies using vssadmin or wmic, which may be ransomware activity.
+author: SigmaTeam
+date: 2023-07-15
+logsource:
+  product: windows
+  category: process_creation
+condition: |
+  (CommandLine | contains "vssadmin") or (CommandLine | contains "wmic") or
+  (CommandLine | contains "Delete /Silent")
+falsepositives: |
+  Potential false positives include legitimate use of vssadmin and wmic for backup and maintenance.
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001
+detection:
+  rules:
+  - rule:
+      query: |
+        EventID=1 AND
+        CommandLine | contains "vssadmin" OR
+        CommandLine | contains "wmic" OR
+        CommandLine | contains "Delete /Silent"
+      description: >
+        Detects deletion of VSS Shadow Copies using vssadmin or wmic, which may be ransomware activity.
+      severity: high
+    condition: all
+```

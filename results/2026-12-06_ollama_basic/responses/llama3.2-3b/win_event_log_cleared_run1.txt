@@ -1,0 +1,18 @@
+```yml
+{
+  "id": "event_log_clearing",
+  "name": "Windows Event Log Cleared with wevtutil",
+  "description": "Detects a Windows event log being cleared with the wevtutil command-line tool",
+  "tags": ["Windows"],
+  "severity": "INFO",
+  "query": "eventlog:wevtutil*",
+  "type": "log",
+  "time_frame": "1d",
+  "threshold": 0,
+  "anomalies": {
+    "type": "log",
+    "query": "eventlog:wevtutil*",
+    "threshold": 0
+  }
+}
+```

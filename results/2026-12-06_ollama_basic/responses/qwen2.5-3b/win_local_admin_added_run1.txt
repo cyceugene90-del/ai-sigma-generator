@@ -1,0 +1,113 @@
+```yaml
+---
+signature: Detect Account Added to Local Administrators Group
+timestamp: >-
+  datetime(datetime(event.timestamp).replace(tzinfo=datetime.tzinfo(event.timestamp_tz_offset)))
+event:
+  - id: 4624
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4624
+  - id: 4625
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4625
+  - id: 4626
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4626
+  - id: 4627
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4627
+  - id: 4634
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4634
+  - id: 4635
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4635
+  - id: 4636
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4636
+  - id: 4637
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4637
+  - id: 4638
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4638
+  - id: 4639
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4639
+  - id: 4640
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4640
+  - id: 4641
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4641
+  - id: 4642
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4642
+  - id: 4643
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4643
+  - id: 4644
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4644
+  - id: 4645
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4645
+  - id: 4646
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4646
+  - id: 4647
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4647
+  - id: 4648
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4648
+  - id: 4649
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4649
+  - id: 4650
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4650
+  - id: 4651
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4651
+  - id: 4652
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4652
+  - id: 4653
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4653
+  - id: 4654
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4654
+  - id: 4655
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4655
+  - id: 4656
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4656
+  - id: 4657
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4657
+  - id: 4658
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4658
+  - id: 4659
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4659
+  - id: 4660
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4660
+  - id: 4661
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4661
+  - id: 4662
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4662
+  - id: 4663
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4663
+  - id: 4664
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/2011-03
+    value: 4664
+  - id: 4665
+    schema: https://schemas.microsoft.com/windows/v1/eventschema/

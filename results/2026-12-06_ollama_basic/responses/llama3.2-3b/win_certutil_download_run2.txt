@@ -1,0 +1,90 @@
+```yml
+{
+  "name": "Abuse of certutil to download file from web",
+  "description": "Detects the built-in Windows certutil utility being abused to download a file from a web (HTTP or HTTPS) URL.",
+  "type": "host",
+  "max_events": 10,
+  "rules": [
+    {
+      "field": "event_data.request.method",
+      "value": "GET,HEAD",
+      "threshold": 0.5
+    },
+    {
+      "field": "event_data.request.url",
+      "value": ".*\\.(exe|zip|rar|tar|gz|7z)$",
+      "threshold": 0.5
+    },
+    {
+      "field": "event_data.request.headers['User-Agent']",
+      "value": ".*Windows.*",
+      "threshold": 0.5
+    },
+    {
+      "field": "event_data.request.headers['Accept']",
+      "value": ".*Windows.*",
+      "threshold": 0.5
+    },
+    {
+      "field": "event_data.request.headers['Accept-Language']",
+      "value": ".*Windows.*",
+      "threshold": 0.5
+    },
+    {
+      "field": "event_data.request.headers['Accept-Charset']",
+      "value": ".*Windows.*",
+      "threshold": 0.5
+    },
+    {
+      "field": "event_data.request.headers['Accept-Encoding']",
+      "value": ".*Windows.*",
+      "threshold": 0.5
+    },
+    {
+      "field": "event_data.request.headers['Referer']",
+      "value": ".*Windows.*",
+      "threshold": 0.5
+    },
+    {
+      "field": "event_data.request.headers['Accept-Extensions']",
+      "value": ".*Windows.*",
+      "threshold": 0.5
+    },
+    {
+      "field": "event_data.request.headers['Accept-Plugins']",
+      "value": ".*Windows.*",
+      "threshold": 0.5
+    },
+    {
+      "field": "event_data.request.headers['Accept-Charset-Params']",
+      "value": ".*Windows.*",
+      "threshold": 0.5
+    },
+    {
+      "field": "event_data.request.headers['Accept-Language-Params']",
+      "value": ".*Windows.*",
+      "threshold": 0.5
+    }
+  ],
+  "tags": [
+    "Windows",
+    "Abuse",
+    "Network"
+  ],
+  "severity": "High",
+  "description_fields": [
+    "event_data.request.method",
+    "event_data.request.url",
+    "event_data.request.headers['User-Agent']",
+    "event_data.request.headers['Accept']",
+    "event_data.request.headers['Accept-Language']",
+    "event_data.request.headers['Accept-Charset']",
+    "event_data.request.headers['Accept-Encoding']",
+    "event_data.request.headers['Referer']",
+    "event_data.request.headers['Accept-Extensions']",
+    "event_data.request.headers['Accept-Plugins']",
+    "event_data.request.headers['Accept-Charset-Params']",
+    "event_data.request.headers['Accept-Language-Params']"
+  ]
+}
+```

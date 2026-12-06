@@ -1,0 +1,18 @@
+```yaml
+id: 1234
+name: Detect Curl or Wget Output Piped to Shell
+description: This rule detects when curl or wget output is piped directly into a shell interpreter (sh, bash, zsh, dash), indicating a potential command injection attempt.
+severity: Medium
+alert_keywords: ['curl', 'wget', 'pipe', 'shell', 'sudo']
+log_types: [system, network]
+detectors:
+  - detector:
+      rule: |
+        |whoami| in [
+          (python) import os, sys; os.system(sys.stdin.read()),
+          (bash) sh -c "$@"
+        ] if sys.stdin.isatty() and 'sudo' not in sys.argv and any(sys.argv[1:2] in ['curl', 'wget'] for sys.argv[1:2] in [['-o', '-'], ['-'], ['']], and any(sys.argv[2:3] in [sys.argv[1:2] for sys.argv[1:2] in [['-'], ['-o'], ['-'], ['']], and any(sys.argv[3:4] in ['sh', 'bash', 'zsh', 'dash'] for sys.argv[3:4] in [['-'], ['sh'], ['bash'], ['zsh'], ['dash']]))
+    condition: |
+      (python) sys.stdin.isatty() and any(arg in sys.argv for arg in ['curl', 'wget'])
+      (bash) sys.stdin.isatty() and any(arg in sys.argv for arg in ['curl', 'wget'])
+```

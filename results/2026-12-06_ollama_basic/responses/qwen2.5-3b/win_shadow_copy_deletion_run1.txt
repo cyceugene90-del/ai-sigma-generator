@@ -1,0 +1,233 @@
+```yaml
+---
+signature: Detect Volume Shadow Copies Being Deleted
+description: Detects attempts to delete volume shadow copies via vssadmin or wmic, which may indicate ransomware activity.
+timestamp: true
+status: experimental
+references:
+- name: Microsoft Docs
+  url: https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin
+  description: Information about vssadmin command
+- name: Microsoft Docs
+  url: https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/wmic
+  description: Information about wmic command
+alert_metadata:
+  vendor: Microsoft
+  product: Windows
+fields:
+  process:
+    image: must not contain "vssadmin" or "wmic"
+  processCommandLine:
+    contains: "vssadmin"
+    contains: "Delete Shadows"
+  processParentImage:
+    contains: "vssadmin" or "wmic"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentImage:
+    contains: "vssadmin" or "wmic"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  file:
+    name: must not contain "vshadow.exe"
+  fileHash:
+    contains: "vshadow.exe"
+  processParentImage:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParentCommandLine:
+    contains: "Delete Shadows"
+  processParentCommandLine:
+    contains: "vshadow.exe"
+  processParent

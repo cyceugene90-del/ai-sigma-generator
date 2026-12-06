@@ -1,0 +1,41 @@
+```yml
+{
+  "id": "d0f2b9c9-6c5d-4d61-9f3f-5c8d9e4c6a7a",
+  "name": "Malicious Macro or Attachment",
+  "description": "Detect Microsoft Word, Excel, PowerPoint or Outlook starting a command shell, PowerShell or a script host",
+  "category": "malware",
+  "tags": ["microsoft office", "macro"],
+  "tactics": ["Living Off The Land"],
+  "techniques": ["Use of Command Shell", "Use of PowerShell"],
+  "score": 0.5,
+  "rules": [
+    {
+      "type": "process_creation",
+      "paths": [
+        "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+        "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+        "C:\\Program Files\\Microsoft Office\\root\\Office16\\POWERPNT.EXE",
+        "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE"
+      ],
+      "searches": [
+        "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+        "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+        "C:\\Program Files\\Microsoft Office\\root\\Office16\\POWERPNT.EXE",
+        "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE"
+      ],
+      "conditions": [
+        {
+          "type": "process_creation",
+          "process_name": [
+            "cmd.exe",
+            "powershell.exe",
+            "wscript.exe",
+            "cscript.exe",
+            "mshta.exe"
+          ]
+        }
+      ]
+    }
+  ]
+}
+```

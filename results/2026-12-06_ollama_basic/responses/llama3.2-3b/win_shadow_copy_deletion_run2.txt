@@ -1,0 +1,18 @@
+```yml
+{
+  "name": "Volume Shadow Copies being deleted with vssadmin or wmic",
+  "description": "Detect Volume Shadow Copies being deleted with vssadmin or wmic, as ransomware does before encrypting files.",
+  "type": "anomaly",
+  "fields": [
+    {
+      "name": "event_data",
+      "type": "string"
+    }
+  ],
+  "query": "event_data:shadowcopydeleted AND (event_data:cmd=vssadmin OR event_data:cmd=wmic)",
+  "threshold": 0.5,
+  "tags": [
+    "ransomware"
+  ]
+}
+```

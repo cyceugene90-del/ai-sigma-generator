@@ -1,0 +1,111 @@
+```yml
+{
+  "apiVersion": "1.0",
+  "description": "Detect LSASS process memory being dumped by calling the MiniDump export of comsvcs.dll through rundll32",
+  "id": "d4c6f5f8-8c4f-4e4b-9d1d-4f2f4b9f2a2",
+  "name": "LSASS Process Memory Dumped",
+  "protocolVersion": "1.0",
+  "rules": [
+    {
+      "description": "LSASS process memory being dumped",
+      "filter": {
+        "all": [
+          {
+            "field": "process",
+            "regex": {
+              "fullMatch": true,
+              "pattern": "lsass.exe"
+            }
+          },
+          {
+            "field": "image",
+            "regex": {
+              "fullMatch": true,
+              "pattern": "comsvcs.dll"
+            }
+          }
+        ]
+      },
+      "severity": "INFO",
+      "status": "ENABLED",
+      "type": "SOMALERT",
+      "trigger": {
+        "condition": "allOf",
+        "events": [
+          {
+            "field": "process",
+            "name": "ProcessCreated",
+            "regex": {
+              "fullMatch": true,
+              "pattern": "lsass.exe"
+            }
+          },
+          {
+            "field": "process",
+            "name": "ProcessTerminated",
+            "regex": {
+              "fullMatch": true,
+              "pattern": "lsass.exe"
+            }
+          }
+        ]
+      },
+      "version": "1"
+    },
+    {
+      "description": "MiniDump export of comsvcs.dll called",
+      "filter": {
+        "all": [
+          {
+            "field": "process",
+            "regex": {
+              "fullMatch": true,
+              "pattern": "lsass.exe"
+            }
+          },
+          {
+            "field": "image",
+            "regex": {
+              "fullMatch": true,
+              "pattern": "comsvcs.dll"
+            }
+          },
+          {
+            "field": "command_line",
+            "regex": {
+              "fullMatch": true,
+              "pattern": "(rundll32| rundll32.exe)\\s+comsvcs.dll\\s+MiniDump\\s+\\d+\\s+\\d+"
+            }
+          }
+        ]
+      },
+      "severity": "INFO",
+      "status": "ENABLED",
+      "type": "SOMALERT",
+      "trigger": {
+        "condition": "allOf",
+        "events": [
+          {
+            "field": "process",
+            "name": "ProcessCreated",
+            "regex": {
+              "fullMatch": true,
+              "pattern": "lsass.exe"
+            }
+          },
+          {
+            "field": "process",
+            "name": "ProcessTerminated",
+            "regex": {
+              "fullMatch": true,
+              "pattern": "lsass.exe"
+            }
+          }
+        ]
+      },
+      "version": "1"
+    }
+  ],
+  "tag": "attack"
+}
+```

@@ -1,0 +1,19 @@
+---
+id: 4d4d4d4d-4d4d-4d4-4d4-4d4d4d4d4d
+status: experimental
+description: Detects schtasks.exe creating a scheduled task in a user-writable folder
+author: [Your Name]
+date: 2023-12-31
+logsource:
+  category: process_creation
+  product: windows
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - technique.T1059.001
+  - ATT&CK
+detection:
+  condition: Image |contains "schtasks.exe" and (ParentImage |contains "C:\Users\Public" or ParentImage |contains "C:\ProgramData" or ParentImage |contains "C:\Users\Public\Downloads" or ParentImage |contains "C:\ProgramData\Downloads") and CommandLine |notcontains "C:\Program Files"
+falsepositives:
+  - Legitimate administrative tasks
+level: low

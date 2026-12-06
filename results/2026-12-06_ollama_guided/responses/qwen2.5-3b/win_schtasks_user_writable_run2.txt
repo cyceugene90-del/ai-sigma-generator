@@ -1,0 +1,161 @@
+```yaml
+---
+status: experimental
+id: detect_schtasks_writable_folder
+title: Detect schtasks.exe creating a scheduled task with a program in a user-writable folder
+id: 98a46f5d-0d4e-485a-8d62-4e21a9123456
+author: SigmaTeam
+date: 2023-09-15
+description: >
+  Detect schtasks.exe creating a scheduled task whose program lives in a user-writable folder such as a Temp folder, C:\Users\Public, C:\ProgramData or a Downloads folder. Tasks pointing at Program Files, and task queries, must not alert.
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  conditions:
+  - Image |contains: schtasks.exe
+  - CommandLine |contains: /Create
+  - CommandLine |contains: /RU
+  - CommandLine |contains: /RP
+  - CommandLine |contains: /TN
+  - CommandLine |contains: /F
+  - CommandLine |contains: /RU "NT AUTHORITY\SYSTEM"
+  - CommandLine |contains: /RP "NT AUTHORITY\SYSTEM"
+  - CommandLine |contains: /F
+  - CommandLine |contains: /TP
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F
+  - CommandLine |contains: /F

@@ -1,0 +1,20 @@
+```yaml
+name: LSASS Memory Dump - Rundll32
+trigger: process
+fields:
+  - name: process.command_line
+    value:
+      - "rundll32.exe"
+      - "comsvcs.dll,MiniDumpExportSymbol"
+      - "comsvcs.dll,MiniDumpExportSymbol"
+    operator: contains
+  - name: process.memory.size
+    value:
+      - 0
+    operator: equals
+    threshold: 1
+  - name: process.process_name
+    value:
+      - "lsass.exe"
+    operator: contains
+```

@@ -1,0 +1,23 @@
+```yaml
+title: Suspicious Command Execution with Curl or Wget
+id: 12345678-1234-1234-1234-1234567890ab
+status: test
+description: Detects instances where curl or wget output is piped directly into a shell interpreter, potentially indicating a command injection attack.
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    ParentImage|endswith: '/bin/sh'
+    ParentImage|endswith: '/bin/bash'
+    ParentImage|endswith: '/bin/zsh'
+    ParentImage|endswith: '/bin/dash'
+    CommandLine|contains: 'curl'
+    CommandLine|contains: 'wget'
+    CommandLine|contains: '|'
+    CommandLine|contains: 'sudo'
+  condition: selection
+falsepositives:
+  - Legitimate use of command piping for legitimate purposes
+level: high
+```

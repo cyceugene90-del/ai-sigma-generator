@@ -1,0 +1,24 @@
+```yml
+title: Bitsadmin.exe Downloading File from HTTP or HTTPS URL
+id: 3d4f7a4d-5b9a-4c5d-8d3b-6f2f7c8d9a3a
+status: experimental
+description: Detects bitsadmin.exe creating a BITS transfer that downloads a file from an HTTP or HTTPS URL.
+author: Your Name
+date: 2023-12-31
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - technique.t1059.001
+  - tactic.attack
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: 
+    image | contains: bitsadmin.exe
+    CommandLine | contains: /download
+    CommandLine | contains: |re: (http|https)
+  falsepositives:
+    - Legitimate administrative use
+  level: HIGH
+```

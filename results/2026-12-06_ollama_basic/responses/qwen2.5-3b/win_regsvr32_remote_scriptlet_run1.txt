@@ -1,0 +1,37 @@
+---
+signature: Squiblydoo Attack on regsvr32
+detected_by:
+- signature: Squiblydoo Attack on regsvr32
+  condition: $arguments | any of ("scrobj.dll", "sct")
+  data_source: Process
+  process_command: regsvr32
+  process_path: "C:\\Windows\\System32\\regsvr32.exe"
+  process_user: "SYSTEM"
+  process_sid: "S-1-5-18"
+  process_image: "C:\\Windows\\System32\\regsvr32.exe"
+  process_pid: "1"
+  process_name: "regsvr32"
+  process_account: "SYSTEM"
+  process_account_sid: "S-1-5-18"
+  process_account_domain: "NT AUTHORITY"
+  process_account_domain_sid: "S-1-5-32-544"
+  process_account_domain_name: "NT AUTHORITY"
+  process_account_domain_name_sid: "S-1-5-32-544"
+  process_account_domain_name_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926-1746662310-324172532-1001"
+  process_account_domain_name_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid_domain_sid: "S-1-5-21-1441327926

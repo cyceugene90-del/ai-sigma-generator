@@ -1,0 +1,25 @@
+```yaml
+title: Squiblydoo Detection - regsvr32 + .sct + Remote URL
+id: 9e2a9d1d-4a9b-4b3c-8d7e-f0a1b2c3d4e5
+status: experimental
+description: Detects the Squiblydoo technique where regsvr32 is used to execute a COM scriptlet (.sct) from a remote URL via scrobj.dll.
+author: Sigma Detection Team
+date: 2024-02-29
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    Image | contains "regsvr32.exe"
+    OriginalFileName | endswith ".sct"
+    CommandLine | contains "http://"
+    CommandLine | contains "https://"
+    CommandLine | contains "scrobj.dll"
+  falsepositives:
+    - Administrators using regsvr32 to load and execute legitimate .sct scriptlets.
+    - Scheduled tasks using regsvr32 to run .sct scriptlets.
+  level: high
+```

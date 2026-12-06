@@ -1,0 +1,21 @@
+```yaml
+title: Linux Reverse Shell via /dev/tcp or /dev/udp
+id: 2f8f7f7c-7d11-4c6b-8a5f-3e9e4c9f2d7a
+status: experimental
+description: Detects a Linux command line that opens a reverse shell using the bash /dev/tcp or /dev/udp pseudo-devices.
+author: [Your Name]
+date: 2023-12-31
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1210.001
+  - attack.t1211.001
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  condition: CommandLine | contains: "/dev/tcp" or CommandLine | contains: "/dev/udp"
+  falsepositives:
+    - Normal system commands
+  level: HIGH
+```

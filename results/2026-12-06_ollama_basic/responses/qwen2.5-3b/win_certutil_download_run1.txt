@@ -1,0 +1,239 @@
+---
+signature: Unusual certutil activity: Downloading file from URL
+description: certutil.exe was invoked with a parameter that suggests downloading a file from a URL
+timestamp: 2023-04-01 00:00:00
+severity: High
+logsource: Endpoint
+detection_rule_id: 12345
+risk_score: 80
+false_positive: false
+ remediation_time: 10
+ detection_context:
+   process_command_line: "certutil.exe -urlcache -f -d0 -cache 0 -user -n \"FILENAME\" URL"
+fields:
+  process_command_line:
+    certutil_exe: "certutil.exe"
+    url_cache_option: "-urlcache"
+    download_option: "-f"
+    cache_option: "-d0"
+    user_option: "-user"
+    name_option: "-n"
+    url_option: "-d"
+  file:
+    name: "FILENAME"
+    file_extension: ""
+  url:
+    scheme: "URL"
+    host: ""
+  process:
+    executable: "certutil.exe"
+    process_image: "certutil.exe"
+  network:
+    direction: "outbound"
+  process_creation:
+    parent_process_image: "explorer.exe"
+  process_in_context:
+    process_parent_image: "explorer.exe"
+  process_network_context:
+    network_address: ""
+  process_command_line:
+    command_line: ""
+  process_creation:
+    parent_process_name: "explorer.exe"
+  process_network_context:
+    network_address: ""
+  process_command_line:
+    command_line: ""
+  process_creation:
+    parent_process_name: "explorer.exe"
+  process_network_context:
+    network_address: ""
+fields_mapping:
+  process_command_line:
+    certutil_exe: "certutil.exe"
+    url_cache_option: "-urlcache"
+    download_option: "-f"
+    cache_option: "-d0"
+    user_option: "-user"
+    name_option: "-n"
+    url_option: "-d"
+  file:
+    name: "FILENAME"
+    file_extension: ""
+  url:
+    scheme: "URL"
+    host: ""
+  process:
+    executable: "certutil.exe"
+    process_image: "certutil.exe"
+  network:
+    direction: "outbound"
+  process_creation:
+    parent_process_image: "explorer.exe"
+  process_in_context:
+    process_parent_image: "explorer.exe"
+  process_network_context:
+    network_address: ""
+  process_command_line:
+    command_line: ""
+  process_creation:
+    parent_process_name: "explorer.exe"
+  process_network_context:
+    network_address: ""
+fields_transformation:
+  process_command_line:
+    certutil_exe: "certutil.exe"
+    url_cache_option: "-urlcache"
+    download_option: "-f"
+    cache_option: "-d0"
+    user_option: "-user"
+    name_option: "-n"
+    url_option: "-d"
+  file:
+    name: "FILENAME"
+    file_extension: ""
+  url:
+    scheme: "URL"
+    host: ""
+  process:
+    executable: "certutil.exe"
+    process_image: "certutil.exe"
+  network:
+    direction: "outbound"
+  process_creation:
+    parent_process_image: "explorer.exe"
+  process_in_context:
+    process_parent_image: "explorer.exe"
+  process_network_context:
+    network_address: ""
+  process_command_line:
+    command_line: ""
+  process_creation:
+    parent_process_name: "explorer.exe"
+  process_network_context:
+    network_address: ""
+fields_transformation_rules:
+  process_command_line:
+    certutil_exe: "certutil.exe"
+    url_cache_option: "-urlcache"
+    download_option: "-f"
+    cache_option: "-d0"
+    user_option: "-user"
+    name_option: "-n"
+    url_option: "-d"
+  file:
+    name: "FILENAME"
+    file_extension: ""
+  url:
+    scheme: "URL"
+    host: ""
+  process:
+    executable: "certutil.exe"
+    process_image: "certutil.exe"
+  network:
+    direction: "outbound"
+  process_creation:
+    parent_process_image: "explorer.exe"
+  process_in_context:
+    process_parent_image: "explorer.exe"
+  process_network_context:
+    network_address: ""
+  process_command_line:
+    command_line: ""
+  process_creation:
+    parent_process_name: "explorer.exe"
+  process_network_context:
+    network_address: ""
+adjustments:
+  process_command_line:
+    certutil_exe: "certutil.exe"
+    url_cache_option: "-urlcache"
+    download_option: "-f"
+    cache_option: "-d0"
+    user_option: "-user"
+    name_option: "-n"
+    url_option: "-d"
+  file:
+    name: "FILENAME"
+    file_extension: ""
+  url:
+    scheme: "URL"
+    host: ""
+  process:
+    executable: "certutil.exe"
+    process_image: "certutil.exe"
+  network:
+    direction: "outbound"
+  process_creation:
+    parent_process_image: "explorer.exe"
+  process_in_context:
+    process_parent_image: "explorer.exe"
+  process_network_context:
+    network_address: ""
+  process_command_line:
+    command_line: ""
+  process_creation:
+    parent_process_name: "explorer.exe"
+  process_network_context:
+    network_address: ""
+adjustments_mapping:
+  process_command_line:
+    certutil_exe: "certutil.exe"
+    url_cache_option: "-urlcache"
+    download_option: "-f"
+    cache_option: "-d0"
+    user_option: "-user"
+    name_option: "-n"
+    url_option: "-d"
+  file:
+    name: "FILENAME"
+    file_extension: ""
+  url:
+    scheme: "URL"
+    host: ""
+  process:
+    executable: "certutil.exe"
+    process_image: "certutil.exe"
+  network:
+    direction: "outbound"
+  process_creation:
+    parent_process_image: "explorer.exe"
+  process_in_context:
+    process_parent_image: "explorer.exe"
+  process_network_context:
+    network_address: ""
+  process_command_line:
+    command_line: ""
+  process_creation:
+    parent_process_name: "explorer.exe"
+  process_network_context:
+    network_address: ""
+adjustments_transformation:
+  process_command_line:
+    certutil_exe: "certutil.exe"
+    url_cache_option: "-urlcache"
+    download_option: "-f"
+    cache_option: "-d0"
+    user_option: "-user"
+    name_option: "-n"
+    url_option: "-d"
+  file:
+    name: "FILENAME"
+    file_extension: ""
+  url:
+    scheme: "URL"
+    host: ""
+  process:
+    executable: "certutil.exe"
+    process_image: "certutil.exe"
+  network:
+    direction: "outbound"
+  process_creation:
+    parent_process_image: "explorer.exe"
+  process_in_context:
+    process_parent_image: "explorer.exe"
+  process_network_context:
+    network_address: ""
+  process_command_line:
+    command_line: ""
+  process_creation

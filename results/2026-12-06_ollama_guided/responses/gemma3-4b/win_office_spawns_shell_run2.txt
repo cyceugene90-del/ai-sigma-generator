@@ -1,0 +1,23 @@
+```yaml
+title: Suspicious Word/Excel/PowerPoint Launch with Command Shell
+id: 888693a9-9999-4949-a999-999999999999
+status: experimental
+description: Detects Microsoft Office applications launching command shells, PowerShell, or script hosts, indicating potential malicious macros or attachments.
+author: Sigma Detection Engineer
+date: 2024-02-29
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    (ParentImage | contains "WINWORD.EXE" | contains "EXCEL.EXE" | contains "POWERPNT.EXE" | contains "OUTLOOK.EXE")
+    AND
+    (CommandLine | contains "powershell.exe" | contains "cmd.exe" | contains "wscript.exe" | contains "cscript.exe" | contains "mshta.exe")
+  falsepositives:
+    - Administrators routinely use PowerShell to manage systems.
+    - Scheduled tasks may execute these commands.
+  level: high
+```

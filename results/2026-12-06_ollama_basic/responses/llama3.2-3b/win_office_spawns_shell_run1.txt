@@ -1,0 +1,33 @@
+```yml
+{
+  "id": "d4c4e2b4-8f5e-11ec-9e3c-00d06b9f4c4b",
+  "name": "Malicious Macro or Attachment",
+  "description": "Detects Microsoft Word, Excel, PowerPoint or Outlook starting a command shell, PowerShell or a script host",
+  "type": "host",
+  "category": "malware",
+  "tactics": ["Fileless"],
+  "techniques": ["Malicious Macro"],
+  "severity": "High",
+  "tags": ["Office", "Macro"],
+  "rules": [
+    {
+      "condition": {
+        "all": [
+          {
+            "name": "process_name",
+            "value": ["winword.exe", "excel.exe", "powerpoint.exe", "outlook.exe"]
+          },
+          {
+            "name": "process_command",
+            "value": ["cmd", "powershell", "wscript", "cscript", "mshta"]
+          },
+          {
+            "name": "process_args",
+            "value": ["\"*\""]
+          }
+        ]
+      }
+    }
+  ]
+}
+```

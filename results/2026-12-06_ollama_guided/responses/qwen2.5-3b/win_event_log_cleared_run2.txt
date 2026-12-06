@@ -1,0 +1,27 @@
+```yaml
+---
+author: Sigma Team
+created: 2023-11-15
+description: Detects Windows event log being cleared with the wevtutil command-line tool, avoiding alerting on normal administrative use.
+falsepositives:
+  - "False positive due to normal administrative use of wevtutil"
+detection:
+  condition: |
+    (CommandLine |startswith "wevtutil") & (CommandLine |re "(?i)clear") & (CommandLine |re "(?i)logs")
+id: a8b7c4d5-6e7f-8g9h-0i1j-2k3l4m5n6o7p8q9
+level: high
+logsource:
+  category: process_creation
+  product: windows
+modified: 2023-11-15
+name: Detect Windows event log being cleared with wevtutil
+reference:
+  - url: https://attack.mitre.org/wiki/TA0001/
+    title: Attack:Execution
+status: experimental
+tags:
+  - attack.execution
+  - attack.t1059.001
+title: Detect Windows event log being cleared with wevtutil
+uuid: a8b7c4d5-6e7f-8g9h-0i1j-2k3l4m5n6o7p8q9
+```

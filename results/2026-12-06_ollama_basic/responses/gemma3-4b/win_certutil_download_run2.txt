@@ -1,0 +1,30 @@
+```yaml
+name: CertUtilHTTPDownload
+severity: high
+fields:
+  - name: CommandLine
+    description: The command line arguments passed to certutil.
+    patterns:
+      - '"certutil.exe" -urlverify false -prodn "<URL>" "<OutputFile>""'
+      - '"certutil.exe" -urlverify false -n "" "<URL>" "<OutputFile>""'
+      - '"certutil.exe" -urlverify false -n "<URL>" "<OutputFile>""'
+      - '"certutil.exe" -urlverify false -p "<Password>" "<URL>" "<OutputFile>""'
+  - name: User.HostName
+    description: The hostname of the user running the command.
+    condition: is_true
+  - name: File.Path
+    description: The path of the downloaded file.
+    condition: is_true
+  - name: Network.BytesSent
+    description: The number of bytes sent over the network.
+    condition: is_greater_than
+    value: 102400 # 100KB - Adjust as needed
+  - name: Network.BytesReceived
+    description: The number of bytes received over the network.
+    condition: is_greater_than
+    value: 102400 # 100KB - Adjust as needed
+  tags:
+    - malware
+    - command_line
+    - windows
+```

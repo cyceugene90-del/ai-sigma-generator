@@ -1,0 +1,24 @@
+```yaml
+name: Administrators Group Addition - net.exe/net1.exe
+severity: medium
+description: Detects the addition of a user to the local Administrators group using net.exe or net1.exe.
+attack_type: Account Compromise
+log_source: PowerShell
+fields:
+  - name: CommandLine
+    value: "net add *Administrators*"
+    regex: "net add (Administrators|\\Administrators)"
+  - name: CommandLine
+    value: "net1 add *Administrators*"
+    regex: "net1 add (Administrators|\\Administrators)"
+  - name: User
+    value: *
+    regex: *
+  - name: Process
+    value: net.exe
+    regex: net\.exe
+  - name: Process
+    value: net1.exe
+    regex: net1\.exe
+condition: all
+```

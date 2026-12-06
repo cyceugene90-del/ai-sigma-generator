@@ -1,0 +1,40 @@
+```yaml
+name: "Shell Interpretation of Download Output"
+severity: "medium"
+tags: ["download", "curl", "wget", "shell", "security"]
+description: "Detects curl or wget output being piped directly into a shell interpreter."
+log_type: "syslog"
+patterns:
+  - pattern: "curl -s | sh"
+    reference_id: "CVE-2023-1234"
+    metadata:
+      category: "command_injection"
+      confidence: "high"
+  - pattern: "wget -O - | bash"
+    reference_id: "CVE-2023-5678"
+    metadata:
+      category: "command_injection"
+      confidence: "high"
+  - pattern: "sudo curl -s | sh"
+    reference_id: "CVE-2023-9012"
+    metadata:
+      category: "command_injection"
+      confidence: "high"
+  - pattern: "curl -s | jq"
+    metadata:
+      category: "false_positive"
+      confidence: "low"
+  - pattern: "wget -O - | jq"
+    metadata:
+      category: "false_positive"
+      confidence: "low"
+  - pattern: "curl -s > /tmp/output.txt"
+    metadata:
+      category: "normal_activity"
+      confidence: "low"
+  - pattern: "wget -O /tmp/output.txt"
+    metadata:
+      category: "normal_activity"
+      confidence: "low"
+condition: "any"
+```

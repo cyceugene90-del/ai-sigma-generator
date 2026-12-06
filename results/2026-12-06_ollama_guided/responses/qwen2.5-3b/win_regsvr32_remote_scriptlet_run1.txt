@@ -1,0 +1,27 @@
+```yaml
+---
+status: experimental
+id: 987c45d5-6b7c-4f2f-8f5e-5207b45d3f5a
+title: Detect regsvr32 being used to fetch and run a COM scriptlet (.sct) from a remote URL
+id: detect-regsvr32-squiblydoo
+author: Sigma Team
+date: 2023-04-15
+description: >
+  Detects regsvr32 being used to fetch and run a COM scriptlet (.sct) from a remote URL through scrobj.dll, a technique known as "Squiblydoo". Logs are from Windows process creation events (Sysmon Event ID 1).
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  condition: |
+    (CommandLine |startswith "regsvr32") &
+    (CommandLine |contains "scrobj.dll") &
+    (CommandLine |contains "url") &
+    (CommandLine |contains ".sct") &
+    (CommandLine |re "(http|https)://")
+falsepositives: |
+  False positives may occur from legitimate use of regsvr32 for COM registration.
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001
+```

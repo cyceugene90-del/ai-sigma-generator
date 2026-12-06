@@ -1,0 +1,20 @@
+```yml
+id: 7d5c9f8a-3c4d-4f8b-8c8f-6d7f3a9b2c4a
+status: experimental
+title: PowerShell Base64 Command Execution
+description: Detects PowerShell being started with a Base64-encoded command passed on the command line.
+author: [Your Name]
+date: 2023-12-31
+logsource:
+  category: process_creation
+  product: windows
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1210.001
+detection:
+  condition: image | contains: powershell.exe or powershell7.exe and CommandLine | contains: |base64
+falsepositives:
+  - Legitimate administrative use
+level: high
+```
