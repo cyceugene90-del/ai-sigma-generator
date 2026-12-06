@@ -1,0 +1,31 @@
+title: User Added to Local Administrators With net.exe
+id: 0ec4042c-c680-4b6e-a217-1792759d5e23
+status: experimental
+description: |
+  Detects net.exe or net1.exe adding an account to the local Administrators group,
+  a common way to keep privileged access to a compromised host.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+  - https://attack.mitre.org/techniques/T1136/001/
+author: Eugene Chiang
+date: 2026-12-06
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+    CommandLine|contains|all:
+      - 'localgroup'
+      - 'administrators'
+      - '/add'
+  condition: selection
+falsepositives:
+  - Helpdesk or provisioning scripts. Check who ran it and whether a ticket exists.
+level: medium

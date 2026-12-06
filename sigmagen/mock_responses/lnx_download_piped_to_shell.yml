@@ -1,0 +1,31 @@
+title: Download Piped Straight Into a Shell
+id: 3321ee35-72c4-4faf-bb18-a8eff9901b03
+status: experimental
+description: |
+  Detects curl or wget output piped directly into a shell, so the downloaded script
+  runs without ever being saved or inspected. Common in Linux intrusions and
+  cryptominer droppers.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+  - https://attack.mitre.org/techniques/T1059/004/
+author: Eugene Chiang
+date: 2026-12-06
+tags:
+  - attack.command-and-control
+  - attack.t1105
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_downloader:
+    CommandLine|contains:
+      - 'curl '
+      - 'wget '
+  selection_pipe:
+    CommandLine|re: '\|\s*(sudo\s+)?(ba|z|da)?sh\b'
+  condition: all of selection_*
+falsepositives:
+  - Official install one-liners (for example Homebrew or rustup) run by developers. Review the URL.
+level: medium

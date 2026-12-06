@@ -1,0 +1,27 @@
+title: Reverse Shell Through /dev/tcp
+id: 5c81927f-cef1-489b-aa03-10b38ee62fa7
+status: experimental
+description: |
+  Detects a command line that uses bash's /dev/tcp or /dev/udp pseudo-devices,
+  the classic one-liner for opening an interactive reverse shell to an attacker.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+author: Eugene Chiang
+date: 2026-12-06
+tags:
+  - attack.execution
+  - attack.t1059.004
+  - attack.command-and-control
+  - attack.t1095
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+      - '/dev/tcp/'
+      - '/dev/udp/'
+  condition: selection
+falsepositives:
+  - Health-check scripts that test whether a port is open with /dev/tcp. Allow-list them by user and host.
+level: high

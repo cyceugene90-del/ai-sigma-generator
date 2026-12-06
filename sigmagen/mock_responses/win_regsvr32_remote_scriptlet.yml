@@ -1,0 +1,23 @@
+title: Regsvr32 Loads a Remote Scriptlet
+id: 7d0c3a0e-5d0e-4c0b-9a4e-1f3b2c6d8e01
+status: experimental
+description: Detects regsvr32 fetching a remote COM scriptlet through scrobj.dll (Squiblydoo).
+author: mock-perfect
+date: 2026-12-06
+tags:
+  - attack.defense-evasion
+  - attack.t1218.010
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\regsvr32.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - '/i:http'
+      - 'scrobj'
+  condition: all of selection_*
+falsepositives:
+  - Unlikely
+level: high
