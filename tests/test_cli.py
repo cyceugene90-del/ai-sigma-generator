@@ -43,3 +43,19 @@ def test_filter_models_and_scenarios(tmp_path):
     assert code == 0
     rows = list(csv.DictReader(next((tmp_path / "out").iterdir()).joinpath("results.csv").open()))
     assert [(r["model"], r["scenario"]) for r in rows] == [("a", "win_certutil_download")]
+
+
+def test_merge_runs(tmp_path):
+    for name, flavour in [("a", "perfect"), ("b", "flawed")]:
+        cfg = tmp_path / f"{name}.yaml"
+        cfg.write_text(yaml.safe_dump({"prompt": "guided", "runs": 1, "models": [
+            {"name": name, "provider": "mock", "model": flavour}]}))
+        assert main(["run", "--config", str(cfg), "--results-dir", str(tmp_path / name)]) == 0
+    dirs = [str(next((tmp_path / n).iterdir())) for n in ("a", "b")]
+    assert main(["merge", str(tmp_path / "merged"), *dirs]) == 0
+
+    rows = list(csv.DictReader((tmp_path / "merged" / "results.csv").open()))
+    assert {r["model"] for r in rows} == {"a", "b"} and len(rows) == 24
+    report = (tmp_path / "merged" / "report.md").read_text()
+    assert "| `a` |" in report and "| `b` |" in report
+    assert (tmp_path / "merged" / "responses" / "b").is_dir()
