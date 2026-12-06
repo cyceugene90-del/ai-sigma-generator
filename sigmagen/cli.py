@@ -2,6 +2,7 @@
 
   python -m sigmagen run [--config config.yaml] [--prompt guided] [--runs 3] [--scenarios a,b] [--models x,y]
   python -m sigmagen report results/<run-folder>
+  python -m sigmagen merge <out-folder> <run-folder> <run-folder> ...
   python -m sigmagen scenarios
 """
 
@@ -137,6 +138,47 @@ def cmd_report(args) -> int:
     return 0
 
 
+def cmd_merge(args) -> int:
+    """Combine several run folders (e.g. one per model from a CI matrix) into one report."""
+    sources = [Path(p) for p in args.run_dirs]
+    metas = [json.loads((p / "run.json").read_text(encoding="utf-8")) for p in sources]
+    prompts = {m["prompt"] for m in metas}
+    if len(prompts) != 1:
+        print(f"Refusing to merge runs with different prompt styles: {sorted(prompts)}")
+        return 1
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+
+    merged_meta = {
+        "started_utc": min(m["started_utc"] for m in metas),
+        "prompt": prompts.pop(),
+        "runs": max(m["runs"] for m in metas),
+        "temperature": metas[0].get("temperature"),
+        "scenarios": metas[0]["scenarios"],
+        "models": [model for m in metas for model in m["models"]],
+    }
+    (out / "run.json").write_text(json.dumps(merged_meta, indent=2), encoding="utf-8")
+
+    with (out / "results.csv").open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS)
+        writer.writeheader()
+        for src in sources:
+            with (src / "results.csv").open(encoding="utf-8") as inp:
+                for row in csv.DictReader(inp):
+                    writer.writerow({k: row.get(k, "") for k in CSV_FIELDS})
+            responses = src / "responses"
+            if responses.exists():
+                for f in responses.rglob("*"):
+                    if f.is_file():
+                        dest = out / "responses" / f.relative_to(responses)
+                        dest.parent.mkdir(parents=True, exist_ok=True)
+                        dest.write_bytes(f.read_bytes())
+
+    (out / "report.md").write_text(build_report(out), encoding="utf-8")
+    print(f"Merged {len(sources)} runs into {out / 'report.md'}")
+    return 0
+
+
 def cmd_scenarios(_args) -> int:
     for s in load_scenarios():
         print(f"{s.id:<32} {s.product:<8} {','.join(s.accepted_techniques):<20} "
@@ -160,6 +202,11 @@ def main(argv: list[str] | None = None) -> int:
     rep = sub.add_parser("report", help="rebuild report.md for a results folder")
     rep.add_argument("run_dir")
     rep.set_defaults(func=cmd_report)
+
+    mg = sub.add_parser("merge", help="merge run folders that used the same prompt style")
+    mg.add_argument("out", help="folder to write the merged run to")
+    mg.add_argument("run_dirs", nargs="+")
+    mg.set_defaults(func=cmd_merge)
 
     sc = sub.add_parser("scenarios", help="list scenarios")
     sc.set_defaults(func=cmd_scenarios)
