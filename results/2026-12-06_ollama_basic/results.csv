@@ -1,97 +1,97 @@
-model,scenario,run,status,latency_s,input_tokens,output_tokens,cost_usd,extracted,valid_yaml,valid_sigma,unknown_fields,technique_match,match_total,match_hit,recall,nomatch_total,false_positives,harness_unsupported,evaluated,detection_correct,fully_correct,error,eval_error
-gemma3:4b,lnx_download_piped_to_shell,1,ok,25.86,95,183,,True,True,False,"category,confidence",none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,not evaluated: keyword (field-less) searches are not supported by this evaluator
-gemma3:4b,lnx_download_piped_to_shell,2,ok,39.6,95,368,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
-gemma3:4b,lnx_reverse_shell_dev_tcp,1,ok,19.14,75,162,,True,True,False,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaStatusError: 'detection' is not a valid Sigma rule status,no detection section with a condition
-gemma3:4b,lnx_reverse_shell_dev_tcp,2,ok,174.34,75,1500,,True,False,False,,none,2,0,,1,0,False,False,False,False,invalid YAML: while scanning for the next token,
-gemma3:4b,win_bitsadmin_download,1,ok,19.99,80,168,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-gemma3:4b,win_bitsadmin_download,2,ok,21.14,80,207,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning a double-quoted scalar,
-gemma3:4b,win_certutil_download,1,ok,30.79,89,270,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while parsing a block collection,
-gemma3:4b,win_certutil_download,2,ok,32.74,89,316,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while parsing a block collection,
-gemma3:4b,win_encoded_powershell,1,ok,21.71,89,185,,True,True,False,tags,none,3,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-gemma3:4b,win_encoded_powershell,2,ok,31.34,89,301,,True,True,False,,none,3,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
-gemma3:4b,win_event_log_cleared,1,ok,20.01,73,172,,True,True,False,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaStatusError: 'detection' is not a valid Sigma rule status,no detection section with a condition
-gemma3:4b,win_event_log_cleared,2,ok,177.42,73,1500,,True,False,False,,none,2,0,,1,0,False,False,False,False,invalid YAML: while scanning for the next token,
-gemma3:4b,win_local_admin_added,1,ok,23.05,85,191,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while parsing a block collection,
-gemma3:4b,win_local_admin_added,2,ok,20.52,85,194,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning an alias,
-gemma3:4b,win_lsass_dump_comsvcs,1,ok,21.67,88,179,,True,True,False,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-gemma3:4b,win_lsass_dump_comsvcs,2,ok,14.91,88,142,,True,True,False,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-gemma3:4b,win_office_spawns_shell,1,ok,24.43,86,200,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-gemma3:4b,win_office_spawns_shell,2,ok,23.73,86,226,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-gemma3:4b,win_regsvr32_remote_scriptlet,1,ok,179.55,98,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
-gemma3:4b,win_regsvr32_remote_scriptlet,2,ok,18.7,98,180,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-gemma3:4b,win_schtasks_user_writable,1,ok,19.9,102,162,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-gemma3:4b,win_schtasks_user_writable,2,ok,15.21,102,150,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while parsing a block collection,
-gemma3:4b,win_shadow_copy_deletion,1,ok,19.0,78,161,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-gemma3:4b,win_shadow_copy_deletion,2,ok,27.84,78,267,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-llama3.2:3b,lnx_download_piped_to_shell,1,ok,119.99,105,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
-llama3.2:3b,lnx_download_piped_to_shell,2,ok,15.17,105,224,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-llama3.2:3b,lnx_reverse_shell_dev_tcp,1,ok,12.95,82,187,,True,True,False,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-llama3.2:3b,lnx_reverse_shell_dev_tcp,2,ok,25.05,82,367,,True,False,False,,none,2,0,,1,0,False,False,False,False,invalid YAML: while scanning a double-quoted scalar,
-llama3.2:3b,win_bitsadmin_download,1,ok,34.23,85,486,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaIdentifierError: Sigma rule identifier must be an UUID,no detection section with a condition
-llama3.2:3b,win_bitsadmin_download,2,ok,17.52,85,266,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-llama3.2:3b,win_certutil_download,1,ok,115.3,96,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
-llama3.2:3b,win_certutil_download,2,ok,47.59,96,686,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
-llama3.2:3b,win_encoded_powershell,1,ok,11.55,95,169,,True,True,False,,none,3,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
-llama3.2:3b,win_encoded_powershell,2,ok,11.53,95,183,,True,True,False,,none,3,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-llama3.2:3b,win_event_log_cleared,1,ok,9.4,80,141,,True,True,False,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaIdentifierError: Sigma rule identifier must be an UUID,no detection section with a condition
-llama3.2:3b,win_event_log_cleared,2,ok,11.72,80,189,,True,True,False,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaIdentifierError: Sigma rule identifier must be an UUID,no detection section with a condition
-llama3.2:3b,win_local_admin_added,1,ok,26.21,92,388,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
-llama3.2:3b,win_local_admin_added,2,ok,33.87,92,506,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
-llama3.2:3b,win_lsass_dump_comsvcs,1,ok,47.4,94,668,,True,True,False,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaIdentifierError: Sigma rule identifier must be an UUID,no detection section with a condition
-llama3.2:3b,win_lsass_dump_comsvcs,2,ok,27.38,94,402,,True,True,False,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
-llama3.2:3b,win_office_spawns_shell,1,ok,17.75,94,250,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
-llama3.2:3b,win_office_spawns_shell,2,ok,27.18,94,393,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
-llama3.2:3b,win_regsvr32_remote_scriptlet,1,ok,113.87,107,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
-llama3.2:3b,win_regsvr32_remote_scriptlet,2,ok,10.85,107,171,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
-llama3.2:3b,win_schtasks_user_writable,1,ok,30.94,109,449,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-llama3.2:3b,win_schtasks_user_writable,2,ok,112.82,109,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
-llama3.2:3b,win_shadow_copy_deletion,1,ok,16.98,87,256,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
-llama3.2:3b,win_shadow_copy_deletion,2,ok,8.63,87,139,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
-qwen2.5:3b,lnx_download_piped_to_shell,1,ok,172.39,93,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
-qwen2.5:3b,lnx_download_piped_to_shell,2,ok,33.7,93,322,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: AttributeError: 'int' object has no attribute 'replace',no detection section with a condition
-qwen2.5:3b,lnx_reverse_shell_dev_tcp,1,ok,168.7,70,1500,,True,False,False,,none,2,0,,1,0,False,False,False,False,invalid YAML: while scanning a simple key,
-qwen2.5:3b,lnx_reverse_shell_dev_tcp,2,ok,18.08,70,175,,True,True,False,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-qwen2.5:3b,win_bitsadmin_download,1,ok,25.18,73,236,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaStatusError: 'active' is not a valid Sigma rule status,no detection section with a condition
-qwen2.5:3b,win_bitsadmin_download,2,ok,167.4,73,1500,,True,True,False,"actions,command_line,detector,execute,file_path,files,operator,or,pid,process_name,protocol",none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-qwen2.5:3b,win_certutil_download,1,ok,169.05,84,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: mapping values are not allowed here,
-qwen2.5:3b,win_certutil_download,2,ok,168.17,84,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: mapping values are not allowed here,
-qwen2.5:3b,win_encoded_powershell,1,ok,168.94,84,1500,,True,True,False,,none,3,0,,2,0,False,False,False,False,invalid Sigma: AttributeError: 'int' object has no attribute 'replace',no detection section with a condition
-qwen2.5:3b,win_encoded_powershell,2,ok,167.96,84,1500,,True,False,False,,none,3,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
-qwen2.5:3b,win_event_log_cleared,1,ok,27.19,68,254,,True,False,False,,none,2,0,,1,0,False,False,False,False,invalid YAML: while scanning a simple key,
-qwen2.5:3b,win_event_log_cleared,2,ok,167.84,68,1500,,True,True,False,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
-qwen2.5:3b,win_local_admin_added,1,ok,169.29,80,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
-qwen2.5:3b,win_local_admin_added,2,ok,167.85,80,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
-qwen2.5:3b,win_lsass_dump_comsvcs,1,ok,169.46,83,1500,,True,False,False,,none,2,0,,1,0,False,False,False,False,invalid YAML: while scanning for the next token,
-qwen2.5:3b,win_lsass_dump_comsvcs,2,ok,167.75,83,1500,,True,False,False,,none,2,0,,1,0,False,False,False,False,invalid YAML: mapping values are not allowed here,
-qwen2.5:3b,win_office_spawns_shell,1,ok,169.12,82,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: mapping values are not allowed here,
-qwen2.5:3b,win_office_spawns_shell,2,ok,168.04,82,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: mapping values are not allowed here,
-qwen2.5:3b,win_regsvr32_remote_scriptlet,1,ok,169.37,96,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning a quoted scalar,
-qwen2.5:3b,win_regsvr32_remote_scriptlet,2,ok,168.74,96,1500,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
-qwen2.5:3b,win_schtasks_user_writable,1,ok,169.49,97,1500,,True,True,False,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
-qwen2.5:3b,win_schtasks_user_writable,2,ok,33.5,97,318,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while parsing a block mapping,
-qwen2.5:3b,win_shadow_copy_deletion,1,ok,169.16,75,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
-qwen2.5:3b,win_shadow_copy_deletion,2,ok,168.2,75,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
-qwen2.5-coder:7b,lnx_download_piped_to_shell,1,ok,56.46,93,208,,True,True,True,,none,2,0,0.0,2,0,False,True,False,False,,
-qwen2.5-coder:7b,lnx_download_piped_to_shell,2,ok,55.28,93,225,,True,True,False,"command,or",none,2,0,0.0,2,0,False,True,False,False,invalid Sigma: SigmaTypeError: Unsupported type: <class 'dict'>,
-qwen2.5-coder:7b,lnx_reverse_shell_dev_tcp,1,ok,45.37,70,183,,True,False,False,,none,2,0,,1,0,False,False,False,False,invalid YAML: while parsing a block mapping,
-qwen2.5-coder:7b,lnx_reverse_shell_dev_tcp,2,ok,50.76,70,221,,True,False,False,,none,2,0,,1,0,False,False,False,False,invalid YAML: while parsing a block mapping,
-qwen2.5-coder:7b,win_bitsadmin_download,1,ok,47.39,73,204,,True,True,True,,exact,2,0,0.0,2,0,False,True,False,False,,
-qwen2.5-coder:7b,win_bitsadmin_download,2,ok,48.17,73,201,,True,True,True,,exact,2,1,0.5,2,0,False,True,False,False,,
-qwen2.5-coder:7b,win_certutil_download,1,ok,48.61,84,202,,True,True,True,,none,2,1,0.5,2,0,False,True,False,False,,
-qwen2.5-coder:7b,win_certutil_download,2,ok,40.56,84,179,,True,True,True,,none,2,1,0.5,2,0,False,True,False,False,,
-qwen2.5-coder:7b,win_encoded_powershell,1,ok,42.69,84,186,,True,False,False,,none,3,0,,2,0,False,False,False,False,invalid YAML: while parsing a block mapping,
-qwen2.5-coder:7b,win_encoded_powershell,2,ok,36.1,84,166,,True,False,False,,none,3,0,,2,0,False,False,False,False,invalid YAML: while parsing a block mapping,
-qwen2.5-coder:7b,win_event_log_cleared,1,ok,359.68,68,1500,,True,True,False,"EventID,Message",parent,2,0,,1,0,False,False,False,False,"invalid Sigma: SigmaConditionError: Expected end of text, found 'contains'  (at char 26), (line:1, col:27)","not evaluated: cannot parse condition near: ' ""query""'"
-qwen2.5-coder:7b,win_event_log_cleared,2,ok,38.36,68,162,,True,True,False,"EventData,EventID",none,2,0,0.0,1,0,False,True,False,False,invalid Sigma: SigmaTypeError: Unsupported type: <class 'dict'>,
-qwen2.5-coder:7b,win_local_admin_added,1,ok,47.0,80,191,,True,True,True,,none,2,1,0.5,2,0,False,True,False,False,,
-qwen2.5-coder:7b,win_local_admin_added,2,ok,43.45,80,184,,True,True,True,,none,2,1,0.5,2,0,False,True,False,False,,
-qwen2.5-coder:7b,win_lsass_dump_comsvcs,1,ok,56.74,83,239,,True,True,True,,none,2,0,0.0,1,0,False,True,False,False,,
-qwen2.5-coder:7b,win_lsass_dump_comsvcs,2,ok,51.71,83,238,,True,True,False,or,none,2,0,0.0,1,0,False,True,False,False,invalid Sigma: SigmaTypeError: Unsupported type: <class 'dict'>,
-qwen2.5-coder:7b,win_office_spawns_shell,1,ok,362.89,82,1500,,True,True,True,,parent,2,0,0.0,2,0,False,True,False,False,,
-qwen2.5-coder:7b,win_office_spawns_shell,2,ok,372.99,82,1500,,True,True,False,,parent,2,0,0.0,2,0,False,True,False,False,invalid Sigma: SigmaTagError: Sigma rule tags must be a list of strings,
-qwen2.5-coder:7b,win_regsvr32_remote_scriptlet,1,ok,60.16,96,245,,True,True,True,TargetFileName,none,2,0,0.0,2,0,False,True,False,False,,
-qwen2.5-coder:7b,win_regsvr32_remote_scriptlet,2,ok,61.21,96,252,,True,True,True,"EventID,ImageLoaded,TargetFileName",none,2,0,0.0,2,0,False,True,False,False,,
-qwen2.5-coder:7b,win_schtasks_user_writable,1,ok,358.32,97,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning a quoted scalar,
-qwen2.5-coder:7b,win_schtasks_user_writable,2,ok,370.87,97,1500,,True,False,False,,none,2,0,,2,0,False,False,False,False,invalid YAML: while parsing a block mapping,
-qwen2.5-coder:7b,win_shadow_copy_deletion,1,ok,38.86,75,152,,True,True,True,,none,2,0,0.0,2,0,False,True,False,False,,
-qwen2.5-coder:7b,win_shadow_copy_deletion,2,ok,51.64,75,207,,True,True,True,,none,2,0,0.0,2,0,False,True,False,False,,
+model,scenario,run,status,latency_s,input_tokens,output_tokens,cost_usd,extracted,valid_yaml,valid_sigma,unknown_fields,duplicate_keys,technique_match,match_total,match_hit,recall,nomatch_total,false_positives,harness_unsupported,evaluated,detection_correct,fully_correct,error,eval_error
+gemma3:4b,lnx_download_piped_to_shell,1,ok,25.86,95,183,,True,True,False,"category,confidence",,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,not evaluated: keyword (field-less) searches are not supported by this evaluator
+gemma3:4b,lnx_download_piped_to_shell,2,ok,39.6,95,368,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
+gemma3:4b,lnx_reverse_shell_dev_tcp,1,ok,19.14,75,162,,True,True,False,,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaStatusError: 'detection' is not a valid Sigma rule status,no detection section with a condition
+gemma3:4b,lnx_reverse_shell_dev_tcp,2,ok,174.34,75,1500,,True,False,False,,,none,2,0,,1,0,False,False,False,False,invalid YAML: while scanning for the next token,
+gemma3:4b,win_bitsadmin_download,1,ok,19.99,80,168,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+gemma3:4b,win_bitsadmin_download,2,ok,21.14,80,207,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning a double-quoted scalar,
+gemma3:4b,win_certutil_download,1,ok,30.79,89,270,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while parsing a block collection,
+gemma3:4b,win_certutil_download,2,ok,32.74,89,316,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while parsing a block collection,
+gemma3:4b,win_encoded_powershell,1,ok,21.71,89,185,,True,True,False,tags,,none,3,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+gemma3:4b,win_encoded_powershell,2,ok,31.34,89,301,,True,True,False,,,none,3,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
+gemma3:4b,win_event_log_cleared,1,ok,20.01,73,172,,True,True,False,,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaStatusError: 'detection' is not a valid Sigma rule status,no detection section with a condition
+gemma3:4b,win_event_log_cleared,2,ok,177.42,73,1500,,True,False,False,,,none,2,0,,1,0,False,False,False,False,invalid YAML: while scanning for the next token,
+gemma3:4b,win_local_admin_added,1,ok,23.05,85,191,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while parsing a block collection,
+gemma3:4b,win_local_admin_added,2,ok,20.52,85,194,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning an alias,
+gemma3:4b,win_lsass_dump_comsvcs,1,ok,21.67,88,179,,True,True,False,,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+gemma3:4b,win_lsass_dump_comsvcs,2,ok,14.91,88,142,,True,True,False,,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+gemma3:4b,win_office_spawns_shell,1,ok,24.43,86,200,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+gemma3:4b,win_office_spawns_shell,2,ok,23.73,86,226,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+gemma3:4b,win_regsvr32_remote_scriptlet,1,ok,179.55,98,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
+gemma3:4b,win_regsvr32_remote_scriptlet,2,ok,18.7,98,180,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+gemma3:4b,win_schtasks_user_writable,1,ok,19.9,102,162,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+gemma3:4b,win_schtasks_user_writable,2,ok,15.21,102,150,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while parsing a block collection,
+gemma3:4b,win_shadow_copy_deletion,1,ok,19.0,78,161,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+gemma3:4b,win_shadow_copy_deletion,2,ok,27.84,78,267,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+llama3.2:3b,lnx_download_piped_to_shell,1,ok,119.99,105,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
+llama3.2:3b,lnx_download_piped_to_shell,2,ok,15.17,105,224,,True,True,False,,description,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+llama3.2:3b,lnx_reverse_shell_dev_tcp,1,ok,12.95,82,187,,True,True,False,,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+llama3.2:3b,lnx_reverse_shell_dev_tcp,2,ok,25.05,82,367,,True,False,False,,,none,2,0,,1,0,False,False,False,False,invalid YAML: while scanning a double-quoted scalar,
+llama3.2:3b,win_bitsadmin_download,1,ok,34.23,85,486,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaIdentifierError: Sigma rule identifier must be an UUID,no detection section with a condition
+llama3.2:3b,win_bitsadmin_download,2,ok,17.52,85,266,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+llama3.2:3b,win_certutil_download,1,ok,115.3,96,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
+llama3.2:3b,win_certutil_download,2,ok,47.59,96,686,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
+llama3.2:3b,win_encoded_powershell,1,ok,11.55,95,169,,True,True,False,,,none,3,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
+llama3.2:3b,win_encoded_powershell,2,ok,11.53,95,183,,True,True,False,,,none,3,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+llama3.2:3b,win_event_log_cleared,1,ok,9.4,80,141,,True,True,False,,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaIdentifierError: Sigma rule identifier must be an UUID,no detection section with a condition
+llama3.2:3b,win_event_log_cleared,2,ok,11.72,80,189,,True,True,False,,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaIdentifierError: Sigma rule identifier must be an UUID,no detection section with a condition
+llama3.2:3b,win_local_admin_added,1,ok,26.21,92,388,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
+llama3.2:3b,win_local_admin_added,2,ok,33.87,92,506,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
+llama3.2:3b,win_lsass_dump_comsvcs,1,ok,47.4,94,668,,True,True,False,,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaIdentifierError: Sigma rule identifier must be an UUID,no detection section with a condition
+llama3.2:3b,win_lsass_dump_comsvcs,2,ok,27.38,94,402,,True,True,False,,description,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
+llama3.2:3b,win_office_spawns_shell,1,ok,17.75,94,250,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
+llama3.2:3b,win_office_spawns_shell,2,ok,27.18,94,393,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
+llama3.2:3b,win_regsvr32_remote_scriptlet,1,ok,113.87,107,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
+llama3.2:3b,win_regsvr32_remote_scriptlet,2,ok,10.85,107,171,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
+llama3.2:3b,win_schtasks_user_writable,1,ok,30.94,109,449,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+llama3.2:3b,win_schtasks_user_writable,2,ok,112.82,109,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
+llama3.2:3b,win_shadow_copy_deletion,1,ok,16.98,87,256,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
+llama3.2:3b,win_shadow_copy_deletion,2,ok,8.63,87,139,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
+qwen2.5:3b,lnx_download_piped_to_shell,1,ok,172.39,93,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
+qwen2.5:3b,lnx_download_piped_to_shell,2,ok,33.7,93,322,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: AttributeError: 'int' object has no attribute 'replace',no detection section with a condition
+qwen2.5:3b,lnx_reverse_shell_dev_tcp,1,ok,168.7,70,1500,,True,False,False,,,none,2,0,,1,0,False,False,False,False,invalid YAML: while scanning a simple key,
+qwen2.5:3b,lnx_reverse_shell_dev_tcp,2,ok,18.08,70,175,,True,True,False,,,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+qwen2.5:3b,win_bitsadmin_download,1,ok,25.18,73,236,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaStatusError: 'active' is not a valid Sigma rule status,no detection section with a condition
+qwen2.5:3b,win_bitsadmin_download,2,ok,167.4,73,1500,,True,True,False,"actions,command_line,detector,execute,file_path,files,operator,or,pid,process_name,protocol",,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+qwen2.5:3b,win_certutil_download,1,ok,169.05,84,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: mapping values are not allowed here,
+qwen2.5:3b,win_certutil_download,2,ok,168.17,84,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: mapping values are not allowed here,
+qwen2.5:3b,win_encoded_powershell,1,ok,168.94,84,1500,,True,True,False,,,none,3,0,,2,0,False,False,False,False,invalid Sigma: AttributeError: 'int' object has no attribute 'replace',no detection section with a condition
+qwen2.5:3b,win_encoded_powershell,2,ok,167.96,84,1500,,True,False,False,,,none,3,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
+qwen2.5:3b,win_event_log_cleared,1,ok,27.19,68,254,,True,False,False,,,none,2,0,,1,0,False,False,False,False,invalid YAML: while scanning a simple key,
+qwen2.5:3b,win_event_log_cleared,2,ok,167.84,68,1500,,True,True,False,,categories,none,2,0,,1,0,False,False,False,False,invalid Sigma: SigmaTitleError: Sigma rule must have a title,no detection section with a condition
+qwen2.5:3b,win_local_admin_added,1,ok,169.29,80,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
+qwen2.5:3b,win_local_admin_added,2,ok,167.85,80,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
+qwen2.5:3b,win_lsass_dump_comsvcs,1,ok,169.46,83,1500,,True,False,False,,,none,2,0,,1,0,False,False,False,False,invalid YAML: while scanning for the next token,
+qwen2.5:3b,win_lsass_dump_comsvcs,2,ok,167.75,83,1500,,True,False,False,,,none,2,0,,1,0,False,False,False,False,invalid YAML: mapping values are not allowed here,
+qwen2.5:3b,win_office_spawns_shell,1,ok,169.12,82,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: mapping values are not allowed here,
+qwen2.5:3b,win_office_spawns_shell,2,ok,168.04,82,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: mapping values are not allowed here,
+qwen2.5:3b,win_regsvr32_remote_scriptlet,1,ok,169.37,96,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning a quoted scalar,
+qwen2.5:3b,win_regsvr32_remote_scriptlet,2,ok,168.74,96,1500,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
+qwen2.5:3b,win_schtasks_user_writable,1,ok,169.49,97,1500,,True,True,False,,,none,2,0,,2,0,False,False,False,False,invalid Sigma: SigmaValueError: Sigma tag must start with namespace separated with dot from remaining tag.,no detection section with a condition
+qwen2.5:3b,win_schtasks_user_writable,2,ok,33.5,97,318,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while parsing a block mapping,
+qwen2.5:3b,win_shadow_copy_deletion,1,ok,169.16,75,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
+qwen2.5:3b,win_shadow_copy_deletion,2,ok,168.2,75,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning for the next token,
+qwen2.5-coder:7b,lnx_download_piped_to_shell,1,ok,56.46,93,208,,True,True,True,,"ParentImage|endswith,CommandLine|contains",none,2,0,0.0,2,0,False,True,False,False,,
+qwen2.5-coder:7b,lnx_download_piped_to_shell,2,ok,55.28,93,225,,True,True,False,"command,or",,none,2,0,0.0,2,0,False,True,False,False,invalid Sigma: SigmaTypeError: Unsupported type: <class 'dict'>,
+qwen2.5-coder:7b,lnx_reverse_shell_dev_tcp,1,ok,45.37,70,183,,True,False,False,,,none,2,0,,1,0,False,False,False,False,invalid YAML: while parsing a block mapping,
+qwen2.5-coder:7b,lnx_reverse_shell_dev_tcp,2,ok,50.76,70,221,,True,False,False,,,none,2,0,,1,0,False,False,False,False,invalid YAML: while parsing a block mapping,
+qwen2.5-coder:7b,win_bitsadmin_download,1,ok,47.39,73,204,,True,True,True,,CommandLine,exact,2,0,0.0,2,0,False,True,False,False,,
+qwen2.5-coder:7b,win_bitsadmin_download,2,ok,48.17,73,201,,True,True,True,,,exact,2,1,0.5,2,0,False,True,False,False,,
+qwen2.5-coder:7b,win_certutil_download,1,ok,48.61,84,202,,True,True,True,,CommandLine,none,2,1,0.5,2,0,False,True,False,False,,
+qwen2.5-coder:7b,win_certutil_download,2,ok,40.56,84,179,,True,True,True,,CommandLine,none,2,1,0.5,2,0,False,True,False,False,,
+qwen2.5-coder:7b,win_encoded_powershell,1,ok,42.69,84,186,,True,False,False,,,none,3,0,,2,0,False,False,False,False,invalid YAML: while parsing a block mapping,
+qwen2.5-coder:7b,win_encoded_powershell,2,ok,36.1,84,166,,True,False,False,,,none,3,0,,2,0,False,False,False,False,invalid YAML: while parsing a block mapping,
+qwen2.5-coder:7b,win_event_log_cleared,1,ok,359.68,68,1500,,True,True,False,"EventID,Message",,parent,2,0,,1,0,False,False,False,False,"invalid Sigma: SigmaConditionError: Expected end of text, found 'contains'  (at char 26), (line:1, col:27)","not evaluated: cannot parse condition near: ' ""query""'"
+qwen2.5-coder:7b,win_event_log_cleared,2,ok,38.36,68,162,,True,True,False,"EventData,EventID",,none,2,0,0.0,1,0,False,True,False,False,invalid Sigma: SigmaTypeError: Unsupported type: <class 'dict'>,
+qwen2.5-coder:7b,win_local_admin_added,1,ok,47.0,80,191,,True,True,True,,"Image|endswith,CommandLine|contains",none,2,1,0.5,2,0,False,True,False,False,,
+qwen2.5-coder:7b,win_local_admin_added,2,ok,43.45,80,184,,True,True,True,,"Image|endswith,CommandLine|contains",none,2,1,0.5,2,0,False,True,False,False,,
+qwen2.5-coder:7b,win_lsass_dump_comsvcs,1,ok,56.74,83,239,,True,True,True,,,none,2,0,0.0,1,0,False,True,False,False,,
+qwen2.5-coder:7b,win_lsass_dump_comsvcs,2,ok,51.71,83,238,,True,True,False,or,,none,2,0,0.0,1,0,False,True,False,False,invalid Sigma: SigmaTypeError: Unsupported type: <class 'dict'>,
+qwen2.5-coder:7b,win_office_spawns_shell,1,ok,362.89,82,1500,,True,True,True,,,parent,2,0,0.0,2,0,False,True,False,False,,
+qwen2.5-coder:7b,win_office_spawns_shell,2,ok,372.99,82,1500,,True,True,False,,"Image|endswith,CommandLine|contains",parent,2,0,0.0,2,0,False,True,False,False,invalid Sigma: SigmaTagError: Sigma rule tags must be a list of strings,
+qwen2.5-coder:7b,win_regsvr32_remote_scriptlet,1,ok,60.16,96,245,,True,True,True,TargetFileName,,none,2,0,0.0,2,0,False,True,False,False,,
+qwen2.5-coder:7b,win_regsvr32_remote_scriptlet,2,ok,61.21,96,252,,True,True,True,"EventID,ImageLoaded,TargetFileName",,none,2,0,0.0,2,0,False,True,False,False,,
+qwen2.5-coder:7b,win_schtasks_user_writable,1,ok,358.32,97,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while scanning a quoted scalar,
+qwen2.5-coder:7b,win_schtasks_user_writable,2,ok,370.87,97,1500,,True,False,False,,,none,2,0,,2,0,False,False,False,False,invalid YAML: while parsing a block mapping,
+qwen2.5-coder:7b,win_shadow_copy_deletion,1,ok,38.86,75,152,,True,True,True,,Image|endswith,none,2,0,0.0,2,0,False,True,False,False,,
+qwen2.5-coder:7b,win_shadow_copy_deletion,2,ok,51.64,75,207,,True,True,True,,Image|endswith,none,2,0,0.0,2,0,False,True,False,False,,

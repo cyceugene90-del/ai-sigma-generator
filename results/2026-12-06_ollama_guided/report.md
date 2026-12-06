@@ -46,10 +46,10 @@
 | `qwen2.5:3b` | Uses features the harness can't evaluate | 14 |
 | `qwen2.5:3b` | Invalid YAML | 7 |
 | `qwen2.5:3b` | No detection section or condition | 3 |
-| `qwen2.5-coder:7b` | Misses attack events | 14 |
+| `qwen2.5-coder:7b` | Duplicate YAML keys (a condition was silently dropped) | 12 |
 | `qwen2.5-coder:7b` | Invalid YAML | 4 |
+| `qwen2.5-coder:7b` | Misses attack events | 3 |
 | `qwen2.5-coder:7b` | No detection section or condition | 2 |
-| `qwen2.5-coder:7b` | False positives on benign events | 1 |
 
 ## Why strict Sigma validation failed
 

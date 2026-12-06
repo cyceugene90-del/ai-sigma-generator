@@ -45,9 +45,10 @@
 | `llama3.2:3b` | Invalid YAML | 5 |
 | `qwen2.5:3b` | Invalid YAML | 16 |
 | `qwen2.5:3b` | No detection section or condition | 8 |
-| `qwen2.5-coder:7b` | Misses attack events | 12 |
+| `qwen2.5-coder:7b` | Duplicate YAML keys (a condition was silently dropped) | 9 |
 | `qwen2.5-coder:7b` | Invalid YAML | 6 |
 | `qwen2.5-coder:7b` | Wrong field names (not in the log source) | 5 |
+| `qwen2.5-coder:7b` | Misses attack events | 3 |
 | `qwen2.5-coder:7b` | Uses features the harness can't evaluate | 1 |
 
 ## Why strict Sigma validation failed
