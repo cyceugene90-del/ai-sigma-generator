@@ -99,3 +99,26 @@ def test_client_error_is_not_retried(monkeypatch, no_sleep):
 def test_unknown_config_key_rejected():
     with pytest.raises(ValueError, match="unknown setting"):
         ModelConfig.from_dict({"name": "m", "provider": "mock", "concurency": 1}, {})
+
+
+def test_rpm_spaces_out_requests(monkeypatch):
+    clock = {"t": 1000.0}
+    sleeps = []
+    monkeypatch.setattr(providers.time, "monotonic", lambda: clock["t"])
+    monkeypatch.setattr(providers.time, "sleep", lambda s: sleeps.append(s))
+    providers._next_slot.clear()
+    cfg = ModelConfig(name="paced", provider="mock", model="perfect", rpm=30)  # one every 2s
+    for _ in range(3):
+        complete(cfg, "s", "p", "win_certutil_download")
+    assert sleeps == [2.0, 4.0]
+
+
+def test_example_config_is_valid():
+    from pathlib import Path
+
+    import yaml
+
+    raw = yaml.safe_load((Path(__file__).resolve().parent.parent / "config.yaml").read_text())
+    defaults = {k: v for k, v in raw.items() if k != "models"}
+    for m in raw["models"]:
+        ModelConfig.from_dict(m, defaults)
