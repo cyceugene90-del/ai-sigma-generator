@@ -115,3 +115,14 @@ def test_missing_condition_is_not_evaluated():
     score, _ = score_rule(_mutate(GOOD, 2), CERTUTIL)
     assert not score.evaluated and score.eval_error.startswith("no detection")
     assert score.recall is None
+
+
+def test_duplicate_keys_are_flagged():
+    """Real Qwen2.5-Coder output: the second key silently replaces the first."""
+    rule = GOOD.replace("""  url:
+    CommandLine|contains: 'http'""", """  url:
+    CommandLine|contains: 'http://'
+    CommandLine|contains: 'https://'""")
+    score, _ = score_rule(rule, CERTUTIL)
+    assert score.duplicate_keys == "CommandLine|contains"
+    assert score.match_hit == 1 and not score.detection_correct  # misses the http:// event
