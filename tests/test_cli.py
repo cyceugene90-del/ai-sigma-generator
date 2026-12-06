@@ -59,3 +59,20 @@ def test_merge_runs(tmp_path):
     report = (tmp_path / "merged" / "report.md").read_text()
     assert "| `a` |" in report and "| `b` |" in report
     assert (tmp_path / "merged" / "responses" / "b").is_dir()
+
+
+def test_model_names_with_colons_make_safe_folders(tmp_path):
+    from sigmagen.cli import safe_name
+
+    assert safe_name("gemma3:4b") == "gemma3-4b"
+    assert safe_name('a/b\\c:d*e?f"g<h>i|j k') == "a-b-c-d-e-f-g-h-i-j-k"
+
+    cfg = tmp_path / "c.yaml"
+    cfg.write_text(yaml.safe_dump({"runs": 1, "models": [
+        {"name": "qwen2.5:3b", "provider": "mock", "model": "perfect"}]}))
+    assert main(["run", "--config", str(cfg), "--results-dir", str(tmp_path / "out"),
+                 "--scenarios", "win_certutil_download"]) == 0
+    run_dir = next((tmp_path / "out").iterdir())
+    assert (run_dir / "responses" / "qwen2.5-3b").is_dir()
+    for f in run_dir.rglob("*"):
+        assert ":" not in f.name
