@@ -1,0 +1,45 @@
+# Experiment configuration. Uncomment the models you want to test.
+# Settings at the top are defaults; any model can override them.
+
+prompt: guided        # basic | guided
+runs: 3               # repetitions per model and scenario (measures consistency)
+temperature: 0.2      # set to null for models that reject a temperature value
+max_tokens: 1500
+concurrency: 4        # parallel requests; set to 1 for local models or strict rate limits
+
+models:
+  # --- Offline mocks: free, no keys needed. Used by CI to test the pipeline. ---
+  - name: mock-perfect
+    provider: mock
+    model: perfect
+  - name: mock-flawed
+    provider: mock
+    model: flawed
+
+  # --- Local open-weight models through Ollama (free; run `ollama pull <model>` first) ---
+  # - name: llama-3.1-8b
+  #   provider: openai_compatible
+  #   base_url: http://localhost:11434/v1
+  #   model: llama3.1:8b
+  # - name: qwen-2.5-7b
+  #   provider: openai_compatible
+  #   base_url: http://localhost:11434/v1
+  #   model: qwen2.5:7b
+
+  # --- Hosted APIs (keys go in .env; see .env.example). Check current model IDs and prices. ---
+  # - name: claude
+  #   provider: anthropic
+  #   model: claude-sonnet-5-5
+  #   api_key_env: ANTHROPIC_API_KEY
+  #   price_in_per_mtok: 0.0     # fill in from the provider's pricing page
+  #   price_out_per_mtok: 0.0
+  # - name: openai
+  #   provider: openai_compatible
+  #   base_url: https://api.openai.com/v1
+  #   model: <model-id>
+  #   api_key_env: OPENAI_API_KEY
+  # - name: gemini
+  #   provider: openai_compatible
+  #   base_url: https://generativelanguage.googleapis.com/v1beta/openai
+  #   model: <model-id>
+  #   api_key_env: GEMINI_API_KEY
