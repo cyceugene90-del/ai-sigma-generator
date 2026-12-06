@@ -38,6 +38,7 @@ jobs:
     env:
       MODEL: ${{ matrix.model }}
       RUNS: ${{ inputs.runs }}
+      PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
 
