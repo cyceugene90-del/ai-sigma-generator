@@ -2,5 +2,5 @@ pySigma>=2.0,<3
 pySigma-backend-splunk>=3.0,<4
 PyYAML>=6.0
 requests>=2.31
-pytest>=8.0
+pytest>=9.2.0
 regex>=2024.0
